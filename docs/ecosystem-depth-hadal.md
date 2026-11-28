@@ -69,13 +69,13 @@ The report audited commit `d4891a3`; this repository re-measured at the
 consolidation commit and the depth claim holds as a growing, living
 state — not a museum piece:
 
-| Report claim                           | Re-measured 2026-11-28                                                                                                                   | Verdict                                                        |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 10 CI workflows                        | 10 workflow files in `.github/workflows/`                                                                                                | exact                                                          |
-| 33 CI jobs                             | 17 static `runs-on` declarations by grep; a matrix-expanded count can legitimately reach 33, but it is not reproducible by a static pass | not independently confirmed — treat as plausible, not verified |
-| 66 test files / 877 tests at `d4891a3` | 67 files / 882 tests at the consolidation commit (delta = the scroll-lock suite: +1 file, +5 tests)                                      | consistent, and growing                                        |
-| CI green                               | the previous push's 5/5 lanes SUCCESS                                                                                                    | consistent                                                     |
-| "active — new commit this week"        | commits within the week of the report                                                                                                    | consistent                                                     |
+| Report claim                           | Re-measured 2026-11-28                                                                                                                                                                   | Verdict                                                              |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 10 CI workflows                        | 10 workflow files in `.github/workflows/`                                                                                                                                                | exact                                                                |
+| 33 CI jobs                             | 17 static `runs-on` declarations by grep (re-verified exact, night-silent-1); the reproducible matrix-expanded count is 23 — a 33-job runtime count is still not derivable from the tree | matrix-expanded count verified (23); the 33 figure stays unconfirmed |
+| 66 test files / 877 tests at `d4891a3` | 67 files / 882 tests at the consolidation commit (delta = the scroll-lock suite: +1 file, +5 tests)                                                                                      | consistent, and growing                                              |
+| CI green                               | the previous push's 5/5 lanes SUCCESS                                                                                                                                                    | consistent                                                           |
+| "active — new commit this week"        | commits within the week of the report                                                                                                                                                    | consistent                                                           |
 
 ## 4. The one claim measured and refuted: the CSS fat
 

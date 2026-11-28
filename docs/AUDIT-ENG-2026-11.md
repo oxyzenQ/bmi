@@ -622,6 +622,44 @@ re-litigating.
    checks on main would close the last gap — a repository-settings
    decision.
 
+## 9. The runtime proof lands for real (2026-11-28, night-silent-1)
+
+The pinned-browser lane stopped being an untriggered promise. The
+`Stellar Guard - Runtime Proof` workflow has zero runs in the Actions
+history — a weekly cron (`0 4 * * 0`, Sunday 04:00 UTC) plus
+`workflow_dispatch` that has never fired — so its eighteen fail-closed
+claims had never been exercised anywhere until this pass ran
+`scripts/proof/run-proof.sh` locally against the production build in
+chrome-headless-shell 158.0.8127.36 (SHA-256 pinned, digest verified).
+The first honest verdict: 15/18. All three failures were harness
+staleness, not product laws — each diagnosed and fixed in the same pass:
+
+- **P8** seeded the sealed envelope into the localStorage mirror only;
+  the initStorage mirror law re-syncs localStorage from the IndexedDB
+  truth on every cold load, so the seed never survived the reload. The
+  seed now writes both homes (`SEED_SEALED_LEDGER`).
+- **P9** inherited that broken precondition, and its modal probes
+  matched the first `role=dialog` with a form — which the night-cafe-10
+  unlock door also is. The probes now dismiss the door first and target
+  their own modal by its export-summary row.
+- **P16** asserted one main-thread `WebAssembly.instantiate` in a flow
+  where every derive runs inside the KDF worker and no step registered
+  the at-rest session (night-cafe-9), so the custody seat could never
+  load. The claim now drives the real unlock door (`UNLOCK_DOOR_SUBMIT`),
+  asserts the session registers, the engine seat instantiates exactly
+  once (the 67,447-byte digest-verified artifact, inside the 50–72k
+  band), and the ledger seals into a valid envelope under the
+  unlockable session.
+
+Re-run verdict: PROVEN 18/18, the fail-closed contract intact (any
+failed claim still exits non-zero and writes the report). Two
+adjacent facts this pass verified statically: the 17 `runs-on`
+declarations and the matrix-expanded 23-job count behind the hadal
+report's "33 CI jobs" row, and the tenth workflow (`axp1-znq.yml`)
+missing from the architecture doc's CI table. The lane's own CI trigger
+stays the open gap: the weekly cron has not fired once — the first
+scheduled Sunday run is the follow-up to watch.
+
 ---
 
 _Consolidated 2026-11-28 from the five source audits named in the
