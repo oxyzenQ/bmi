@@ -63,6 +63,7 @@ import {
 	DIALOG_DUMP
 } from './page-sources';
 import { runSealCustodyFlow, SEED_SEALED_LEDGER } from './custody-sources';
+import { runInstallClaim } from './install-sources';
 
 // ── Configuration ──
 const REPO_ROOT = resolve(import.meta.dir, '../..');
@@ -927,6 +928,9 @@ async function main(): Promise<number> {
 				return `engine seat live (${String(wasm.bytes)}-byte artifact, one instantiation), valid sealed envelope under the registered session`;
 			}
 		);
+
+		// ── P17: the install flow (night-silent-2) ──
+		await runInstallClaim(page!, prove);
 
 		// ── P4: offline shell contract ──
 		await prove('P4 offline shell: the service worker serves the real app shell', async () => {
