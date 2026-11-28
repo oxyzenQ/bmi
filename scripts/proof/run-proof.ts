@@ -24,7 +24,7 @@
  *   P13 kdf ladder (production rungs at or above the OWASP floor)
  *   P14 single-writer law (lock serialization, union survives)
  *   P15 import gauntlet (poison refused: 0 unhandled, 0 egress, witness untouched) — Z7
- *   P16 seal custody (one wasm engine instantiation, the plaintext-ledger law: no envelope without an unlockable session) — Z8, night-cafe-9
+ *   P16 seal custody (the cold-load unlock door registers the session, one wasm engine instantiation, a valid sealed envelope under the unlockable session) — Z8, night-cafe-9, night-cafe-10
  *
  * Every proof is fail-closed: an infrastructure error fails its proof,
  * the harness exits non-zero, and nothing is reported as proven that was
@@ -58,11 +58,11 @@ import {
 	READ_LEDGER_STATE,
 	PROBE_LOCK_SERIALIZATION,
 	MERGED_LEDGER_AUDIT,
-	SEAL_CUSTODY_AUDIT,
 	ESTABLISH_AUDIT,
 	CLEAR_LEDGER_VIA_UI,
 	DIALOG_DUMP
 } from './page-sources';
+import { runSealCustodyFlow, SEED_SEALED_LEDGER } from './custody-sources';
 
 // ── Configuration ──
 const REPO_ROOT = resolve(import.meta.dir, '../..');
@@ -113,12 +113,6 @@ type EstablishAuditVerdict = {
 	enabled: string | null;
 	recordCount: number;
 	sealedRaw: boolean;
-};
-
-type SealCustodyVerdict = {
-	wasm: { count: number; bytes: number };
-	envelope: { v: number; ivBytes: number; chkMatches: boolean };
-	sealed: boolean;
 };
 
 /** Web Vitals budgets (ms / unitless). */
@@ -721,12 +715,12 @@ async function main(): Promise<number> {
 				await page!.navigate(`${BASE_URL}/`);
 				await sleep(3000);
 
-				// Seed a sealed envelope device-side (night-cafe-9: the app no longer
-				// produces one). The purge guard is a storage-layer law: it holds for
+				// Seed a sealed envelope device-side in BOTH homes (night-cafe-9:
+				// the app no longer produces one; night-silent-1: the mirror law
+				// re-syncs localStorage from the IDB truth, so a mirror-only
+				// seed never survives the reload). The purge guard holds for
 				// any sealed value the session cannot open.
-				await page!.evaluate(
-					`() => { localStorage.setItem('bmi.history', 'bmi-at-rest-v1:c2VhbGVkLWxlZGdlci1ob25lc3Q='); return true; }`
-				);
+				await page!.evaluate(SEED_SEALED_LEDGER);
 
 				await page!.navigate(`${BASE_URL}/`);
 				await sleep(3000);
@@ -915,21 +909,22 @@ async function main(): Promise<number> {
 			}
 		);
 
-		// ── P16: the seal custody (night-frontier-Z8, night-cafe-9) ──
+		// ── P16: the seal custody (night-frontier-Z8, night-cafe-9, night-cafe-10) ──
 		await prove(
-			'P16 seal custody: exactly one wasm engine instantiation (the digest-verified seat) and the plaintext-ledger law holds — no sealed envelope exists without an unlockable session',
+			'P16 seal custody: the cold-load unlock door registers the at-rest session, the digest-verified engine seat instantiates exactly once, and the ledger seals into a valid envelope under the unlockable session',
 			async () => {
-				const audit = await page!.evaluate<SealCustodyVerdict>(SEAL_CUSTODY_AUDIT);
-				const { wasm, envelope, sealed } = audit;
+				const { wasm, envelope, sealed } = await runSealCustodyFlow(page!, BASE_URL, sleep, () =>
+					closeCelebrationAndReturn(page!)
+				);
 				expect(
-					sealed === false && envelope.v === 0 && envelope.ivBytes === 0 && !envelope.chkMatches,
-					`a sealed envelope exists without an unlockable session (night-cafe-9 law; sealed=${String(sealed)} v=${String(envelope.v)} iv=${String(envelope.ivBytes)}B chk=${String(envelope.chkMatches)})`
+					sealed === true && envelope.v === 1 && envelope.ivBytes === 12 && envelope.chkMatches,
+					`no valid sealed envelope exists under the unlockable session (sealed=${String(sealed)} v=${String(envelope.v)} iv=${String(envelope.ivBytes)}B chk=${String(envelope.chkMatches)})`
 				);
 				expect(
 					wasm.count === 1 && wasm.bytes >= 50000 && wasm.bytes <= 72000,
 					`expected one engine-band wasm instantiation, saw ${String(wasm.count)} at ${String(wasm.bytes)} bytes`
 				);
-				return `engine seat live (${String(wasm.bytes)}-byte artifact), plaintext ledger with no stray envelope`;
+				return `engine seat live (${String(wasm.bytes)}-byte artifact, one instantiation), valid sealed envelope under the registered session`;
 			}
 		);
 

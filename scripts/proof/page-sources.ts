@@ -80,6 +80,16 @@ export const COLLECTOR_SOURCE = `(() => {
 
 // ── In-page helpers (evaluated inside the page) ──
 export const FILL_AND_CALC = `async ({ age, height, weight }) => {
+  // The calculator section mounts lazily; make sure it is the active
+  // section before touching its inputs (the unlock-door flow lands on
+  // the welcome section after a cold load).
+  if (!document.getElementById('age')) {
+    location.hash = '#calculator';
+    const mountDeadline = Date.now() + 6000;
+    while (Date.now() < mountDeadline && !document.getElementById('age')) {
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
   const set = (id, val) => {
     const el = document.getElementById(id);
     if (!el) throw new Error('missing input #' + id);
@@ -273,15 +283,24 @@ export const IMPORT_SET_FILE = `async (content) => {
   return true;
 }`;
 
-/** Wait for the encryption modal, fill every password field, submit. */
+/** Wait for the encryption modal, fill every password field, submit.
+ * The cold-load unlock door also renders a dialog form with a password
+ * input; the explicit unlock-form exclusion keeps this helper on the
+ * encryption modal it exists to drive. */
 export const MODAL_SUBMIT = `async ({ passphrase }) => {
   const deadline = Date.now() + 8000;
   let dialog = null;
   while (Date.now() < deadline) {
-    dialog = [...document.querySelectorAll('[role="dialog"]')].find((d) => d.querySelector('form'));
-    if (dialog && dialog.querySelectorAll('input[type="password"]').length >= 1) break;
+    dialog = [...document.querySelectorAll('[role="dialog"]')].find((d) => {
+      const form = d.querySelector('form');
+      return (
+        form &&
+        !form.classList.contains('unlock-form') &&
+        d.querySelectorAll('input[type="password"]').length >= 1
+      );
+    });
+    if (dialog) break;
     await new Promise((r) => setTimeout(r, 300));
-    dialog = null;
   }
   if (!dialog) throw new Error('encryption modal never opened');
   for (const input of dialog.querySelectorAll('input[type="password"]')) {
@@ -298,6 +317,17 @@ export const MODAL_CLOSED = `() => !document.querySelector('[role="dialog"] form
 
 /** Open the export modal and read the record-count preview row. */
 export const EXPORT_PREVIEW_COUNT = `async () => {
+  // The cold-load unlock door (night-cafe-10) is a role=dialog with a
+  // form too; dismiss it first so the export probe below reads its own
+  // modal and not the door's.
+  if (document.querySelector('form.unlock-form')) {
+    const later = document.querySelector('.unlock-later');
+    if (later) later.click();
+    const doorGone = Date.now() + 5000;
+    while (Date.now() < doorGone && document.querySelector('form.unlock-form')) {
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
   const btn = [...document.querySelectorAll('button')].find(
     (b) => (b.getAttribute('aria-label') || '') === 'Export BMI history'
   );
@@ -306,7 +336,9 @@ export const EXPORT_PREVIEW_COUNT = `async () => {
   const deadline = Date.now() + 8000;
   let val = null;
   while (Date.now() < deadline) {
-    const dialog = [...document.querySelectorAll('[role="dialog"]')].find((d) => d.querySelector('form'));
+    const dialog = [...document.querySelectorAll('[role="dialog"]')].find((d) =>
+      d.querySelector('.bmi-export-summary__val')
+    );
     const row = dialog ? dialog.querySelector('.bmi-export-summary__val') : null;
     if (row) { val = (row.textContent || '').trim(); break; }
     await new Promise((r) => setTimeout(r, 300));
