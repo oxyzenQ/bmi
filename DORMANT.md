@@ -13,7 +13,7 @@ This guide is the wake-up checklist for BMI Stellar after a quiet period of 1-5 
 - Version: `80.6.2`
 - Runtime: Bun `1.3.11` from `package.json#packageManager`
 - Node range: `>=22 <27`
-- Framework: SvelteKit 2, Svelte 5, TypeScript
+- Framework: SvelteKit 3, Svelte 5, TypeScript
 - Engine toolchain: Rust `1.100.0` pinned in `engine/argon2id/rust-toolchain.toml` (only needed to rebuild the wasm KDF artifact via `scripts/ci/wasm-provenance.sh --refresh`; the embedded artifact is verified against the crate in CI without a local Rust install)
 - Deployment target: Vercel with `@sveltejs/adapter-vercel`
 - License: AGPL-3.0-only OR Commercial, enforced in source headers as `AGPL-3.0-only OR Commercial` (the manifest spells the second seat as `LicenseRef-Commercial`)
@@ -41,7 +41,7 @@ This runs the full chain (format:check → the eleven audits → check → lint 
 
 ## CI During Dormancy
 
-- Scheduled guardians run weekly on Sunday, WIB-morning anchored: dependency maintenance (Sunday 10:00 WIB — the bun lockfile, since night-frontier-Z6 the Rust engine lockfile through the sweep's rust jobs, and since night-learning-into-darkness-1 the AXP1-ZnQ (Architect's eXecution Protocol 1) repos-for-ci address refresh, which re-probes the whole mirror catalog after the dependency update and rides the same weekly commit), CodeQL (Sunday 10:00 WIB), the security audit (Sunday 10:30 WIB, 30 minutes after maintenance so it audits the refreshed lockfiles — `bun.lock` and `engine/argon2id/Cargo.lock`), and the runtime proof harness (Sunday 11:00 WIB, eighteen fail-closed runtime claims in a pinned browser).
+- Scheduled guardians run weekly on Sunday, WIB-morning anchored: dependency maintenance (Sunday 10:00 WIB — the bun lockfile, since night-frontier-Z6 the Rust engine lockfile through the sweep's rust jobs, and since night-learning-into-darkness-1 the AXP1-ZnQ (Architect's eXecution Protocol 1) repos-for-ci address refresh, which re-probes the whole mirror catalog after the dependency update and rides the same weekly commit), CodeQL (Sunday 10:00 WIB), the security audit (Sunday 10:30 WIB, 30 minutes after maintenance so it audits the refreshed lockfiles — `bun.lock` and `engine/argon2id/Cargo.lock`), and the runtime proof harness (Sunday 11:00 WIB, nineteen fail-closed runtime claims in a pinned browser).
 - GitHub disables scheduled workflows after 60 days without repository activity and sends one notice. This is expected while dormant; re-enable each workflow from the Actions tab (or `gh workflow enable <name>`) as part of wake-up.
 - The self-heal and runtime-probe lanes are retired, so the estate carries no standing push credential at all: pin freshness re-reads on every commit through the pre-commit advisory gate, the sweep heals on demand, and every automation commit rides the committer's own credentials.
 - The dependency maintenance workflow commits with `GITHUB_TOKEN`, so its weekly commit does not trigger CI; it validates the refreshed lockfile inside the workflow before committing.

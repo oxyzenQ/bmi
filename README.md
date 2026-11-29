@@ -32,6 +32,12 @@
 
 </div>
 
+> **A note before you judge this repo:** if you have read only a few
+> files, hold the verdict — every number and claim in these docs carries
+> receipts, and the audit trail ([docs/README.md](docs/README.md)) shows
+> how each one was verified. Explore first; if the tree disagrees with a
+> doc, open a PR — the docs themselves say the source is the truth.
+
 <p align="center">
   <a href="https://ko-fi.com/rezky">
     <img src="https://img.shields.io/badge/Ko--fi-support-7C3AED?style=flat-square&logo=kofi&logoColor=white&labelColor=111827" alt="Support on Ko-fi">
@@ -159,7 +165,7 @@ bun run preview   # serve the production build locally
 | `bun run format:check`                           | Prettier check (no write)                                                                                                                |
 | `bun run verify`                                 | Full local gate: format + 4 audits + check + lint + test:run + build                                                                     |
 | `./scripts/build.sh check-all`                   | Wholesale gate: format + 11 audits + type-check + lint + test:ci + build (the full `scripts/build.sh` chain)                             |
-| `./scripts/proof/run-proof.sh [report]`          | Runtime proof harness: eighteen fail-closed runtime claims against the production build in a pinned browser                              |
+| `./scripts/proof/run-proof.sh [report]`          | Runtime proof harness: nineteen fail-closed runtime claims against the production build in a pinned browser                              |
 | `bun run audit:deps`                             | Policy-gated dependency audit (blocking + allowlist-aware)                                                                               |
 | `bun run audit:axp1-znq`                         | AXP1-ZnQ (Architect's eXecution Protocol 1) verdict engine: dangerous advisories classified by remediability (UPDATE-SOON vs CALL-OWNER) |
 | `bun run lint:fix`                               | ESLint auto-fix                                                                                                                          |
@@ -222,7 +228,7 @@ instead of crashing a chart.
 
 - **Local First:** health inputs and history remain on your device; BMI values are never sent to an app backend
 - **AES-256-GCM:** encrypted exports use authenticated encryption with a random 12-byte IV
-- **Argon2id:** OWASP-recommended KDF (64 MiB memory, 3 iterations) — highly resistant to GPU cracking
+- **Argon2id:** OWASP-recommended KDF through the device-tier ladder (night-frontier-Z4: high 64 MiB / 3 iterations, medium 32 MiB / 3, low 19 MiB / 2 — every rung clamped at or above the OWASP floor) — highly resistant to GPU cracking
 - **Zero Knowledge:** passphrases are never stored, cached, or transmitted; verification uses encrypted verifier ciphertext only
 - **Encrypted at rest (session-gated):** health values written during a passphrase-verified session seal under AES-256-GCM with a volatile Argon2id session key; sealed data survives in localStorage, IndexedDB, and backups, and a locked session can never overwrite it
 - **Eviction resistance:** the ledger requests persistent storage once per session and reports the grant honestly — a denial is surfaced, never hidden
@@ -239,7 +245,7 @@ See [SECURITY.md](SECURITY.md) for the full policy and the reporting process.
 
 - BMI, TDEE, and body-fat estimates are **screening metrics**, not medical diagnoses
 - History and goals live in browser storage: **clearing site data clears the ledger**; the IndexedDB backup is local resilience, not sync
-- On-device storage is encrypted at rest only for values written during a session registered through the explicit passphrase-verified doors (`bmi-at-rest-v1` seal: volatile Argon2id session key, AES-256-GCM, fresh IV per value) across localStorage, IndexedDB, and local backups; since night-cafe-9 no production flow registers that session yet — the import path records the passphrase verifier and the ledger stays plaintext and always readable (a value must never be sealed on a device where no flow can re-present the passphrase afterward), and when a session is active a locked session can never overwrite sealed data; since night-frontier-Z8 the session seal key lives in the wasm engine's custody when the artifact loads (an AES-256-GCM slot whose lock wipe self-reports all-zero), with the byte-identical WebCrypto fallback otherwise
+- On-device storage is encrypted at rest only for values written during a session registered through the explicit passphrase-verified doors (`bmi-at-rest-v1` seal: volatile Argon2id session key, AES-256-GCM, fresh IV per value) across localStorage, IndexedDB, and local backups; sessions register only through those doors — `enableEncryption()` and the cold-load unlock door (night-cafe-10) that offers the passphrase back once when a cold load finds sealed data under a locked session — a bare passphrase verification or a file decrypt never registers one (night-cafe-9), a dismissal leaves the ledger locked but never destroyed, and when a session is active a locked session can never overwrite sealed data (the purge guard); since night-frontier-Z8 the session seal key lives in the wasm engine's custody when the artifact loads (an AES-256-GCM slot whose lock wipe self-reports all-zero), with the byte-identical WebCrypto fallback otherwise
 - The hosted demo may load Vercel Analytics and Speed Insights for aggregate telemetry; health values still never leave the device
 - Update checks contact two public GitHub URLs (the repo's `package.json` and latest commit) — unauthenticated GETs with no payload, no cookies, and no health data, but GitHub sees your IP, user agent, and timing. The automatic check runs at most once every 12 hours per device (a failed or offline attempt is not counted); the manual check in About is immediate
 - Legacy export checksums (v0–v2) are forgeable by design; the v3/v4 HMAC detects accidental corruption and casual tampering, not a determined attacker with the bundle in hand. KDF rungs below the OWASP floor can still be READ (within strict caps) — the floor governs what this app produces, not what it refuses to open. The continuity chain (v4) detects history changes that bypass legit writes — including silent truncation — and the plain anchor in the envelope stays recomputable from the file alone. Since night-frontier-Z6, a passphrase-protected ledger seals its device witness under an HMAC chain keyed by the passphrase: rewriting both the history and the device's meta store can re-seal a witness only for a plaintext ledger, because the next keyed link requires the attestation key and the key requires the passphrase. A keyed witness whose key is unavailable (locked edge) neither blesses nor accuses — the audit reads it as witness-opaque; since night-frontier-Z9, a passphrase rotation in an already-unlocked session instead re-seals the ledger under the new key in one locked section (old head verified under the old key, values re-sealed, witness re-anchored — no blind window, no lockout), and a rotation that cannot verify anything keeps the honest tombstone route. A seal failure writes a typed marker (`{"t":"seal-failed"}`), so "I failed to witness" is distinguishable from "I am not here". Since night-frontier-Z7 the witness also lives in the OPFS vault mirror (the flush-written latest backup snapshot), and a meta-witness wipe no longer escapes the freeze rule: a same-length disagreement with the vault copy vetoes the re-anchor — erasing the witness is not erasing the evidence. A pure reordering of distinct-timestamp records is a logical no-op (every read sorts ascending) and is not treated as tampering
@@ -367,7 +373,7 @@ the honest edges live in [docs/AXP1-ZnQ.md](docs/AXP1-ZnQ.md).
 
 ## Documentation
 
-- [CHANGELOG.md](CHANGELOG.md) — release history v21.0 → v80.5.4, the Released ledger, and the in-progress Unreleased section
+- [CHANGELOG.md](CHANGELOG.md) — release history v21.0 → v80.6.2, the Released ledger, and the in-progress Unreleased section
 - [docs/README.md](docs/README.md) — the documentation map
 - [docs/AXP1-ZnQ.md](docs/AXP1-ZnQ.md) — the AXP1-ZnQ (Architect's eXecution Protocol 1) contract: the repos-for-ci address catalog, the failover resolver and the Sunday refresher
 - [docs/furthermore.md](docs/furthermore.md) — the architectural deep dive: CSS cascade, pager, crypto, PWA, share image (the flagship reference)
@@ -400,7 +406,7 @@ Honest context: the suites are static + jsdom-based; the
 crypto/history-io suites run in the Node environment because jsdom's
 `crypto.subtle` is non-functional. Runtime behavior on real devices is
 covered by the PWA offline-shell audit and the runtime proof harness
-(`scripts/proof/` — eighteen fail-closed claims in a pinned browser),
+(`scripts/proof/` — nineteen fail-closed claims in a pinned browser),
 not by a device farm.
 
 ## Release Verification

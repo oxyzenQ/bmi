@@ -94,7 +94,7 @@ BMI Stellar is engineered with a strict **Local-First, Zero-Trust** model:
 
 - **Data Locality:** Health metrics are computed and stored on the user's device. There is no account system and no app backend that stores BMI data.
 - **Export Encryption:** Encrypted backups use AES-256-GCM authenticated encryption before download. Unencrypted export remains available for portability and is intentionally user-controlled.
-- **Key Derivation:** We use Argon2id (the winner of the Password Hashing Competition) to derive encryption keys from user passphrases. The production parameters (64 MiB memory, 3 iterations, parallelism 1) follow OWASP 2023 recommendations and are highly resistant to GPU-based cracking.
+- **Key Derivation:** We use Argon2id (the winner of the Password Hashing Competition) to derive encryption keys from user passphrases. Production derives through the device-tier ladder (night-frontier-Z4): high 64 MiB / 3 iterations, medium 32 MiB / 3, low 19 MiB / 2, parallelism 1 — every rung clamped at or above the OWASP 2023 floor (m ≥ 19456 KiB, t ≥ 2, p ≥ 1) and highly resistant to GPU-based cracking. Runtime-proof P13 pins the envelope rung live.
 - **Zero Knowledge:** Passphrases are never stored, cached, or transmitted. The derived at-rest session key lives in volatile memory only while an unlocked session is active, and sessions register only through the explicit passphrase-verified doors (`enableEncryption`, the verified unlock battery, and the night-cafe-10 cold-load unlock door) — decryption never registers one (night-cafe-9) — never persisted or transmitted. Raw Argon2id output is wiped at the single ownership point after it is imported into a non-extractable CryptoKey, the KDF worker transfers its hash buffer (detaching the worker-side copy), and the PBKDF2 path derives inside WebCrypto without ever exposing material to JavaScript. Both integrity compares (ciphertext checksum, export-file signature) are constant-time. The passphrase verifier stored in IndexedDB is an AES-GCM ciphertext of a known plaintext — it can confirm a passphrase is correct but cannot be reversed to recover the passphrase.
 - **Integrity Verification:** Every backup includes a SHA-256 checksum of the ciphertext. Import validates this checksum before attempting decryption, rejecting tampered or corrupted payloads.
 - **CSP Strictness:** The production Content Security Policy is explicitly allowlisted per directive. `img-src` is pinned to `'self' data: blob:` — no wildcard domains (such as `https:`) are permitted — so even a hypothetical XSS cannot exfiltrate health data by loading attacker-hosted images. The only remote hosts in the policy are the two GitHub update-check endpoints in `connect-src` and, on non-production Vercel previews, the named Vercel toolbar origins.
@@ -118,15 +118,17 @@ This is provenance marking and tamper evidence, not DRM.
 
 ### Argon2id (Primary KDF)
 
-Used for all new encryptions. Parameters follow OWASP 2023 recommendations.
+Used for all new encryptions. The device-tier ladder (night-frontier-Z4) keeps every production rung at or above the OWASP 2023 floor.
 
-| Parameter     | Production             | Test (CI)        |
-| ------------- | ---------------------- | ---------------- |
-| Memory        | 64 MiB (65536 KiB)     | 1 MiB (1024 KiB) |
-| Iterations    | 3                      | 1                |
-| Parallelism   | 1                      | 1                |
-| Salt length   | 16 bytes (128-bit)     | 16 bytes         |
-| Output length | 32 bytes (AES-256 key) | 32 bytes         |
+| Parameter     | Production                                  | Test (CI)        |
+| ------------- | ------------------------------------------- | ---------------- |
+| Memory        | 64 / 32 / 19 MiB (high / medium / low rung) | 1 MiB (1024 KiB) |
+| Iterations    | 3 (high, medium), 2 (low)                   | 1                |
+| Parallelism   | 1                                           | 1                |
+| Salt length   | 16 bytes (128-bit)                          | 16 bytes         |
+| Output length | 32 bytes (AES-256 key)                      | 32 bytes         |
+
+The envelope records the writer's rung, and decrypt honors the recorded rung on any device (night-frontier-Z4); read-side caps (256 MiB / t 8 / p 4) refuse absurd parameters fail-closed.
 
 Implementation: the digest-verified Rust wasm engine (`engine/argon2id`, RFC 9106 through RustCrypto, provenance-checked in CI) is the primary derivation seat; `@noble/hashes/argon2.js` is the byte-identical JavaScript fallback — auditable source, minimal bundle.
 

@@ -224,6 +224,14 @@ now agrees with `engines` and `NODE_VERSION`. Bun publishes no EOL
 calendar; the wake-up order answers that by making Bun/Node upgrades
 step 4 of `DORMANT.md`.
 
+**Sync note (2026-11-29, night-focus-2):** the Node 26 bump landed on
+2026-11-15 (`1fef790`) — CI `NODE_VERSION: 26`, Vercel runtime
+`nodejs26.x`, `engines >=22 <27`, and `.tool-versions` now reads
+`26.x` — and §4.5 watch item 1 was executed in that same change (the
+engines upper bound moved with the runtime). The table above keeps its
+2026-11-04 wording by the consolidation rule; this note and §4.3 carry
+the current surfaces.
+
 ### 4.2 CI actions and gate-tool supply chain
 
 Every `uses:` across the workflows is a 40-hex SHA with a version
@@ -245,6 +253,14 @@ asset), and shellcheck comes preinstalled on the pinned runner image.
 None of the repo scripts call `api.github.com` or
 `raw.githubusercontent.com`, so the rate-limit failure mode that the
 hosted app had has no toolchain analog.
+
+**Sync note (2026-11-29, night-focus-2):** the `self-heal-actions` and
+`runtime-probe` lanes retired on 2026-11-22 (`33fbe8b`, `f10fed3`) —
+the estate carries no standing push credential; pin freshness re-reads
+on every commit through the pre-commit advisory gate and the sweep
+heals on demand. The weekly lanes are now maintenance, codeql,
+security-audit, and runtime-proof; `DORMANT.md` (CI During Dormancy)
+is the current statement of this surface.
 
 ### 4.3 Dependency freshness against the live registry (refreshed 2026-11-29, first run 2026-11-04)
 
@@ -271,7 +287,7 @@ resolver unblocking the framework.
 | @noble/hashes            | `2.2.0`   | `2.4.0`         | same major; crypto, exact pin, no weakening                                                                                                                                                                     |
 | @sveltejs/kit            | `3.4.1`   | `3.4.1`         | current (the 3.0.0 owner decision landed 2026-11-29; minors caught up same day)                                                                                                                                 |
 | typescript               | `6.0.3`   | `7.0.2`         | next major; empirically blocked (see below)                                                                                                                                                                     |
-| vitest                   | `4.1.12`  | `5.1.0`         | next major exists; deliberate pin                                                                                                                                                                               |
+| vitest                   | `5.1.0`   | `5.1.0`         | current (the 5.1.0 migration landed 2026-11-29, night-focus-2: the jest-dom setup entry moved to `/vitest`, one line, 16/16 gate)                                                                               |
 | @sveltejs/adapter-vercel | `7.0.5`   | `7.0.5`         | current (paired with kit 3)                                                                                                                                                                                     |
 
 The kit 3 owner decision landed on 2026-11-29 (night-stellar-dragon-2,
@@ -304,6 +320,8 @@ so the list cannot rot into a silence switch.
 
 1. A future `runtime-probe` Node 26 bump must raise the `engines` upper
    bound (`<25`) in the same change, or the manifest and CI disagree.
+   → executed 2026-11-15 (`1fef790`): the CI major is Node 26 and
+   `engines` reads `>=22 <27`.
 2. The two kit low GHSAs rode on 2.x; the 3.0.0 owner decision landed
    2026-11-29 (night-stellar-dragon-2), which is where their fixes
    ship — audit:deps re-ran green on kit 3.1.1, and the allowlist
@@ -318,7 +336,8 @@ Verdict: **suitable for dormant.** Every runtime and tool pinned to a
 single source of truth, every action SHA-pinned with a weekly heal lane,
 the advisory list policy-gated with a forced re-review date, no accepted
 advisory or runtime EOL lands before 2027-05-01 (Node 24 runs to
-2028-04-30), and the registry delta is entirely either current,
+2028-04-30; the CI major moved to Node 26 on 2026-11-15 — see the §4.1
+sync note), and the registry delta is entirely either current,
 same-major, or a deliberately deferred major with the wake-up path
 already written down in `DORMANT.md`.
 
@@ -627,6 +646,8 @@ re-litigating.
    the `prepare` script. The repository is immune by design — no
    `--latest` in any workflow or script, weekly maintenance refreshes
    in-range via `bun update --lockfile-only`.
+   → DONE 2026-11-29: the migration landed as that dedicated task
+   (`night-stellar-dragon-2`); see §4.3 for the verdict receipts.
 4. `continue-on-error: true` on `rust-engine-audit` — keep
    observation-only, or escalate a red advisory into an owner signal?
 5. CLA.md / NOTICE: legal instruments that change contribution terms —
@@ -641,7 +662,7 @@ re-litigating.
    checks on main would close the last gap — a repository-settings
    decision.
 
-## 9. The runtime proof lands for real (2026-11-28, night-silent-1)
+## 10. The runtime proof lands for real (2026-11-28, night-silent-1)
 
 The pinned-browser lane stopped being an untriggered promise. The
 `Stellar Guard - Runtime Proof` workflow has zero runs in the Actions

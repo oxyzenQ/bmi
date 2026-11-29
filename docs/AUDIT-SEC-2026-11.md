@@ -152,6 +152,13 @@ misrepresentation.
   exactly `m: 64*1024` KiB (64 MiB), `t: 3`, `p: 1`, `dkLen: 32`
   (lines 55-62), matching the SECURITY.md table cell for cell. CI test
   mode uses the lightweight params, which SECURITY.md also discloses.
+  (Dated snapshot, 2026-11-03: at that commit the engine was the
+  pure-JS `@noble/hashes` implementation with flat production
+  parameters. Since night-frontier-Z4 the derivation rides the
+  device-tier ladder and, when the artifact loads, the digest-verified
+  wasm engine — INNOVATIONS §31, `furthermore.md`, and the updated
+  SECURITY.md table carry the current surfaces; runtime-proof P13 pins
+  the envelope rung live.)
 - **PBKDF2 legacy**: 600,000 iterations, SHA-256 (lines 36, 150-156) —
   import-only, never used for new encryptions, as documented.
 - **Integrity**: AES-GCM auth tag + SHA-256 over the ciphertext (not
@@ -323,8 +330,12 @@ The two unused symbols the CI lint lane caught in `87af298` (unused
   (`hooks.server.ts:61`). No code loads remote images, so nothing leaks
   today, but tightening it to `'self' data: blob:` would shrink the XSS
   exfil surface. Flagged, not changed (hardening candidate).
+  → DONE: landed by the 2026-11-26 architecture audit (AUDIT-ENG §7
+  records the tightened CSP) and verified this pass — production
+  `img-src` reads `'self' data: blob:` (`hooks.server.ts:55,76`).
 - `src/lib/utils/crypto.ts:363` comment says "if Argon2 WASM fails" —
   stale wording; the implementation is pure JS. Cosmetic, flagged.
+  → DONE: the stale comment is gone from the tree (verified 2026-11-29).
 - The seal-failure honest-degrade posture ("I failed to witness" stays
   distinguishable from "I am not here", typed `{"t":"seal-failed"}`
   marker) is documented in-code; a user-visible degraded-encryption
@@ -342,12 +353,16 @@ The two unused symbols the CI lint lane caught in `87af298` (unused
    (fresh, sandbox-local, never committed). Rotate at will before the
    next identity/signature change: re-run the generator with
    `--signing-key`, paste the block, and the gate re-pins.
-4. Tighten production `img-src https:` → `'self' data: blob:`.
+4. DONE: production `img-src` reads `'self' data: blob:` (landed by
+   the 2026-11-26 architecture audit; verified 2026-11-29,
+   night-focus-2).
 5. Surface the seal-failure degraded-encryption state to the user.
 6. The SvelteKit 3.x major upgrade is the only real fix for the four
    allowlisted SvelteKit advisories (the allowlist entries expire
    2027-05-01 and force re-review; see the engineering consolidated
    audit for the dependency posture).
+   → DONE 2026-11-29: kit 3 landed (`night-stellar-dragon-2`);
+   audit:deps re-ran green — see AUDIT-ENG §4.3.
 
 ---
 

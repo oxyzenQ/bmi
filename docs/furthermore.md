@@ -486,7 +486,7 @@ GitHub workflows are located in `.github/workflows/`.
 | `release.yml`        | Publishes GitHub Release with changelog and artifacts                                                                                                               |
 | `maintenance.yml`    | Runs the `Maintenance deps weekly` lockfile refresh and direct commit flow                                                                                          |
 | `axp1-znq.yml`       | The Sunday supply-chain defense verdict (night-learning-into-darkness-1): audits the post-maintenance tree and classifies every changed lockfile byte               |
-| `runtime-proof.yml`  | Weekly/on-demand runtime proofs: eighteen fail-closed claims (P1a–P16, exact values through seal custody) in a pinned browser                                       |
+| `runtime-proof.yml`  | Weekly/on-demand runtime proofs: nineteen fail-closed claims (P1a–P17, exact values through seal custody) in a pinned browser                                       |
 | `security-audit.yml` | Weekly scheduled dependency + policy audit (deps, supply-chain, loc, headers, pwa-offline)                                                                          |
 | `docs-ci.yml`        | Lints documentation files (prettier, yamllint, codespell)                                                                                                           |
 | `gate-keepers.yml`   | The wholesale non-code lane: shellcheck, yamllint, actionlint, codespell, permissions, LOC cap, action pins, version surfaces                                       |

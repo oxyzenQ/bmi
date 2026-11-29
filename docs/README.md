@@ -26,18 +26,19 @@ before relying on a specific number, path, or symbol name.
 
 ## Long-form documents (this directory)
 
-| Document                                                       | Purpose                                                                                                                                 |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [INNOVATIONS.md](INNOVATIONS.md)                               | The innovation ledger: every implemented mechanism in dependency order                                                                  |
-| [AXP1-ZnQ.md](AXP1-ZnQ.md)                                     | The AXP1-ZnQ (Architect's eXecution Protocol 1) contract: the repos-for-ci address catalog, the failover resolver, the Sunday refresher |
-| [furthermore.md](furthermore.md)                               | The full architectural context behind the releases                                                                                      |
-| [AUDIT-2026-08.md](AUDIT-2026-08.md)                           | Frozen audit record, August 2026                                                                                                        |
-| [AUDIT-SEC-2026-11.md](AUDIT-SEC-2026-11.md)                   | The consolidated security & provenance audit: privacy claims, crypto stack, burn bounds, D3 publisher binding, signed release channel   |
-| [AUDIT-ENG-2026-11.md](AUDIT-ENG-2026-11.md)                   | The consolidated engineering & LTS audit: honesty pass, real-usage readiness, dormancy toolchain, zelynic sync, depth, architecture     |
-| [ecosystem-depth-hadal.md](ecosystem-depth-hadal.md)           | The hadal depth benchmark: the corrected landing of the external ecosystem report, with the on-tree cross-check and the CSS fat verdict |
-| [audit-night-cafe-mclaren-2.md](audit-night-cafe-mclaren-2.md) | The night-cafe-mclaren-2 depth master audit: the math re-proven from first principles, the engine, the chassis (2026-11-27)             |
-| [responsive-audit-375.md](responsive-audit-375.md)             | Frozen responsive depth audit at the 375 x 667 floor, 2026-11-04                                                                        |
-| [assets/](../assets/)                                          | The brand master plate at the repository root, signed via `signature.b3sum`                                                             |
+| Document                                                       | Purpose                                                                                                                                                                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [INNOVATIONS.md](INNOVATIONS.md)                               | The innovation ledger: every implemented mechanism in dependency order                                                                                                                                 |
+| [AXP1-ZnQ.md](AXP1-ZnQ.md)                                     | The AXP1-ZnQ (Architect's eXecution Protocol 1) contract: the repos-for-ci address catalog, the failover resolver, the Sunday refresher                                                                |
+| [furthermore.md](furthermore.md)                               | The full architectural context behind the releases                                                                                                                                                     |
+| [AUDIT-2026-08.md](AUDIT-2026-08.md)                           | Frozen audit record, August 2026                                                                                                                                                                       |
+| [AUDIT-SEC-2026-11.md](AUDIT-SEC-2026-11.md)                   | The consolidated security & provenance audit: privacy claims, crypto stack, burn bounds, D3 publisher binding, signed release channel                                                                  |
+| [AUDIT-ENG-2026-11.md](AUDIT-ENG-2026-11.md)                   | The consolidated engineering & LTS audit: honesty pass, real-usage readiness, dormancy toolchain, zelynic sync, depth, architecture                                                                    |
+| [audit-night-focus-2.md](audit-night-focus-2.md)               | The pre-LTS honesty pass (night-focus-2): the stale-claim sweep and fixes, the intentional-versus-blocked classification, the live runtime-proof receipt, and the shallow-reader guidance (2026-11-29) |
+| [ecosystem-depth-hadal.md](ecosystem-depth-hadal.md)           | The hadal depth benchmark: the corrected landing of the external ecosystem report, with the on-tree cross-check and the CSS fat verdict                                                                |
+| [audit-night-cafe-mclaren-2.md](audit-night-cafe-mclaren-2.md) | The night-cafe-mclaren-2 depth master audit: the math re-proven from first principles, the engine, the chassis (2026-11-27)                                                                            |
+| [responsive-audit-375.md](responsive-audit-375.md)             | Frozen responsive depth audit at the 375 x 667 floor, 2026-11-04                                                                                                                                       |
+| [assets/](../assets/)                                          | The brand master plate at the repository root, signed via `signature.b3sum`                                                                                                                            |
 
 ## The gates (scripts/)
 

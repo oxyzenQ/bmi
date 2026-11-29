@@ -1115,3 +1115,17 @@ When waking the project after a dormant period, expect `bun audit` to flag advis
 _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` tags; sections from the `v*` tag era onward match `package.json` directly. Commits referenced by short SHA can be inspected via `git show <sha>`._
 
 ## [Unreleased]
+
+### Added
+
+- **Runtime proof claim P17 — the install flow joins the real-browser battery** _(night-silent-2)_: the production build serves a Chrome-installable manifest (the shell-declared link resolves, every icon decodes to its declared PNG size, the 192+512 any pair and the maskable tier ride, display is standalone, the service worker is live). The claim set reads nineteen (P1a–P17) across README, DORMANT.md, and furthermore.md.
+
+### Changed
+
+- **The SvelteKit 3 migration lands** _(night-stellar-dragon-2)_: the official `sv migrate sveltekit-3` codemod, the manual `$service-worker` → `$app/env` + `$app/manifest` + `$app/paths` migration, the service-worker tsconfig project split, and the cookie 2.0.2 floor; runtime proof PROVEN 19/19 against the kit 3 build, 882/882 tests.
+- **esbuild becomes a direct devDependency** _(night-stellar-dragon-2c)_: the module service-worker bundling rides vite's worker esbuild transform, and the override floor alone installs nothing.
+- **Dependencies ride their current minors** _(night-stellar-dragon-2b/2d, night-focus-2)_: kit 3.4.1 (its peers sit inside the floors the repo already rides), vite pinned below 8.4.0 with the transformWithOxc revisit condition recorded in the audit table, vitest 5.1.0 (the jest-dom setup entry moved to `/vitest` — one line — and the full gate stays green).
+
+### Fixed
+
+- **The pre-LTS honesty pass** _(night-focus-2)_: nine stale claims fixed across README, DORMANT.md, furthermore.md, the two consolidated audits, and SECURITY.md — the at-rest limitation line now names the night-cafe-10 unlock door (README carried the pre-cafe-9 "no production flow" wording), the runtime-proof claim count reads nineteen, the Argon2id surfaces carry the device-tier ladder, DORMANT.md names SvelteKit 3, the engineering audit gains the Node 26 and lane-retirement sync notes (its §4.1/§4.2 tables predate the 2026-11-15 bump and the 2026-11-22 retirements), the security audit's queue marks the img-src tightening, the stale WASM comment, and the kit 3 advisory fix DONE, and the changelog-range line points at v80.6.2. Receipts: docs/audit-night-focus-2.md.
