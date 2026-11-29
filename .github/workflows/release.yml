@@ -238,35 +238,6 @@ jobs:
           printf 'export const prerender = true;\n' > src/routes/+layout.ts
           bun run build
 
-      - name: Generate changelog
-        id: changelog
-        env:
-          TAG: ${{ steps.tag.outputs.TAG_NAME }}
-        run: |
-          if [ "${{ needs.validate-tag.outputs.prerelease }}" = "true" ]; then
-            # Pre-release notes span from the previous tag of any
-            # channel - users testing a pre-release build want the
-            # changes since the last build.
-            PREVIOUS_TAG=$(git tag --sort=-creatordate | grep -v "^${TAG}$" | head -n 1)
-          else
-            # Stable notes span from the nearest previous STABLE tag:
-            # skipped pre-releases never truncate a stable's changelog
-            # (the stable after v80.0.0-night.1 still covers everything
-            # since the previous stable release).
-            PREVIOUS_TAG=$(git tag --sort=-creatordate | grep -v "^${TAG}$" | grep -vE '^v[0-9]+\.[0-9]+\.[0-9]+-' | head -n 1)
-          fi
-          if [ -z "$PREVIOUS_TAG" ]; then
-            FIRST_COMMIT=$(git rev-list --max-parents=0 HEAD)
-            COMMITS=$(git log "${FIRST_COMMIT}..HEAD" --pretty=format:"- %s (%h)" --no-merges)
-          else
-            COMMITS=$(git log "${PREVIOUS_TAG}..HEAD" --pretty=format:"- %s (%h)" --no-merges)
-          fi
-          {
-            echo "CHANGELOG<<EOF"
-            echo "$COMMITS"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-
       # Both archive steps follow one contract: the archive must contain
       # what its name promises, verified by reading the finished zip
       # back. v80.0.0 shipped a build zip holding 12 documentation
@@ -501,14 +472,14 @@ jobs:
         with:
           tag_name: ${{ steps.tag.outputs.TAG_NAME }}
           name: ${{ steps.tag.outputs.TAG_NAME }}
-          body: |
-            ## What's Changed
-
-            ${{ steps.changelog.outputs.CHANGELOG }}
-
-            ---
-            **Artifacts:** [source](${{ github.server_url }}/${{ github.repository }}/releases/download/${{ steps.tag.outputs.TAG_NAME }}/bmi-stellar-source-${{ steps.tag.outputs.TAG_NAME }}.zip)
-            [build](${{ github.server_url }}/${{ github.repository }}/releases/download/${{ steps.tag.outputs.TAG_NAME }}/bmi-stellar-build-${{ steps.tag.outputs.TAG_NAME }}.zip)
+          # night-simple-1: the release page notes are GitHub's native
+          # auto-generated notes - the same "What's Changed" list every
+          # GitHub project renders, produced by the platform from the
+          # tag span with zero custom code to maintain. The custom
+          # prerelease/stable tag-span changelog generator is retired;
+          # the tag-signing, draft-immutable, digest-sidecar and
+          # attestation contracts below are untouched.
+          generate_release_notes: true
           files: |
             bmi-stellar-source-${{ steps.tag.outputs.TAG_NAME }}.zip
             bmi-stellar-source-${{ steps.tag.outputs.TAG_NAME }}.zip.sha512sum

@@ -483,7 +483,7 @@ GitHub workflows are located in `.github/workflows/`.
 | `ci.yml`             | Executes format, audits, type-checking, linting, tests, and the final build — mirrored by `scripts/build.sh check-all`, which adds `audit:supply-chain` locally     |
 | `proofs.yml`         | The for-all proof tier (night-netrunner-Z2): one invocation per theorem harness over every push, plus the census guard that re-reads the tier table out of the tree |
 | `codeql.yml`         | Performs automated GitHub CodeQL security analysis                                                                                                                  |
-| `release.yml`        | Publishes GitHub Release with changelog and artifacts                                                                                                               |
+| `release.yml`        | Publishes GitHub Release with GitHub-default auto notes and artifacts                                                                                               |
 | `maintenance.yml`    | Runs the `Maintenance deps weekly` lockfile refresh and direct commit flow                                                                                          |
 | `axp1-znq.yml`       | The Sunday supply-chain defense verdict (night-learning-into-darkness-1): audits the post-maintenance tree and classifies every changed lockfile byte               |
 | `runtime-proof.yml`  | Weekly/on-demand runtime proofs: nineteen fail-closed claims (P1a–P17, exact values through seal custody) in a pinned browser                                       |

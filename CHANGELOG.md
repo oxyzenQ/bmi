@@ -1137,6 +1137,10 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
 
 ## [Unreleased]
 
+### Changed
+
+- **Release notes go default** — the release lane's custom changelog generator is retired (night-simple-1): the "Generate changelog" step with its prerelease/stable tag-span filter no longer runs, and the release page renders GitHub's native auto-generated notes — the same "What's Changed" list every GitHub project shows, with zero custom code to maintain. The tag-signing, draft-immutable, three-digest sidecar and attestation contracts are untouched.
+
 ### Fixed
 
 - **Headers gate compliance** — the honor note (`an-honor-to-curiosity.md`) now carries the masterclass SPDX header block (copyright line plus the `AGPL-3.0-only OR Commercial` expression), so `audit:headers` and the full `check-all` gate pass on the moved `v80.7.0` tag.
