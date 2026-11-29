@@ -206,15 +206,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp svelte.config.js svelte.config.js.vercel
+          # The kit 3 owner decision moved the whole kit config into
+          # vite.config.ts, so svelte.config.js no longer exists on the
+          # tree. The backup/restore below is a legacy safety net only:
+          # when the file is present it is protected, when it is absent
+          # the prerender injection into +layout.ts alone carries the
+          # static build contract. Never hard-fail on an absent legacy
+          # file - the build itself is the contract.
+          had_svelte_config=0
+          if [ -f svelte.config.js ]; then
+            had_svelte_config=1
+            cp svelte.config.js svelte.config.js.vercel
+          fi
           had_layout_ts=0
           if [ -f src/routes/+layout.ts ]; then
             had_layout_ts=1
             cp src/routes/+layout.ts src/routes/+layout.ts.vercel
           fi
           cleanup() {
-            cp svelte.config.js.vercel svelte.config.js
-            rm -f svelte.config.js.vercel
+            if [ "$had_svelte_config" -eq 1 ]; then
+              cp svelte.config.js.vercel svelte.config.js
+              rm -f svelte.config.js.vercel
+            fi
             if [ "$had_layout_ts" -eq 1 ]; then
               mv src/routes/+layout.ts.vercel src/routes/+layout.ts
             else

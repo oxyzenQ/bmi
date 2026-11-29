@@ -1140,6 +1140,7 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
 ### Fixed
 
 - **Headers gate compliance** — the honor note (`an-honor-to-curiosity.md`) now carries the masterclass SPDX header block (copyright line plus the `AGPL-3.0-only OR Commercial` expression), so `audit:headers` and the full `check-all` gate pass on the moved `v80.7.0` tag.
+- **Release lane static build** — the "Build static project" step no longer hard-fails when `svelte.config.js` is absent: the kit 3 owner decision moved the whole kit config into `vite.config.ts`, so the legacy config backup/restore in the release build is now conditional and the `prerender = true` injection into `+layout.ts` alone carries the static build contract. Verified locally: the prerender build completes green with no legacy config file on the tree, and the cleanup path restores the tree state either way.
 
 ### Chore
 
