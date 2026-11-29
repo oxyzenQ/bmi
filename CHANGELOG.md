@@ -57,6 +57,17 @@ v80.0.0-night.1
 
 - **The pre-LTS honesty pass** _(night-focus-2)_: nine stale claims fixed across README, DORMANT.md, furthermore.md, the two consolidated audits, and SECURITY.md — the at-rest limitation line now names the night-cafe-10 unlock door (README carried the pre-cafe-9 "no production flow" wording), the runtime-proof claim count reads nineteen, the Argon2id surfaces carry the device-tier ladder, DORMANT.md names SvelteKit 3, the engineering audit gains the Node 26 and lane-retirement sync notes (its §4.1/§4.2 tables predate the 2026-11-15 bump and the 2026-11-22 retirements), the security audit's queue marks the img-src tightening, the stale WASM comment, and the kit 3 advisory fix DONE, and the changelog-range line points at v80.6.2. Receipts: docs/audit-night-focus-2.md.
 
+## [80.7.0-dragon.1]
+
+### Changed
+
+- **Internal research: release notes go default, the custom generator retires (night-simple-1)** _(af0cbdf)_
+
+### Fixed
+
+- **Internal research: headers gate compliance for the honor note** _(56cfc91)_
+- **Internal research: release static build survives the kit 3 layout** _(73978f2)_
+
 ## [80.6.2]
 
 ### Changed
