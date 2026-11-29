@@ -1137,6 +1137,10 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
 
 ## [Unreleased]
 
+### Fixed
+
+- **Headers gate compliance** — the honor note (`an-honor-to-curiosity.md`) now carries the masterclass SPDX header block (copyright line plus the `AGPL-3.0-only OR Commercial` expression), so `audit:headers` and the full `check-all` gate pass on the moved `v80.7.0` tag.
+
 ### Chore
 
 - **Demo asset refresh** — re-captured all five demo screenshots (welcome, empty gauge, active gauge, calculator results, BMI snapshot) from the current v80.7.0 build, so the README demo section shows the shipped logo master and the `Stellar v80.7.0` footer instead of the stale `v80.0.0-night.2` branding. The capture states mirror the previous demo ledger exactly (gauge `20.45` normal, snapshot `26.86`/`21.37`/`22.00` at `79%`, BMI prime `0.82`). `assets/signature.b3sum` and the signature-assets.md table rows moved in the same commit as the bytes, per the documented brand-surface refresh policy.
