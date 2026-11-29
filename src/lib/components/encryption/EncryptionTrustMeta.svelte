@@ -22,7 +22,7 @@
 	<div class="bmi-strong-warning">
 		<span class="bmi-strong-warning__icon"><AlertCircle size={16} /></span>
 		<span class="bmi-strong-warning__text"
-			>{warningLabel}{#if warningHighlight}<strong> {warningHighlight}</strong>{/if}</span
+			>{warningLabel}{#if warningHighlight}<strong>{warningHighlight}</strong>{/if}</span
 		>
 	</div>
 </div>

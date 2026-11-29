@@ -584,6 +584,13 @@
 .bmi-strong-warning__text strong {
 	color: var(--cat-amber-solid);
 	font-weight: 600;
+	/* the sentence space before the highlight lives in the ::below rule:
+	   a markup space at that position is eaten by the Svelte whitespace
+	   condensing once prettier reflows the block (night-read-1) */
+}
+
+.bmi-strong-warning__text strong::before {
+	content: ' ';
 }
 
 /* ==============================
