@@ -10,6 +10,7 @@ For the full architectural context behind any release, see [`docs/furthermore.md
 
 ## [Released]
 
+v80.7.1
 v80.7.0
 v80.6.2
 v80.6.2-dragon.1
@@ -37,10 +38,26 @@ v80.0.0
 v80.0.0-night.2
 v80.0.0-night.1
 
+## [80.7.1]
+
+### Changed
+
+- **Release notes go default** — the release lane's custom changelog generator is retired (night-simple-1): the "Generate changelog" step with its prerelease/stable tag-span filter no longer runs, and the release page renders GitHub's native auto-generated notes — the same "What's Changed" list every GitHub project shows, with zero custom code to maintain. The tag-signing, draft-immutable, three-digest sidecar and attestation contracts are untouched.
+
+### Fixed
+
+- **Headers gate compliance** — the honor note (`an-honor-to-curiosity.md`) now carries the masterclass SPDX header block (copyright line plus the `AGPL-3.0-only OR Commercial` expression), so `audit:headers` and the full `check-all` gate pass on the moved `v80.7.0` tag.
+- **Release lane static build** — the "Build static project" step no longer hard-fails when `svelte.config.js` is absent: the kit 3 owner decision moved the whole kit config into `vite.config.ts`, so the legacy config backup/restore in the release build is now conditional and the `prerender = true` injection into `+layout.ts` alone carries the static build contract. Verified locally: the prerender build completes green with no legacy config file on the tree, and the cleanup path restores the tree state either way.
+
+### Chore
+
+- **Demo asset refresh** — re-captured all five demo screenshots (welcome, empty gauge, active gauge, calculator results, BMI snapshot) from the current v80.7.0 build, so the README demo section shows the shipped logo master and the `Stellar v80.7.0` footer instead of the stale `v80.0.0-night.2` branding. The capture states mirror the previous demo ledger exactly (gauge `20.45` normal, snapshot `26.86`/`21.37`/`22.00` at `79%`, BMI prime `0.82`). `assets/signature.b3sum` and the signature-assets.md table rows moved in the same commit as the bytes, per the documented brand-surface refresh policy.
+
 ## [80.7.0]
 
 ### Added
 
+- **release v80.7.0 learning, into the darkness** _(5a80243)_
 - **Runtime proof claim P17 — the install flow joins the real-browser battery** _(night-silent-2)_: the production build serves a Chrome-installable manifest (the shell-declared link resolves, every icon decodes to its declared PNG size, the 192+512 any pair and the maskable tier ride, display is standalone, the service worker is live). The claim set reads nineteen (P1a–P17) across README, DORMANT.md, and furthermore.md.
 
 ### Changed
@@ -1147,16 +1164,3 @@ When waking the project after a dormant period, expect `bun audit` to flag advis
 _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` tags; sections from the `v*` tag era onward match `package.json` directly. Commits referenced by short SHA can be inspected via `git show <sha>`._
 
 ## [Unreleased]
-
-### Changed
-
-- **Release notes go default** — the release lane's custom changelog generator is retired (night-simple-1): the "Generate changelog" step with its prerelease/stable tag-span filter no longer runs, and the release page renders GitHub's native auto-generated notes — the same "What's Changed" list every GitHub project shows, with zero custom code to maintain. The tag-signing, draft-immutable, three-digest sidecar and attestation contracts are untouched.
-
-### Fixed
-
-- **Headers gate compliance** — the honor note (`an-honor-to-curiosity.md`) now carries the masterclass SPDX header block (copyright line plus the `AGPL-3.0-only OR Commercial` expression), so `audit:headers` and the full `check-all` gate pass on the moved `v80.7.0` tag.
-- **Release lane static build** — the "Build static project" step no longer hard-fails when `svelte.config.js` is absent: the kit 3 owner decision moved the whole kit config into `vite.config.ts`, so the legacy config backup/restore in the release build is now conditional and the `prerender = true` injection into `+layout.ts` alone carries the static build contract. Verified locally: the prerender build completes green with no legacy config file on the tree, and the cleanup path restores the tree state either way.
-
-### Chore
-
-- **Demo asset refresh** — re-captured all five demo screenshots (welcome, empty gauge, active gauge, calculator results, BMI snapshot) from the current v80.7.0 build, so the README demo section shows the shipped logo master and the `Stellar v80.7.0` footer instead of the stale `v80.0.0-night.2` branding. The capture states mirror the previous demo ledger exactly (gauge `20.45` normal, snapshot `26.86`/`21.37`/`22.00` at `79%`, BMI prime `0.82`). `assets/signature.b3sum` and the signature-assets.md table rows moved in the same commit as the bytes, per the documented brand-surface refresh policy.

@@ -1,7 +1,7 @@
 {
 	"name": "bmi-stellar",
 	"private": true,
-	"version": "80.7.0-dragon.1",
+	"version": "80.7.1",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev --host",
