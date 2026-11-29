@@ -1,6 +1,34 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
-
+# =============================================================================
+# CI Pipeline — runs on every push and PR to main
+# =============================================================================
+#
+# night-stellar-dragon-1 (the zelynic shape, imported whole): the sixteen
+# hand-rolled steps this lane carried were a line-by-line duplicate of
+# scripts/build.sh check-all — the canonical local gate whose header has
+# promised since it was written: "Mirrors .github/workflows/ci.yml ... so
+# what passes locally passes in CI." One contract, one place: the job now
+# runs the script itself, so the gate CI enforces is the same invocation
+# the owner runs before every commit and the two can never drift apart
+# (the reference's NIGHT-boost-7 dedup discipline, applied to the
+# Stellar-side gate). The display name says what the job runs — a reader
+# who wants the exact contract copies the name straight into a terminal
+# and gets the same gate locally. The collapse also STRICTENS the lane:
+# audit:supply-chain and audit:proof-manifest ride check-all but never
+# rode the hand-rolled steps. -q is the essentials-only log shape:
+# per-check OK lines, warnings, failures — no banners.
+#
+# The GITHUB_TOKEN hardening rides the same import (the estate-wide
+# checkout rule the reference carries): persist-credentials: false — the
+# token never persists into the workspace's .git/config, and no step
+# here reads git credentials, so a gate's `git config -l` must not find
+# them.
+#
+# The publish and clock lanes keep their dedicated triggers outside this
+# file (release.yml on v* tags; maintenance.yml, codeql.yml,
+# security-audit.yml on their crons; runtime-proof.yml on the Sunday
+# clock plus dispatch — they watch external state, not the tree).
 ---
 name: Stellar Guard - CI
 
@@ -20,20 +48,27 @@ env:
   VERCEL_NODE_RUNTIME: nodejs26.x
 
 jobs:
-  ci:
-    name: Build & Test
+  check:
+    # The display name IS the invocation: copy it into a terminal and
+    # get the same gate locally (the reference's naming law).
+    name: build.sh check-all -q
     # Pinned to ubuntu-26.04 explicitly: the ubuntu-latest label migrates to
     # Ubuntu 26.04 between Oct 19 and Nov 19, 2026 (runner-images #14748), and
     # 24.04 ages out eventually - this repo rides the new LTS by pin instead
     # of inheriting label drift.
     runs-on: ubuntu-26.04
-    # Full gate (audit, format, loc, headers, branding, pwa, typecheck,
-    # lint, test, build) takes ~5 min; 10 caps a hung runner at 2x.
-    timeout-minutes: 10
+    # Full gate (16 steps: format + 11 audits + type-check + lint +
+    # test:ci + build + artifact provenance) takes ~5 min warm; 15 caps a
+    # hung runner with the two gates the collapse added in the budget.
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
+        with:
+          # GITHUB_TOKEN hardening (the estate-wide checkout rule): the
+          # token never persists into the workspace's .git/config.
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0, SHA pin
@@ -68,54 +103,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Dependency audit
-        run: bun run audit:deps
-
-      - name: Format check
-        run: bun run format:check
-
-      - name: LOC check
-        run: bun run audit:loc
-
-      - name: Scripts LOC check
-        run: bash scripts/gates/check-scripts-loc.sh
-
-      - name: Header check
-        run: bun run audit:headers
-
-      - name: Version sync check
-        run: bun run audit:version-sync
-
-      - name: Branding check
-        run: bun run audit:branding
-
-      - name: Signature check
-        run: bun run audit:signature
-
-      - name: PWA offline-shell check
-        run: bun run audit:pwa-offline
-
-      - name: Type check
-        run: bun run check
-
-      - name: Lint
-        run: bun run lint
-
-      - name: Test
-        run: bun run test:ci
-
-      - name: Build
-        run: bun run build
-
-      # night-netrunner-Z1 (C1b): the built bundle, not the source
-      # tree, is what a user downloads. Zero plaintext identity, the
-      # D3 publisher pair present, the offline seats intact - the
-      # artifact-level half of the depth matrix.
-      - name: Artifact provenance check
-        run: bun run audit:artifact
+      # The whole gate, the canonical invocation (night-stellar-dragon-1):
+      # what this step runs is exactly what the owner runs before every
+      # commit — format + the 11 audits + type-check + lint + test:ci +
+      # build + artifact provenance, per-check OK lines in -q.
+      - name: Run quality gate (build.sh check-all)
+        run: bash scripts/build.sh check-all -q
 
   wasm-provenance:
-    name: Rust engine provenance
     # The committed embedded artifact must be the built artifact: this
     # lane rebuilds engine/argon2id (toolchain pinned in
     # rust-toolchain.toml, rustup resolves it on the runner) and demands
@@ -124,13 +119,19 @@ jobs:
     # formatting and clippy gates ride the same pinned toolchain (the
     # zelynic per-push Rust quality shape): the engine is the one Rust
     # seat in the tree and every push that touches anything proves the
-    # whole artifact chain, not just the digest.
+    # whole artifact chain, not just the digest. The display name is the
+    # primary invocation (the naming law); fmt/clippy/deny follow it in
+    # the body.
+    name: bash scripts/ci/wasm-provenance.sh
     runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
+        with:
+          # GITHUB_TOKEN hardening (the estate-wide checkout rule).
+          persist-credentials: false
 
       - name: Cache cargo registry and engine target tree
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0, SHA pin
