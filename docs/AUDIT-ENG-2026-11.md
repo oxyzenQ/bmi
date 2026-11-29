@@ -248,7 +248,7 @@ hosted app had has no toolchain analog.
 
 ### 4.3 Dependency freshness against the live registry (refreshed 2026-11-29, first run 2026-11-04)
 
-`bun.lock` holds 460 packages; all 33 direct dependencies resolve, and
+`bun.lock` holds ~420 packages; all direct dependencies resolve, and
 all 11 security overrides land at their intended floors (`undici
 7.30.1`, `cookie 2.0.2`, `tar 7.5.22`, `devalue 5.9.4`,
 `brace-expansion 5.0.12`, `source-map-js 1.2.2`,
@@ -266,7 +266,7 @@ resolver unblocking the framework.
 | eslint                   | `10.14.0` | `10.14.0`       | current                                                                                                                                                                                                         |
 | prettier                 | `3.9.10`  | `3.9.10`        | current                                                                                                                                                                                                         |
 | svelte-check             | `4.7.8`   | `4.7.8`         | current                                                                                                                                                                                                         |
-| esbuild                  | `0.28.2`  | `0.28.2`        | current                                                                                                                                                                                                         |
+| esbuild                  | `0.28.2`  | `0.28.2`        | current; promoted to a direct devDependency by kit 3 — the module service-worker bundling rides vite's worker esbuild transform, and the override floor alone installs nothing                                  |
 | svelte                   | `5.59.2`  | `5.59.2`        | current                                                                                                                                                                                                         |
 | @noble/hashes            | `2.2.0`   | `2.4.0`         | same major; crypto, exact pin, no weakening                                                                                                                                                                     |
 | @sveltejs/kit            | `3.1.1`   | `3.4.1`         | current major (the 3.0.0 owner decision landed 2026-11-29); minors behind                                                                                                                                       |
