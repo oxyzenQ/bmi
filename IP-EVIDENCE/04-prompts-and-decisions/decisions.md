@@ -38,11 +38,25 @@ commit-to-be) that carries it; nothing here is invented after the fact.
   for the lifetime of the project; superseded artwork is preserved, not
   destroyed; provenance is maintained as a verifiable trail. This
   directory is that trail, and the selected master is declared frozen as
-  of night-art-1 (this commit).
+  of night-art-1.
+- **D6 — the Evidence Hash Standard.** The owner sets BLAKE3, SHA-512,
+  and SHAKE256-512 as the default evidence hashes across all projects,
+  with SHA-256 demoted to an optional compatibility digest: three lanes
+  from three hash families buy algorithm diversity and long-term
+  verification, and SHAKE256 must state its output length explicitly —
+  here fixed at 64 bytes via `hashlib.shake_256(...).hexdigest(64)`. The
+  single SHA-256 manifest of D5 becomes `manifests/` with three lanes
+  over the identical file set, mirroring the three-digest sidecars the
+  repository already ships for release verification (README "Release
+  Verification" — the claim was verified in the repo before adoption).
+  Multi-hash proves integrity and diversifies algorithms; it does not
+  replace timestamps, digital signatures, or the chronology, and it does
+  not independently guarantee a legal ownership outcome. night-art-1b
+  (this commit).
 
 ## Where the raw prompts live
 
-The creative instructions that drove D1-D5 are the owner's repository
+The creative instructions that drove D1-D6 are the owner's repository
 records themselves: the commit messages, the owner-written recipes in
 `assets/tools.md`, and the signed commit trail on the remote. The live
 agent chat is intentionally not part of the repository evidence; every

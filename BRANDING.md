@@ -135,13 +135,17 @@ the standard **immutable master · production-peak · LTS**:
   governance archive and provenance policies as the consolidated
   [`IP-EVIDENCE/`](IP-EVIDENCE/timeline.md) trail (00-original-master,
   01-design-iterations, 02-selected-master, 03-human-design-contributions,
-  04-prompts-and-decisions, 05-source-files, `timeline.md`,
-  `SHA256SUMS.txt`) instead of duplicating the same bytes in a second
-  archive tree. Only the officially selected master stays in the active
-  master directory (`assets/`).
+  04-prompts-and-decisions, 05-source-files, `timeline.md`, `manifests/`
+  with its three hash lanes) instead of duplicating the same bytes in a
+  second archive tree. Only the officially selected master stays in the
+  active master directory (`assets/`).
 - **Provenance — time is proof.** The evidence trail records the lineage
-  and every decision with verified digests; re-verify integrity with
-  `sha256sum -c IP-EVIDENCE/SHA256SUMS.txt` from the repository root. The
+  and every decision with verified digests; integrity is locked by three
+  hash lanes under `IP-EVIDENCE/manifests/` (BLAKE3, SHA-512,
+  SHAKE256-512 — the owner's Evidence Hash Standard, with SHA-256 kept
+  only as an optional compatibility digest): re-verify from the
+  repository root with `sha512sum -c IP-EVIDENCE/manifests/SHA512SUMS.txt`
+  and `b3sum -c IP-EVIDENCE/manifests/BLAKE3SUMS.txt`. The
   BLAKE3 supply-chain lock on the active brand surface remains the law of
   section 3.1 (`assets/signature.b3sum`, enforced by the signature-assets
   gate).

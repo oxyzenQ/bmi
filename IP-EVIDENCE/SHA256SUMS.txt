@@ -1,8 +1,0 @@
-42cb038cb34550bf773e02792d09908e9c47bfac9bfca0b840dfb9543a86052f  IP-EVIDENCE/00-original-master/bmi-original-logo-2026.png
-0938508c143e5df6a4e40e177a4f95ca5f12db14d1feb29b0b1c1470bab38a63  IP-EVIDENCE/01-design-iterations/night-z-pick/bmi-original-logo-2026.png
-48635114785f5d87cbaa0f9e78e53739a7fd6bfdd20e163f06e684a18b4a7bd7  IP-EVIDENCE/01-design-iterations/night-z-pick/z.png
-a1d2898c4f4674583dc8ade4c2fa966e87c518921b7068efe1769dc5726b2d0b  IP-EVIDENCE/02-selected-master/bmi-original-logo-2026.png
-b0669df639d3c4c385441888cfa73a5b57bcfcc4d750172bf4ad4dca99e1ec92  IP-EVIDENCE/03-human-design-contributions/README.md
-00eb3a898aaf74ad281eea3941eb3e78176db1985bc167fe6128a981088c47ec  IP-EVIDENCE/04-prompts-and-decisions/decisions.md
-018aa234fabea53b9fcc48f69fd45fa3b0c6c91761379ca5d76d59b127b0255e  IP-EVIDENCE/05-source-files/z.png
-8fcc15f0e2bed7469a6c3190aa0353487f531685f21bf0ad47b0a1853e4c1055  IP-EVIDENCE/timeline.md
