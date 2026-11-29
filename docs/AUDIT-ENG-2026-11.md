@@ -260,19 +260,19 @@ its postbuild analyse dies on 0.7.2's CommonJS-only export shape
 source imports `cookie` directly, so the floor bump is purely the
 resolver unblocking the framework.
 
-| Package                  | Resolved  | Registry latest | Standing                                                                  |
-| ------------------------ | --------- | --------------- | ------------------------------------------------------------------------- |
-| vite                     | `8.4.0`   | `8.4.0`         | current                                                                   |
-| eslint                   | `10.14.0` | `10.14.0`       | current                                                                   |
-| prettier                 | `3.9.10`  | `3.9.10`        | current                                                                   |
-| svelte-check             | `4.7.8`   | `4.7.8`         | current                                                                   |
-| esbuild                  | `0.28.2`  | `0.28.2`        | current                                                                   |
-| svelte                   | `5.59.2`  | `5.59.2`        | current                                                                   |
-| @noble/hashes            | `2.2.0`   | `2.4.0`         | same major; crypto, exact pin, no weakening                               |
-| @sveltejs/kit            | `3.1.1`   | `3.4.1`         | current major (the 3.0.0 owner decision landed 2026-11-29); minors behind |
-| typescript               | `6.0.3`   | `7.0.2`         | next major; empirically blocked (see below)                               |
-| vitest                   | `4.1.12`  | `5.1.0`         | next major exists; deliberate pin                                         |
-| @sveltejs/adapter-vercel | `7.0.5`   | `7.0.5`         | current (paired with kit 3)                                               |
+| Package                  | Resolved  | Registry latest | Standing                                                                                                                                                                                                        |
+| ------------------------ | --------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| vite                     | `8.3.5`   | `8.4.0`         | same major, pinned below 8.4.0: 8.4.0 drops esbuild (transformWithEsbuild requires it installed separately) and the svelte preprocess chain dies on a fresh install — revisit on the transformWithOxc migration |
+| eslint                   | `10.14.0` | `10.14.0`       | current                                                                                                                                                                                                         |
+| prettier                 | `3.9.10`  | `3.9.10`        | current                                                                                                                                                                                                         |
+| svelte-check             | `4.7.8`   | `4.7.8`         | current                                                                                                                                                                                                         |
+| esbuild                  | `0.28.2`  | `0.28.2`        | current                                                                                                                                                                                                         |
+| svelte                   | `5.59.2`  | `5.59.2`        | current                                                                                                                                                                                                         |
+| @noble/hashes            | `2.2.0`   | `2.4.0`         | same major; crypto, exact pin, no weakening                                                                                                                                                                     |
+| @sveltejs/kit            | `3.1.1`   | `3.4.1`         | current major (the 3.0.0 owner decision landed 2026-11-29); minors behind                                                                                                                                       |
+| typescript               | `6.0.3`   | `7.0.2`         | next major; empirically blocked (see below)                                                                                                                                                                     |
+| vitest                   | `4.1.12`  | `5.1.0`         | next major exists; deliberate pin                                                                                                                                                                               |
+| @sveltejs/adapter-vercel | `7.0.5`   | `7.0.5`         | current (paired with kit 3)                                                                                                                                                                                     |
 
 The kit 3 owner decision landed on 2026-11-29 (night-stellar-dragon-2,
 the official `sv migrate sveltekit-3` codemod plus the manual
