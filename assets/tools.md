@@ -16,7 +16,10 @@ The master logo ships 1254x1254 at
 the manifest and `src/app.html` render the derivatives at 128-1024. Cut
 the rounded alpha mask once at the master size (68 px corner radius, the
 same recipe as the sibling zelynic notes) and resize afterwards, so every
-derivative shares one rounded master:
+derivative shares one rounded master. The plate has shipped pre-rounded
+since the z pick landed (night-z-pick): re-running the cut on the
+committed master is idempotent — `-alpha off` makes CopyOpacity replace
+the alpha channel, so the output bytes come out stable.
 
 ```sh
 magick assets/bmi-original-logo-2026.png \
@@ -41,14 +44,17 @@ magick static/assets/bmi-logo-masters-512.png -format '%[pixel:p{0,0}]' info:
 ## maskable icon (static/assets/bmi-logo-masters-512-maskable.png)
 
 A maskable icon is cropped to a circle by the launcher, so the emblem
-must sit inside the PWA safe zone: scale the square master to 368 px
-(72% of the 512 tile, inside the d = 0.8 circular safe area), center it
-on a canvas filled with the master's own corner color, and keep the
-result fully opaque and square-cornered — rounded alpha has no business
-in a maskable tile:
+must sit inside the PWA safe zone: scale the master to 368 px (72% of
+the 512 tile, inside the d = 0.8 circular safe area), center it on a
+canvas filled with the master's own background color — sampled just
+outside the 68 px corner cut at `p{127,2}`, because `p{2,2}` on the
+pre-rounded plate is transparent alpha — and keep the result fully
+opaque and square-cornered: rounded alpha has no business in the tile
+itself (the emblem's rounded corners composite over the background, so
+the alpha channel stays at 255 everywhere):
 
 ```sh
-bg=$(magick assets/bmi-original-logo-2026.png -format '%[pixel:p{2,2}]' info:)
+bg=$(magick assets/bmi-original-logo-2026.png -format '%[pixel:p{127,2}]' info:)
 magick -size 512x512 xc:"$bg" \
         \( assets/bmi-original-logo-2026.png -filter Lanczos -resize 368x368 \) \
         -gravity center -composite -strip -depth 8 \
