@@ -16,7 +16,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const lsStore = new Map<string, string>();
 vi.stubGlobal('localStorage', {
 	getItem: (k: string) => lsStore.get(k) ?? null,
-	setItem: (k: string, v: string) => lsStore.set(k, String(v)),
+	setItem: (k: string, v: string) => {
+		lsStore.set(k, String(v));
+		dbState.trace.push(`LS ${dbState.tag(v)}@${Math.round(performance.now())}`);
+	},
 	removeItem: (k: string) => lsStore.delete(k),
 	clear: () => lsStore.clear()
 });
@@ -26,7 +29,16 @@ vi.stubGlobal('localStorage', {
 // without a browser.
 const dbState = vi.hoisted(() => ({
 	meta: new Map<string, string>(),
-	kv: new Map<string, string>()
+	kv: new Map<string, string>(),
+	// Forensics (night-focus-2b): the rare CI mirror divergence (LS and
+	// IndexedDB holding different envelopes across the whole waitFor) needs
+	// the exact write order to be diagnosable. Every layer write and seal
+	// appends a tagged trace entry (envelope head slice + timestamp); the
+	// awaitSealedOpeningTo helper dumps this ledger into the failure
+	// message on waitFor timeout, so a CI flake arrives with its story.
+	trace: [] as string[],
+	tag: (envelope: string | null | undefined): string =>
+		envelope && envelope.startsWith('bmi-at-rest-v1:') ? envelope.slice(15, 27) : 'plain'
 }));
 
 vi.mock('../db', () => ({
@@ -35,6 +47,7 @@ vi.mock('../db', () => ({
 	dbMetaSet: vi.fn(async (key: string, value: string) => dbState.meta.set(key, value)),
 	dbSet: vi.fn(async (key: string, value: string) => {
 		dbState.kv.set(key, value);
+		dbState.trace.push(`IDB ${dbState.tag(value)}@${Math.round(performance.now())}`);
 	}),
 	dbRemove: vi.fn(async (key: string) => {
 		dbState.kv.delete(key);
@@ -64,7 +77,11 @@ vi.mock('../at-rest', async (importActual) => {
 		...actual,
 		sealAtRestValue: vi.fn(async (plaintext: string) => {
 			if (sealFlags.fail) throw new Error('forced seal failure');
-			return actual.sealAtRestValue(plaintext);
+			const sealed = await actual.sealAtRestValue(plaintext);
+			dbState.trace.push(
+				`SEAL len=${plaintext.length} ${dbState.tag(sealed)}@${Math.round(performance.now())}`
+			);
+			return sealed;
 		})
 	};
 });
@@ -148,15 +165,25 @@ async function awaitSealed(key: string): Promise<void> {
 
 /** Wait until the persisted seal opens back to exactly the expected plaintext, both layers agreeing. */
 async function awaitSealedOpeningTo(key: string, expected: string): Promise<void> {
-	await vi.waitFor(
-		async () => {
-			const raw = lsStore.get(key) ?? null;
-			expect(isAtRestTagged(raw)).toBe(true);
-			await expect(openAtRestValue(raw as string)).resolves.toBe(expected);
-			expect(dbState.kv.get(key)).toBe(raw);
-		},
-		{ timeout: 8000, interval: 50 }
-	);
+	dbState.trace.length = 0;
+	await vi
+		.waitFor(
+			async () => {
+				const raw = lsStore.get(key) ?? null;
+				expect(isAtRestTagged(raw)).toBe(true);
+				await expect(openAtRestValue(raw as string)).resolves.toBe(expected);
+				expect(dbState.kv.get(key)).toBe(raw);
+			},
+			{ timeout: 8000, interval: 50 }
+		)
+		.catch((err: unknown) => {
+			// Forensics (night-focus-2b): surface the exact write order behind
+			// the mirror divergence before rethrowing.
+			throw new Error(
+				`at-rest trace [${dbState.trace.join(', ')}] lsNow=${dbState.tag(lsStore.get(key))} idbNow=${dbState.tag(dbState.kv.get(key))}`,
+				{ cause: err }
+			);
+		});
 	await _getIdbWriteQueue(key);
 }
 
@@ -179,6 +206,7 @@ beforeEach(() => {
 	dbState.meta.clear();
 	dbState.kv.clear();
 	lsStore.clear();
+	dbState.trace.length = 0;
 	vi.mocked(dbBackupSave).mockClear();
 });
 
