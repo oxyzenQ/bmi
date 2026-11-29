@@ -70,7 +70,7 @@
 		"svelte-check": "^4.7.5",
 		"typescript": "6.0.3",
 		"typescript-eslint": "^8.60.1",
-		"vite": "^8.0.16",
+		"vite": "8.3.5",
 		"vitest": "4.1.12",
 		"cookie": "2.0.2"
 	},
@@ -125,7 +125,7 @@
 		"esbuild": "^0.28.1",
 		"undici": "^7.29.1",
 		"tar": "^7.5.22",
-		"vite": "^8.0.16",
+		"vite": "8.3.5",
 		"postcss": "^8.5.25",
 		"brace-expansion": "^5.0.12",
 		"devalue": "^5.9.3",
