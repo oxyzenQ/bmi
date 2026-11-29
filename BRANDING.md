@@ -113,6 +113,39 @@ External projects or articles referencing BMI Stellar should:
 - Link to the official repository: <https://github.com/oxyzenQ/bmi>
 - Use the official logo without modification
 
+---
+
+## 8. Master identity governance (LTS, frozen)
+
+The owner's Master Logo & Asset Governance applies to this repository with
+the standard **immutable master · production-peak · LTS**:
+
+- **Immutability.** The selected master at
+  [`assets/bmi-original-logo-2026.png`](assets/bmi-original-logo-2026.png)
+  is permanently frozen for the lifetime of the project — no redesign,
+  regeneration, replacement, or reinterpretation. Only technically
+  necessary asset conversions are permitted, and every exported asset must
+  preserve the original visual identity. Implementation changes; identity
+  never changes.
+- **Platform adaptation.** The web/PWA surface ships the eight signed
+  derivatives in `static/assets/` (section 3.1); no decorative branding
+  enters runtime or data-path code.
+- **Archival continuity.** Superseded artwork is preserved byte-exact,
+  never destroyed, with original filenames kept: bmi implements the
+  governance archive and provenance policies as the consolidated
+  [`IP-EVIDENCE/`](IP-EVIDENCE/timeline.md) trail (00-original-master,
+  01-design-iterations, 02-selected-master, 03-human-design-contributions,
+  04-prompts-and-decisions, 05-source-files, `timeline.md`,
+  `SHA256SUMS.txt`) instead of duplicating the same bytes in a second
+  archive tree. Only the officially selected master stays in the active
+  master directory (`assets/`).
+- **Provenance — time is proof.** The evidence trail records the lineage
+  and every decision with verified digests; re-verify integrity with
+  `sha256sum -c IP-EVIDENCE/SHA256SUMS.txt` from the repository root. The
+  BLAKE3 supply-chain lock on the active brand surface remains the law of
+  section 3.1 (`assets/signature.b3sum`, enforced by the signature-assets
+  gate).
+
 <!-- BMI-DISCLAIMER -->
 <!--
   Documentation Disclaimer — read before relying on any data point.
