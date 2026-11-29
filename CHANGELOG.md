@@ -1136,3 +1136,7 @@ When waking the project after a dormant period, expect `bun audit` to flag advis
 _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` tags; sections from the `v*` tag era onward match `package.json` directly. Commits referenced by short SHA can be inspected via `git show <sha>`._
 
 ## [Unreleased]
+
+### Chore
+
+- **Demo asset refresh** — re-captured all five demo screenshots (welcome, empty gauge, active gauge, calculator results, BMI snapshot) from the current v80.7.0 build, so the README demo section shows the shipped logo master and the `Stellar v80.7.0` footer instead of the stale `v80.0.0-night.2` branding. The capture states mirror the previous demo ledger exactly (gauge `20.45` normal, snapshot `26.86`/`21.37`/`22.00` at `79%`, BMI prime `0.82`). `assets/signature.b3sum` and the signature-assets.md table rows moved in the same commit as the bytes, per the documented brand-surface refresh policy.
