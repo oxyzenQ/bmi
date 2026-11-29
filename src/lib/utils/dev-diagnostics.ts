@@ -17,7 +17,7 @@
  *   __bmi_dev.trace()         // Show current session trace ID
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { STORAGE_KEYS, storageGet, isStorageAvailable } from './storage';
 import { isIndexedDbAvailable } from './db';
 import { getEncryptionStatus } from './crypto';

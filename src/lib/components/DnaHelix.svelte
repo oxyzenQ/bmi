@@ -26,7 +26,7 @@
 	 * are not prose); the label carries the narration instead.
 	 */
 	import { onMount } from 'svelte';
-	import { helixFrame, helixSlot } from '$lib/utils/dna-helix';
+	import { helixFrame, helixSlot } from '#lib/utils/dna-helix.ts';
 
 	/** The poll slice in ms: the slot clock's wake cadence. */
 	const POLL_MS = 25;

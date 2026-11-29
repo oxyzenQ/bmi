@@ -3,8 +3,8 @@
 
 <script lang="ts">
 	import { AlertTriangle } from 'lucide-svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { BMI_STELLAR_SIGNATURE_BUILDER } from '$lib/utils/signature';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { BMI_STELLAR_SIGNATURE_BUILDER } from '#lib/utils/signature.ts';
 
 	let { currentYear }: { currentYear: number } = $props();
 	let _rv = $derived($localeVersion);

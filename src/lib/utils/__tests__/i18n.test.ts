@@ -19,7 +19,7 @@ vi.mock('$app/environment', () => ({
 }));
 
 // Mock storage (used by initLocale)
-vi.mock('$lib/utils/storage', () => ({
+vi.mock('#lib/utils/storage.ts', () => ({
 	STORAGE_KEYS: {
 		HISTORY: 'bmi.history',
 		UNIT_SYSTEM: 'bmi.unitSystem',
@@ -33,7 +33,7 @@ vi.mock('$lib/utils/storage', () => ({
 }));
 
 // Mock warn-dev (suppress console output in tests)
-vi.mock('$lib/utils/warn-dev', () => ({
+vi.mock('#lib/utils/warn-dev.ts', () => ({
 	warnDev: vi.fn()
 }));
 
@@ -45,7 +45,7 @@ import {
 	setLocale,
 	initLocale,
 	localeVersion
-} from '$lib/i18n';
+} from '#lib/i18n/index.ts';
 import { get } from 'svelte/store';
 
 beforeEach(() => {

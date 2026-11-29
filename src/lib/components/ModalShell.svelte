@@ -4,7 +4,7 @@
 <script lang="ts">
 	import { untrack, onDestroy } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import { acquireScrollLock } from '$lib/utils/scroll-lock';
+	import { acquireScrollLock } from '#lib/utils/scroll-lock.ts';
 
 	interface Props {
 		show: boolean;

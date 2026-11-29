@@ -2,9 +2,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import ModalShell from '$lib/components/ModalShell.svelte';
+	import ModalShell from '#lib/components/ModalShell.svelte';
 	import { ScrollText, GitCommitHorizontal } from 'lucide-svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
 	import { changelogLatest } from 'virtual:changelog-latest';
 
 	interface Props {

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import type { EncryptionImportMeta } from '$lib/types/encryption-modal';
+	import type { EncryptionImportMeta } from '#lib/types/encryption-modal.ts';
 
 	interface Props {
 		meta: EncryptionImportMeta;

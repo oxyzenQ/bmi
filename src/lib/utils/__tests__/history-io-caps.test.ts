@@ -41,7 +41,7 @@ describe('the import record-count cap (night-depth-hardening-5)', () => {
 	});
 
 	it('maps the refusal through i18n for every locale key', async () => {
-		const { t } = await import('$lib/i18n');
+		const { t } = await import('#lib/i18n/index.ts');
 		const message = t('history.too_many_records');
 		expect(message).toBeTruthy();
 		expect(message).not.toBe('history.too_many_records');

@@ -8,18 +8,18 @@
  * Svelte 5 components can use $store syntax or $derived to react.
  *
  * Usage:
- *   import { t, initLocale, setLocale } from '$lib/i18n';
+ *   import { t, initLocale, setLocale } from '#lib/i18n/index.ts';
  *   // In Svelte templates: { t('form.age_label') }
  *   // With interpolation:  { t('results.bmi_of', { n: 25.3, category: 'Normal' }) }
  *   // Change locale: setLocale('ja')
  */
 
-import { browser } from '$app/environment';
-import { STORAGE_KEYS, storageGet, storageSet } from '$lib/utils/storage';
+import { browser } from '$app/env';
+import { STORAGE_KEYS, storageGet, storageSet } from '#lib/utils/storage.ts';
 import { get, writable } from 'svelte/store';
 import type { Locale, LocaleInfo, TParams, TranslationDict } from './types';
 export type { Locale, LocaleInfo, TParams, TranslationDict } from './types';
-import { warnDev } from '$lib/utils/warn-dev';
+import { warnDev } from '#lib/utils/warn-dev.ts';
 
 // Pre-import English synchronously — always available as fallback
 import enDict from './locales/en';

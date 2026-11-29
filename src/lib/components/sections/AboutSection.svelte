@@ -21,19 +21,19 @@
 		Info,
 		ScrollText
 	} from 'lucide-svelte';
-	import GitHubMark from '$lib/ui/GitHubMark.svelte';
-	import ChangelogFloat from '$lib/components/ChangelogFloat.svelte';
-	import NotifyFloat from '$lib/components/NotifyFloat.svelte';
-	import StagingSpinner from '$lib/components/StagingSpinner.svelte';
-	import { promptPwaInstall, pwaInstallState } from '$lib/stores/pwa-install';
-	import { applyPwaUpdate, checkForPwaUpdate, pwaUpdateState } from '$lib/stores/pwa-update';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { getStellarVersionLabel, getAppVersionDisplay } from '$lib/utils/app-version';
+	import GitHubMark from '#lib/ui/GitHubMark.svelte';
+	import ChangelogFloat from '#lib/components/ChangelogFloat.svelte';
+	import NotifyFloat from '#lib/components/NotifyFloat.svelte';
+	import StagingSpinner from '#lib/components/StagingSpinner.svelte';
+	import { promptPwaInstall, pwaInstallState } from '#lib/stores/pwa-install.ts';
+	import { applyPwaUpdate, checkForPwaUpdate, pwaUpdateState } from '#lib/stores/pwa-update.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { getStellarVersionLabel, getAppVersionDisplay } from '#lib/utils/app-version.ts';
 	import {
 		BMI_STELLAR_SIGNATURE_BUILDER,
 		BMI_STELLAR_SIGNATURE_CONTACT,
 		provenanceView
-	} from '$lib/utils/signature';
+	} from '#lib/utils/signature.ts';
 
 	let { gitCommitId, gitBranch }: { gitCommitId: string; gitBranch: string } = $props();
 	const appVersionTag = `v${getAppVersionDisplay()}`;

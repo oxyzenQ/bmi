@@ -216,7 +216,10 @@ const surfaces: Surface[] = [
 		label: 'About rows (src/lib/components/sections/AboutSection.svelte)',
 		path: 'src/lib/components/sections/AboutSection.svelte',
 		probe: (c) =>
-			c.includes("from '$lib/utils/signature'") &&
+			// The closing quote is left out on purpose: the import may be spelled
+			// '#lib/utils/signature' or '#lib/utils/signature.ts' (the kit 3
+			// subpath-imports style); the contract is the module identity.
+			c.includes("from '#lib/utils/signature") &&
 			c.includes('BMI_STELLAR_SIGNATURE') &&
 			c.includes('provenanceView') &&
 			c.includes('depthLine')
@@ -250,9 +253,13 @@ const surfaces: Surface[] = [
 		probe: (c) => c.includes('provenanceView') && c.includes('sig_report')
 	},
 	{
-		label: 'offline shell footer (src/service-worker.ts)',
-		path: 'src/service-worker.ts',
-		probe: (c) => c.includes("from '$lib/utils/signature'") && c.includes('BMI_STELLAR_SIGNATURE')
+		label: 'offline shell footer (src/service-worker/index.ts)',
+		path: 'src/service-worker/index.ts',
+		// The closing quote is left out of the probe on purpose: the import
+		// may be spelled '#lib/utils/signature' or '#lib/utils/signature.ts'
+		// (the kit 3 subpath-imports style), and the surface contract is the
+		// module identity, not the spelling.
+		probe: (c) => c.includes("from '#lib/utils/signature") && c.includes('BMI_STELLAR_SIGNATURE')
 	}
 ];
 

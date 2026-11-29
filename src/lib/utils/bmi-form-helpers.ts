@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-import type { ImportError } from '$lib/utils/history-io';
+import type { ImportError } from '#lib/utils/history-io.ts';
 
 export function sanitizeInteger(value: string): string {
 	return value.replace(/\D+/g, '').slice(0, 3);

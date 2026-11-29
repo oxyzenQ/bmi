@@ -1,11 +1,10 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
-
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { Target, Plus, Pencil, Trash2, Trophy } from 'lucide-svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { STORAGE_KEYS, storageGet, storageSet, storageRemove } from '$lib/utils/storage';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { STORAGE_KEYS, storageGet, storageSet, storageRemove } from '#lib/utils/storage.ts';
 
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change

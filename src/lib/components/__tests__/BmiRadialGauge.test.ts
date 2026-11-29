@@ -24,7 +24,7 @@ vi.hoisted(() => {
 
 import BmiRadialGauge from '../BmiRadialGauge.svelte';
 
-vi.mock('$lib/utils/performance', () => ({
+vi.mock('#lib/utils/performance', () => ({
 	getPerformanceTier: () => 'medium' as const,
 	prefersReducedMotion: () => false
 }));

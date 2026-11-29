@@ -1,6 +1,5 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
-
 <script lang="ts">
 	import {
 		BarChart3,
@@ -20,10 +19,10 @@
 	import { onDestroy } from 'svelte';
 	import { tweened } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
-	import { browser } from '$app/environment';
-	import { shareBmiResult, copyToClipboard, formatBmiText } from '$lib/utils/share';
-	import { shareBmiCard } from '$lib/utils/share-image';
-	import { t as _t, localeVersion } from '$lib/i18n';
+	import { browser } from '$app/env';
+	import { shareBmiResult, copyToClipboard, formatBmiText } from '#lib/utils/share.ts';
+	import { shareBmiCard } from '#lib/utils/share-image.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
 	import {
 		ACTIVITY_FACTORS,
 		computeBmrMifflinStJeor,
@@ -31,7 +30,7 @@
 		heightInputToMeters,
 		KG_TO_LBS,
 		toMetric
-	} from '$lib/utils/bmi-calculator';
+	} from '#lib/utils/bmi-calculator.ts';
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {

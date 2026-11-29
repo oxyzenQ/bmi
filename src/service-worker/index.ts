@@ -6,26 +6,40 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 
-import { base, build, files, version } from '$service-worker';
-import { BMI_STELLAR_SIGNATURE } from '$lib/utils/signature';
+// Kit 3 (night-stellar-dragon-2): $service-worker is gone. version rides
+// $app/env (still deployment-scoped - config.version.name defaults to a
+// build timestamp), the precache lists ride $app/manifest with the new
+// { path } shapes, and base rides resolve()/asset() from $app/paths.
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { asset, resolve } from '$app/paths';
+import { BMI_STELLAR_SIGNATURE } from '#lib/utils/signature.ts';
 import {
 	buildIntegrityManifest,
 	noteShellWrite,
 	verifyIntegrityGate,
 	verifyNextIntegrityEntry
-} from '$lib/utils/shell-integrity';
+} from '#lib/utils/shell-integrity.ts';
 
-const sw = self as unknown as ServiceWorkerGlobalScope;
+const sw = self;
 
 // Cache names
 const CACHE_NAME = `cache-${version}`;
 
 const RUNTIME_CACHE = `runtime-${version}`;
 
-const APP_SHELL_URL = `${base}/`;
+// The app shell lives at the base path root; resolve('') prefixes the
+// configured base (the $service-worker `base` export is gone in kit 3).
+const APP_SHELL_URL = resolve('');
 
-// Assets to cache immediately
-const PRECACHE_URLS = Array.from(new Set([...build, ...files]));
+// Assets to cache immediately: immutable build files resolve through the
+// base path, static assets through the assets path (the kit 3 shapes).
+const PRECACHE_URLS = Array.from(
+	new Set([
+		...immutable.map((entry) => resolve(entry.path)),
+		...assets.map((entry) => asset(entry.path))
+	])
+);
 
 const MAX_RUNTIME_ENTRIES = 60;
 

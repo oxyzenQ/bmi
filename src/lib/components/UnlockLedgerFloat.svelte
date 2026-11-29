@@ -11,10 +11,10 @@
 	 */
 	import { tick, untrack } from 'svelte';
 	import { LockKeyhole } from 'lucide-svelte';
-	import ModalShell from '$lib/components/ModalShell.svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { attemptLedgerUnlock } from '$lib/utils/at-rest-unlock';
-	import { warnDev } from '$lib/utils/warn-dev';
+	import ModalShell from '#lib/components/ModalShell.svelte';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { attemptLedgerUnlock } from '#lib/utils/at-rest-unlock.ts';
+	import { warnDev } from '#lib/utils/warn-dev.ts';
 
 	let _rv = $derived($localeVersion);
 	function t(key: string): string {

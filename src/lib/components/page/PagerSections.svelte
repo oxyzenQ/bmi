@@ -2,25 +2,25 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import { PAGER, SECTIONS, SPRING } from '$lib/utils/animation-config';
-	import { pagerSpring } from '$lib/utils/pager-spring';
-	import { attachJellyScroll as jellyScroll } from '$lib/utils/jelly-scroll';
-	import type { Activity, Gender, ImportNotifyResult } from '$lib/types/bmi-form';
-	import Hero from '$lib/ui/Hero.svelte';
-	import CalculatorSection from '$lib/components/page/CalculatorSection.svelte';
-	import GaugeSection from '$lib/components/page/GaugeSection.svelte';
-	import AboutSection from '$lib/components/sections/AboutSection.svelte';
-	import SettingsSection from '$lib/components/sections/SettingsSection.svelte';
+	import { PAGER, SECTIONS, SPRING } from '#lib/utils/animation-config.ts';
+	import { pagerSpring } from '#lib/utils/pager-spring.ts';
+	import { attachJellyScroll as jellyScroll } from '#lib/utils/jelly-scroll.ts';
+	import type { Activity, Gender, ImportNotifyResult } from '#lib/types/bmi-form.ts';
+	import Hero from '#lib/ui/Hero.svelte';
+	import CalculatorSection from '#lib/components/page/CalculatorSection.svelte';
+	import GaugeSection from '#lib/components/page/GaugeSection.svelte';
+	import AboutSection from '#lib/components/sections/AboutSection.svelte';
+	import SettingsSection from '#lib/components/sections/SettingsSection.svelte';
 
-	type BmiFormComponentType = typeof import('$lib/components/BmiForm.svelte').default;
-	type BmiResultsComponentType = typeof import('$lib/components/BmiResults.svelte').default;
-	type BmiRadialGaugeComponentType = typeof import('$lib/components/BmiRadialGauge.svelte').default;
-	type BmiHealthRiskComponentType = typeof import('$lib/components/BmiHealthRisk.svelte').default;
-	type BmiSnapshotComponentType = typeof import('$lib/components/BmiSnapshot.svelte').default;
+	type BmiFormComponentType = typeof import('#lib/components/BmiForm.svelte').default;
+	type BmiResultsComponentType = typeof import('#lib/components/BmiResults.svelte').default;
+	type BmiRadialGaugeComponentType = typeof import('#lib/components/BmiRadialGauge.svelte').default;
+	type BmiHealthRiskComponentType = typeof import('#lib/components/BmiHealthRisk.svelte').default;
+	type BmiSnapshotComponentType = typeof import('#lib/components/BmiSnapshot.svelte').default;
 	type BodyFatEstimateComponentType =
-		typeof import('$lib/components/BodyFatEstimate.svelte').default;
-	type ReferenceTableComponentType = typeof import('$lib/components/ReferenceTable.svelte').default;
-	type BmiGoalTrackerComponentType = typeof import('$lib/components/BmiGoalTracker.svelte').default;
+		typeof import('#lib/components/BodyFatEstimate.svelte').default;
+	type ReferenceTableComponentType = typeof import('#lib/components/ReferenceTable.svelte').default;
+	type BmiGoalTrackerComponentType = typeof import('#lib/components/BmiGoalTracker.svelte').default;
 
 	interface Props {
 		activeIndex: number;

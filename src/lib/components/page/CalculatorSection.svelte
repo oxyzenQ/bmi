@@ -2,10 +2,10 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import type { Activity, Gender, ImportNotifyResult } from '$lib/types/bmi-form';
+	import type { Activity, Gender, ImportNotifyResult } from '#lib/types/bmi-form.ts';
 
-	type BmiFormComponentType = typeof import('$lib/components/BmiForm.svelte').default;
-	type BmiResultsComponentType = typeof import('$lib/components/BmiResults.svelte').default;
+	type BmiFormComponentType = typeof import('#lib/components/BmiForm.svelte').default;
+	type BmiResultsComponentType = typeof import('#lib/components/BmiResults.svelte').default;
 
 	interface Props {
 		BmiFormComponent: BmiFormComponentType | null;

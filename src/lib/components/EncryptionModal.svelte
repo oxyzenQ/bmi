@@ -11,19 +11,19 @@
 	 * Passphrase hint stored in localStorage only (never exported).
 	 */
 	import { tick, untrack, onMount } from 'svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { analyzeStrength, getPassphraseHint, setPassphraseHint } from '$lib/utils/crypto';
-	import type { StrengthResult } from '$lib/utils/crypto';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { analyzeStrength, getPassphraseHint, setPassphraseHint } from '#lib/utils/crypto.ts';
+	import type { StrengthResult } from '#lib/utils/crypto.ts';
 	import {
 		getEncryptionErrorDescriptionKey,
 		getEncryptionErrorSeverity
-	} from '$lib/utils/encryption-modal-helpers';
+	} from '#lib/utils/encryption-modal-helpers.ts';
 	import type {
 		EncryptionErrorSeverity,
 		EncryptionImportMeta,
 		EncryptionMode
-	} from '$lib/types/encryption-modal';
-	import { warnDev } from '$lib/utils/warn-dev';
+	} from '#lib/types/encryption-modal.ts';
+	import { warnDev } from '#lib/utils/warn-dev.ts';
 	import EncryptionActions from './encryption/EncryptionActions.svelte';
 	import EncryptionErrorMessage from './encryption/EncryptionErrorMessage.svelte';
 	import EncryptionModalHeader from './encryption/EncryptionModalHeader.svelte';

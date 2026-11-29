@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$lib/utils/warn-dev', () => ({
+vi.mock('#lib/utils/warn-dev.ts', () => ({
 	warnDev: vi.fn(),
 	warnDevOnce: vi.fn()
 }));

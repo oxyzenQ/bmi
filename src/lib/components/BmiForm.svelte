@@ -2,8 +2,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import { exportBmiHistoryCsv } from '$lib/utils/history-csv';
-	import { downloadBlobFile } from '$lib/utils/download';
+	import { exportBmiHistoryCsv } from '#lib/utils/history-csv.ts';
+	import { downloadBlobFile } from '#lib/utils/download.ts';
 	import {
 		exportBmiHistory,
 		validateBmiImport,
@@ -11,20 +11,20 @@
 		peekImportMeta,
 		MAX_IMPORT_SIZE,
 		type ImportFileMeta
-	} from '$lib/utils/history-io';
-	import { pendingLedgerWrite, readBmiHistory } from '$lib/utils/bmi-history';
-	import { ACTIVITY_FACTORS } from '$lib/utils/bmi-calculator';
+	} from '#lib/utils/history-io.ts';
+	import { pendingLedgerWrite, readBmiHistory } from '#lib/utils/bmi-history.ts';
+	import { ACTIVITY_FACTORS } from '#lib/utils/bmi-calculator.ts';
 	import {
 		formatBmiExportDate,
 		importErrorKey,
 		sanitizeDecimal,
 		sanitizeInteger
-	} from '$lib/utils/bmi-form-helpers';
-	import type { Activity, Gender, ImportNotifyResult } from '$lib/types/bmi-form';
-	import { warnDev } from '$lib/utils/warn-dev';
-	import { portal } from '$lib/actions/portal';
+	} from '#lib/utils/bmi-form-helpers.ts';
+	import type { Activity, Gender, ImportNotifyResult } from '#lib/types/bmi-form.ts';
+	import { warnDev } from '#lib/utils/warn-dev.ts';
+	import { portal } from '#lib/actions/portal.ts';
 	import { tick } from 'svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
 	import BmiFormHeader from './form/BmiFormHeader.svelte';
 	import BmiInputField from './form/BmiInputField.svelte';
 	import FormActions from './form/FormActions.svelte';
@@ -324,7 +324,7 @@
 			const text = await file.text();
 
 			// Check if file is encrypted
-			const { isEncrypted } = await import('$lib/utils/crypto');
+			const { isEncrypted } = await import('#lib/utils/crypto.ts');
 			if (isEncrypted(text)) {
 				pendingImportText = text;
 				pendingImportMeta = peekImportMeta(text);

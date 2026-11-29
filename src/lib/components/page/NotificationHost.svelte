@@ -3,8 +3,8 @@
 
 <script lang="ts">
 	import { tick } from 'svelte';
-	import NotifyFloat from '$lib/components/NotifyFloat.svelte';
-	import { importBmiHistory } from '$lib/utils/history-io';
+	import NotifyFloat from '#lib/components/NotifyFloat.svelte';
+	import { importBmiHistory } from '#lib/utils/history-io.ts';
 
 	type NotifyType = 'success' | 'delete' | 'warn' | 'error';
 

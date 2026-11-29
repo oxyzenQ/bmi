@@ -16,7 +16,7 @@ import {
 	storageSetJSON,
 	storageInvalidateAll,
 	isStorageAvailable
-} from '$lib/utils/storage';
+} from '#lib/utils/storage.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock localStorage

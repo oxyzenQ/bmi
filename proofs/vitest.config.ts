@@ -43,7 +43,7 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			$lib: path.resolve(ROOT, 'src/lib'),
-			'$lib/*': path.resolve(ROOT, 'src/lib/*'),
+			'#lib/*': path.resolve(ROOT, 'src/lib/*'),
 			$app: path.resolve(ROOT, 'src/__mocks__/$app'),
 			'$app/*': path.resolve(ROOT, 'src/__mocks__/$app/*')
 		}

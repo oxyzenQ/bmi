@@ -15,7 +15,7 @@ import {
 	isBmiCategory,
 	clampBmiForDisplay,
 	getCategoryLabel
-} from '$lib/utils/bmi-category';
+} from '#lib/utils/bmi-category.ts';
 
 describe('BMI_THRESHOLDS', () => {
 	it('has correct threshold values', () => {

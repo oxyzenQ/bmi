@@ -13,8 +13,8 @@
 
 import { render } from '@testing-library/svelte';
 import { describe, it, expect, vi } from 'vitest';
-import EncryptionProgress from '$lib/components/encryption/EncryptionProgress.svelte';
-import { HELIX } from '$lib/utils/dna-helix';
+import EncryptionProgress from '#lib/components/encryption/EncryptionProgress.svelte';
+import { HELIX } from '#lib/utils/dna-helix.ts';
 
 describe('EncryptionProgress surface', () => {
 	it('claims the helix seat, never the retired progress bar', async () => {

@@ -14,7 +14,7 @@
  *   - "Data stored locally" indicator via isLocalBackupAvailable()
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import {
 	dbBackupDelete,
 	dbBackupGetAll,
@@ -24,7 +24,7 @@ import {
 	dbMetaSet,
 	isIndexedDbAvailable
 } from './db';
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { META_LEDGER_CHAIN } from './ledger-continuity';
 import { withLedgerLock } from './ledger-lock';
 import { mirrorVaultSnapshot, readVaultSnapshot } from './vault-backup';

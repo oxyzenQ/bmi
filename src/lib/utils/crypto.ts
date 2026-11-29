@@ -39,7 +39,7 @@
  *   - Tampered files produce explicit integrity_failed error (not generic decrypt error)
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import {
 	META_ENCRYPTION_VERIFIER,
 	computeChecksum as computeChecksumB64,

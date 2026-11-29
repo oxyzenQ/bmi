@@ -1,21 +1,20 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
-
 <script lang="ts">
 	import { Gauge } from 'lucide-svelte';
 	import { onDestroy } from 'svelte';
 	import { tweened } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
-	import { browser } from '$app/environment';
-	import { GAUGE, getPerformanceTier, prefersReducedMotion } from '$lib/utils/animation-config';
+	import { browser } from '$app/env';
+	import { GAUGE, getPerformanceTier, prefersReducedMotion } from '#lib/utils/animation-config.ts';
 	import {
 		CATEGORY_COLORS,
 		COLORS,
 		BMI_THRESHOLDS,
 		getCategoryColor,
 		clampBmiForDisplay
-	} from '$lib/utils/bmi-category';
-	import { t as _t, localeVersion } from '$lib/i18n';
+	} from '#lib/utils/bmi-category.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {
@@ -258,21 +257,21 @@
 		>
 			<defs>
 				<linearGradient id="gaugeBackground" x1="0%" y1="0%" x2="100%" y2="100%">
-					<stop offset="0%" style="stop-color: var(--sg-10)" />
-					<stop offset="100%" style="stop-color: var(--sg-5)" />
+					<stop offset="0%" style="stop-color: var(--sg-10)"></stop>
+					<stop offset="100%" style="stop-color: var(--sg-5)"></stop>
 				</linearGradient>
 
 				<linearGradient id="gaugeProgressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-					<stop offset="0%" stop-color={progressStart} />
-					<stop offset="100%" stop-color={progressEnd} />
+					<stop offset="0%" stop-color={progressStart}></stop>
+					<stop offset="100%" stop-color={progressEnd}></stop>
 				</linearGradient>
 
 				{#if useGlow}
 					<filter id="glow">
-						<feGaussianBlur stdDeviation="3" result="coloredBlur" />
+						<feGaussianBlur stdDeviation="3" result="coloredBlur"></feGaussianBlur>
 						<feMerge>
-							<feMergeNode in="coloredBlur" />
-							<feMergeNode in="SourceGraphic" />
+							<feMergeNode in="coloredBlur"></feMergeNode>
+							<feMergeNode in="SourceGraphic"></feMergeNode>
 						</feMerge>
 					</filter>
 				{/if}
@@ -287,7 +286,7 @@
 				stroke="url(#gaugeBackground)"
 				stroke-width={strokeWidth}
 				stroke-linecap="round"
-			/>
+			></circle>
 
 			<!-- Progress arc: controlled by applied* state -->
 			<circle
@@ -305,7 +304,8 @@
 				class="gauge-progress {appliedBmi > 0 && usePulse ? 'pulsing' : ''} {isFilling
 					? 'filling'
 					: ''}"
-			/>
+			></circle>
+
 			<!-- center text -->
 			<g class="gauge-center">
 				<text

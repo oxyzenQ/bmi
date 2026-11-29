@@ -17,7 +17,7 @@
  * way.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { warnDev } from './warn-dev';
 
 export interface StoragePersistenceStatus {

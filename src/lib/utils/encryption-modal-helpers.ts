@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-import type { EncryptionErrorSeverity } from '$lib/types/encryption-modal';
+import type { EncryptionErrorSeverity } from '#lib/types/encryption-modal.ts';
 
 export function getEncryptionErrorSeverity(
 	errorCode?: string,

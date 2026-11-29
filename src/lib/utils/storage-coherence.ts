@@ -26,7 +26,7 @@
  * leaf never touches presentation state.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { STORAGE_KEYS, storageInvalidate, storageRefreshAtRestCache } from './storage';
 import { warnDev } from './warn-dev';
 

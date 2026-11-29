@@ -15,7 +15,7 @@
  * from IndexedDB and run any pending migrations.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import {
 	isAtRestHealthKey,
 	isAtRestTagged,

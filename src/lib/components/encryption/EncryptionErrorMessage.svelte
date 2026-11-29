@@ -3,7 +3,7 @@
 
 <script lang="ts">
 	import { AlertCircle, AlertTriangle, ShieldX } from 'lucide-svelte';
-	import type { EncryptionErrorSeverity } from '$lib/types/encryption-modal';
+	import type { EncryptionErrorSeverity } from '#lib/types/encryption-modal.ts';
 
 	interface Props {
 		message: string;

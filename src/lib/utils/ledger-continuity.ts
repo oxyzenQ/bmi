@@ -64,7 +64,7 @@ import {
 	type LedgerChain
 } from './ledger-vault-anchor';
 import { warnDev, warnDevOnce } from './warn-dev';
-import type { BmiRecord } from '$lib/types/bmi-record';
+import type { BmiRecord } from '#lib/types/bmi-record.ts';
 
 /** IndexedDB meta key holding the sealed chain head (the witness). */
 export const META_LEDGER_CHAIN = '__history_chain_head';

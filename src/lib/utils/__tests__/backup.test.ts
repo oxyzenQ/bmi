@@ -53,7 +53,7 @@ vi.mock('$app/environment', () => ({
 }));
 
 // Mock i18n
-vi.mock('$lib/i18n', () => ({
+vi.mock('#lib/i18n/index.ts', () => ({
 	t: (key: string, params?: Record<string, number>) => {
 		if (key === 'time.just_now') return 'just now';
 		if (key === 'time.minutes_ago') return `${params?.n ?? 0} minutes ago`;
@@ -64,7 +64,7 @@ vi.mock('$lib/i18n', () => ({
 }));
 
 // Mock storage
-vi.mock('$lib/utils/storage', () => ({
+vi.mock('#lib/utils/storage.ts', () => ({
 	STORAGE_KEYS: {
 		HISTORY: 'bmi.history',
 		UNIT_SYSTEM: 'bmi.unitSystem',

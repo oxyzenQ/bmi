@@ -3,7 +3,7 @@
 
 /** Canvas-based premium purple-black BMI result card generator (shareable PNG). */
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { CATEGORY_COLORS, COLORS, isBmiCategory, getCategoryLabel } from './bmi-category';
 import { formatShareTimestamp } from './share';
 import { BMI_STELLAR_SIGNATURE_HANDLE } from './signature';

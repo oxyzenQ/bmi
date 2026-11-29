@@ -17,8 +17,8 @@
 
 import { render, screen } from '@testing-library/svelte';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import DnaHelix from '$lib/components/DnaHelix.svelte';
-import { HELIX } from '$lib/utils/dna-helix';
+import DnaHelix from '#lib/components/DnaHelix.svelte';
+import { HELIX } from '#lib/utils/dna-helix.ts';
 
 /** A controllable clock: the component reads whatever the test pins. */
 let now = 0;

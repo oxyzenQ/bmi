@@ -3,7 +3,7 @@
 
 <script lang="ts">
 	import { Lock, Unlock } from 'lucide-svelte';
-	import type { EncryptionMode } from '$lib/types/encryption-modal';
+	import type { EncryptionMode } from '#lib/types/encryption-modal.ts';
 
 	interface Props {
 		mode: EncryptionMode;

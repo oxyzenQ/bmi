@@ -17,15 +17,15 @@ vi.stubGlobal('crypto', {
 });
 
 describe('logger', () => {
-	let loggerModule: typeof import('$lib/utils/logger');
-	let traceModule: typeof import('$lib/utils/trace');
+	let loggerModule: typeof import('#lib/utils/logger.ts');
+	let traceModule: typeof import('#lib/utils/trace.ts');
 
 	beforeEach(async () => {
 		// Reset modules for fresh state
 		vi.resetModules();
-		traceModule = await import('$lib/utils/trace');
+		traceModule = await import('#lib/utils/trace.ts');
 		traceModule._resetTraceState();
-		loggerModule = await import('$lib/utils/logger');
+		loggerModule = await import('#lib/utils/logger.ts');
 	});
 
 	afterEach(() => {

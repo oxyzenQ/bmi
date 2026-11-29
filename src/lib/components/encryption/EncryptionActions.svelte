@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import type { EncryptionMode } from '$lib/types/encryption-modal';
+	import type { EncryptionMode } from '#lib/types/encryption-modal.ts';
 
 	interface Props {
 		mode: EncryptionMode;

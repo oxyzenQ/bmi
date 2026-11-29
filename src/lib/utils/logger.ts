@@ -21,7 +21,7 @@
  *   - warnDev() bridge: existing warnDev calls can be routed through logger
  *
  * Usage:
- *   import { logger } from '$lib/utils/logger';
+ *   import { logger } from '#lib/utils/logger.ts';
  *   logger.debug('storage', 'init', 'Cache populated', { keyCount: 12 });
  *   logger.info('crypto', 'encrypt', 'Data encrypted successfully', { size: 1024 });
  *   logger.warn('storage', 'write', 'localStorage write failed, using cache only', err);

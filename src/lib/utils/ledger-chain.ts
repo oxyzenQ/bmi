@@ -46,7 +46,7 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex } from './hex';
 import type { WitnessMac } from './witness-key';
-import type { BmiRecord } from '$lib/types/bmi-record';
+import type { BmiRecord } from '#lib/types/bmi-record.ts';
 
 /** The seed the chain starts from; also the head of an empty ledger. */
 const GENESIS_SEED = 'bmi-stellar-ledger-v4-genesis';

@@ -41,7 +41,7 @@ import { readVaultWitnessRaw } from './vault-backup';
 import { computeChainSync, type ChainHead } from './ledger-chain';
 import { getWitnessKeyFingerprint, getWitnessMac, type WitnessMac } from './witness-key';
 import { warnDev } from './warn-dev';
-import type { BmiRecord } from '$lib/types/bmi-record';
+import type { BmiRecord } from '#lib/types/bmi-record.ts';
 
 /**
  * The sealed witness: chain head plus the length it covers. A keyed

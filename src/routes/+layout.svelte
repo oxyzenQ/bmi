@@ -1,6 +1,5 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
-
 <script lang="ts">
 	/* ── Design tokens (must load first — all CSS custom properties) ── */
 	import '../styles/tokens.css';
@@ -39,28 +38,28 @@
 	/* ── Final responsive content correction layer (loads after mobile-perf) ── */
 	import '../styles/responsive-content.css';
 	import { onMount, type Snippet } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { fade } from 'svelte/transition';
 	import { WifiOff } from 'lucide-svelte';
-	import NotifyFloat from '$lib/components/NotifyFloat.svelte';
-	import UnlockLedgerFloat from '$lib/components/UnlockLedgerFloat.svelte';
-	import { initStorage } from '$lib/utils/storage';
-	import { detectLockedSealedLedger } from '$lib/utils/at-rest-unlock';
-	import { requestStoragePersistence } from '$lib/utils/storage-persist';
+	import NotifyFloat from '#lib/components/NotifyFloat.svelte';
+	import UnlockLedgerFloat from '#lib/components/UnlockLedgerFloat.svelte';
+	import { initStorage } from '#lib/utils/storage.ts';
+	import { detectLockedSealedLedger } from '#lib/utils/at-rest-unlock.ts';
+	import { requestStoragePersistence } from '#lib/utils/storage-persist.ts';
 	import {
 		hydratePwaInstallState,
 		markPwaInstalled,
 		registerPwaInstallPrompt
-	} from '$lib/stores/pwa-install';
+	} from '#lib/stores/pwa-install.ts';
 	import {
 		applyPwaUpdate,
 		bindPwaUpdateRegistration,
 		checkForPwaUpdate,
 		pwaUpdateState,
 		shouldRunAutoUpdateCheck
-	} from '$lib/stores/pwa-update';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { warnDevOnce } from '$lib/utils/warn-dev';
+	} from '#lib/stores/pwa-update.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { warnDevOnce } from '#lib/utils/warn-dev.ts';
 	let _rv = $derived($localeVersion);
 	function t(key: string): string {
 		void _rv;
@@ -124,13 +123,15 @@
 		if (browser) {
 			// v16.0 Observability: initialize logger session (dev-only)
 			if (!import.meta.env.PROD) {
-				import('$lib/utils/logger').then(({ logger }) => {
-					import('$lib/utils/trace').then(({ getSessionTraceId }) => {
+				import('#lib/utils/logger.ts').then(({ logger }) => {
+					import('#lib/utils/trace.ts').then(({ getSessionTraceId }) => {
 						logger.info('app', 'bootstrap', `Session started — trace ${getSessionTraceId()}`);
 					});
 				});
-				import('$lib/utils/dev-diagnostics').then(({ initDevDiagnostics }) => initDevDiagnostics());
-				import('$lib/components/DebugPanel.svelte').then((mod) => {
+				import('#lib/utils/dev-diagnostics.ts').then(({ initDevDiagnostics }) =>
+					initDevDiagnostics()
+				);
+				import('#lib/components/DebugPanel.svelte').then((mod) => {
 					DebugPanelComponent = mod.default;
 				});
 			}

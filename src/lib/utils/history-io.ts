@@ -28,10 +28,10 @@
  * NOTE: every storage read/write rides the centralized storage.ts module.
  */
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import { STORAGE_KEYS, storageGet } from './storage';
 import { warnDev } from './warn-dev';
-import type { BmiRecord } from '$lib/types/bmi-record';
+import type { BmiRecord } from '#lib/types/bmi-record.ts';
 import { fnv1a, dualHash } from './legacy-hash';
 import { computeLedgerChain } from './ledger-continuity';
 import { INPUT_LIMITS } from './bmi-calculator';

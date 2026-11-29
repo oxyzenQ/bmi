@@ -2,12 +2,12 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	type BmiRadialGaugeComponentType = typeof import('$lib/components/BmiRadialGauge.svelte').default;
-	type BmiHealthRiskComponentType = typeof import('$lib/components/BmiHealthRisk.svelte').default;
-	type BmiSnapshotComponentType = typeof import('$lib/components/BmiSnapshot.svelte').default;
+	type BmiRadialGaugeComponentType = typeof import('#lib/components/BmiRadialGauge.svelte').default;
+	type BmiHealthRiskComponentType = typeof import('#lib/components/BmiHealthRisk.svelte').default;
+	type BmiSnapshotComponentType = typeof import('#lib/components/BmiSnapshot.svelte').default;
 	type BodyFatEstimateComponentType =
-		typeof import('$lib/components/BodyFatEstimate.svelte').default;
-	type BmiGoalTrackerComponentType = typeof import('$lib/components/BmiGoalTracker.svelte').default;
+		typeof import('#lib/components/BodyFatEstimate.svelte').default;
+	type BmiGoalTrackerComponentType = typeof import('#lib/components/BmiGoalTracker.svelte').default;
 
 	interface Props {
 		BmiRadialGaugeComponent: BmiRadialGaugeComponentType | null;

@@ -49,8 +49,9 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.1.0",
 		"@eslint/js": "^10.0.1",
-		"@sveltejs/adapter-vercel": "^6.3.3",
-		"@sveltejs/kit": "2.70.4",
+		"@sveltejs/adapter-vercel": "^7.0.0",
+		"@sveltejs/kit": "3.1.1",
+		"@sveltejs/load-config": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "7.1.2",
 		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/svelte": "^5.3.1",
@@ -65,12 +66,13 @@
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^3.5.2",
 		"rollup-plugin-visualizer": "^7.0.1",
-		"svelte": "5.55.9",
-		"svelte-check": "^4.5.0",
+		"svelte": "5.59.2",
+		"svelte-check": "^4.7.5",
 		"typescript": "6.0.3",
 		"typescript-eslint": "^8.60.1",
 		"vite": "^8.0.16",
-		"vitest": "4.1.12"
+		"vitest": "4.1.12",
+		"cookie": "2.0.2"
 	},
 	"keywords": [
 		"bmi",
@@ -119,7 +121,7 @@
 		"lucide-svelte": "^1.0.1"
 	},
 	"overrides": {
-		"cookie": "0.7.2",
+		"cookie": "2.0.2",
 		"esbuild": "^0.28.1",
 		"undici": "^7.29.1",
 		"tar": "^7.5.22",
@@ -130,5 +132,9 @@
 		"source-map-js": "^1.2.2",
 		"postcss-selector-parser": "^7.1.6",
 		"@humanfs/node": "^0.16.8"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

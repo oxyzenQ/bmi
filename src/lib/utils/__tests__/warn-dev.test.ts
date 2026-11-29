@@ -16,7 +16,7 @@ describe('warnDev utility', () => {
 	// Since import.meta.env.PROD is compile-time, we test the logic
 	// by verifying the functions exist and have correct signatures
 	it('exports warnDev function with correct signature', async () => {
-		const mod = await import('$lib/utils/warn-dev');
+		const mod = await import('#lib/utils/warn-dev.ts');
 		expect(mod.warnDev).toBeDefined();
 		expect(typeof mod.warnDev).toBe('function');
 		// Verify it accepts (module, fn, message) and doesn't throw
@@ -26,7 +26,7 @@ describe('warnDev utility', () => {
 	});
 
 	it('exports warnDevOnce function with correct signature', async () => {
-		const mod = await import('$lib/utils/warn-dev');
+		const mod = await import('#lib/utils/warn-dev.ts');
 		expect(mod.warnDevOnce).toBeDefined();
 		expect(typeof mod.warnDevOnce).toBe('function');
 		expect(() => mod.warnDevOnce('test', 'fn', 'message')).not.toThrow();
@@ -40,7 +40,7 @@ describe('warnDevOnce deduplication', () => {
 	// We can't test the actual console output in production mode,
 	// but we can verify the function doesn't throw and accepts maxLogs parameter
 	it('accepts custom maxLogs parameter', async () => {
-		const mod = await import('$lib/utils/warn-dev');
+		const mod = await import('#lib/utils/warn-dev.ts');
 		// Should not throw with custom maxLogs
 		expect(() => mod.warnDevOnce('test', 'fn', 'msg', undefined, 1)).not.toThrow();
 		expect(() => mod.warnDevOnce('test', 'fn', 'msg', undefined, 10)).not.toThrow();

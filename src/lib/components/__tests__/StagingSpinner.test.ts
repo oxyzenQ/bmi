@@ -15,8 +15,8 @@
 
 import { render, screen } from '@testing-library/svelte';
 import { describe, it, expect, vi } from 'vitest';
-import StagingSpinner from '$lib/components/StagingSpinner.svelte';
-import { HELIX } from '$lib/utils/dna-helix';
+import StagingSpinner from '#lib/components/StagingSpinner.svelte';
+import { HELIX } from '#lib/utils/dna-helix.ts';
 
 /** Wait until the lane's frame text lands, polling past the lazy threshold. */
 async function waitForFrame(): Promise<string> {

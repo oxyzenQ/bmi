@@ -20,12 +20,12 @@ vi.stubGlobal('crypto', {
 
 describe('trace', () => {
 	beforeEach(async () => {
-		const { _resetTraceState } = await import('$lib/utils/trace');
+		const { _resetTraceState } = await import('#lib/utils/trace.ts');
 		_resetTraceState();
 	});
 
 	it('getSessionTraceId returns a stable ID across calls', async () => {
-		const { getSessionTraceId } = await import('$lib/utils/trace');
+		const { getSessionTraceId } = await import('#lib/utils/trace.ts');
 		const id1 = getSessionTraceId();
 		const id2 = getSessionTraceId();
 		expect(id1).toBe(id2);
@@ -34,7 +34,7 @@ describe('trace', () => {
 	});
 
 	it('nextTraceSeq returns incrementing numbers', async () => {
-		const { nextTraceSeq } = await import('$lib/utils/trace');
+		const { nextTraceSeq } = await import('#lib/utils/trace.ts');
 		const seq1 = nextTraceSeq();
 		const seq2 = nextTraceSeq();
 		const seq3 = nextTraceSeq();
@@ -44,7 +44,7 @@ describe('trace', () => {
 	});
 
 	it('startSpan returns a unique span ID', async () => {
-		const { startSpan } = await import('$lib/utils/trace');
+		const { startSpan } = await import('#lib/utils/trace.ts');
 		const id1 = startSpan('test-operation');
 		const id2 = startSpan('another-operation');
 		expect(id1).not.toBe(id2);
@@ -53,7 +53,7 @@ describe('trace', () => {
 	});
 
 	it('getCurrentSpanId returns innermost span', async () => {
-		const { startSpan, getCurrentSpanId } = await import('$lib/utils/trace');
+		const { startSpan, getCurrentSpanId } = await import('#lib/utils/trace.ts');
 		expect(getCurrentSpanId()).toBeNull();
 
 		const span1 = startSpan('outer');
@@ -64,7 +64,7 @@ describe('trace', () => {
 	});
 
 	it('endSpan removes span from stack and returns duration', async () => {
-		const { startSpan, endSpan, getCurrentSpanId } = await import('$lib/utils/trace');
+		const { startSpan, endSpan, getCurrentSpanId } = await import('#lib/utils/trace.ts');
 
 		const span1 = startSpan('outer');
 		const span2 = startSpan('inner');
@@ -81,12 +81,12 @@ describe('trace', () => {
 	});
 
 	it('endSpan returns -1 for unknown span', async () => {
-		const { endSpan } = await import('$lib/utils/trace');
+		const { endSpan } = await import('#lib/utils/trace.ts');
 		expect(endSpan('nonexistent-span-id')).toBe(-1);
 	});
 
 	it('getTraceContext returns full context object', async () => {
-		const { getTraceContext, getSessionTraceId, startSpan } = await import('$lib/utils/trace');
+		const { getTraceContext, getSessionTraceId, startSpan } = await import('#lib/utils/trace.ts');
 
 		const sessionId = getSessionTraceId();
 		const ctx = getTraceContext();

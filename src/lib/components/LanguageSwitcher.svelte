@@ -1,13 +1,12 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
-
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import { Languages } from 'lucide-svelte';
-	import { browser } from '$app/environment';
-	import { t as _t, locales, setLocale, localeVersion, locale } from '$lib/i18n';
-	import type { Locale, TParams } from '$lib/i18n';
-	import { portal } from '$lib/actions/portal';
+	import { browser } from '$app/env';
+	import { t as _t, locales, setLocale, localeVersion, locale } from '#lib/i18n/index.ts';
+	import type { Locale, TParams } from '#lib/i18n/index.ts';
+	import { portal } from '#lib/actions/portal.ts';
 
 	// Reactive dependency on locale version so t() re-evaluates on locale change
 	let _rv = $derived($localeVersion);

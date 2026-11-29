@@ -7,7 +7,7 @@
 
 import { render, screen, fireEvent, act } from '@testing-library/svelte';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import NotifyFloat from '$lib/components/NotifyFloat.svelte';
+import NotifyFloat from '#lib/components/NotifyFloat.svelte';
 
 describe('NotifyFloat', () => {
 	beforeEach(() => {

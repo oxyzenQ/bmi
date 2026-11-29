@@ -3,8 +3,8 @@
 
 <script lang="ts">
 	import { Eye, EyeOff, Lightbulb } from 'lucide-svelte';
-	import type { StrengthResult } from '$lib/utils/crypto';
-	import type { EncryptionMode } from '$lib/types/encryption-modal';
+	import type { StrengthResult } from '#lib/utils/crypto.ts';
+	import type { EncryptionMode } from '#lib/types/encryption-modal.ts';
 	import StrengthMeter from '../StrengthMeter.svelte';
 
 	interface Props {

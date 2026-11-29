@@ -2,9 +2,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import type { StrengthResult } from '$lib/utils/crypto';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { formatCrackTime } from '$lib/utils/crack-time';
+	import type { StrengthResult } from '#lib/utils/crypto.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { formatCrackTime } from '#lib/utils/crack-time.ts';
 
 	let {
 		score = 0,

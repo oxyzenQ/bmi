@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 interface BeforeInstallPromptEvent extends Event {
 	prompt(): Promise<void>;
@@ -28,6 +28,7 @@ export const pwaInstallState = writable<PwaInstallState>(initialState);
 function isStandaloneDisplay(): boolean {
 	if (!browser) return false;
 	const standaloneNavigator = navigator as Navigator & { standalone?: boolean };
+
 	return (
 		window.matchMedia('(display-mode: standalone)').matches ||
 		standaloneNavigator.standalone === true

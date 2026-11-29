@@ -4,8 +4,8 @@
 <script lang="ts">
 	import { Activity, Gem, Target } from 'lucide-svelte';
 	import { onMount, onDestroy } from 'svelte';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { getAppVersionDisplay } from '$lib/utils/app-version';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { getAppVersionDisplay } from '#lib/utils/app-version.ts';
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {

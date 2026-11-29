@@ -3,7 +3,7 @@
 
 <script lang="ts">
 	import { Flame, PersonStanding } from 'lucide-svelte';
-	import type { Activity, ActivityLevel, Gender } from '$lib/types/bmi-form';
+	import type { Activity, ActivityLevel, Gender } from '#lib/types/bmi-form.ts';
 
 	interface Props {
 		gender?: Gender;

@@ -12,7 +12,7 @@
  * defined in tokens.css (e.g., --cat-green-30).
  */
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 // ── BMI Categories (English keys — language-independent)
 // Display translation is handled at the component level via t('gauge.*')

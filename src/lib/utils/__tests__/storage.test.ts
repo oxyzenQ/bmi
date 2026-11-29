@@ -13,7 +13,7 @@ import {
 	storageRemove,
 	storageSet,
 	storageSetJSON
-} from '$lib/utils/storage';
+} from '#lib/utils/storage.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock localStorage

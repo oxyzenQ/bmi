@@ -4,7 +4,7 @@
 /// <reference types="vite/client" />
 
 declare module 'virtual:changelog-latest' {
-	import type { ChangelogSection } from '$lib/utils/changelog';
+	import type { ChangelogSection } from '#lib/utils/changelog.ts';
 
 	export interface ChangelogLatest {
 		/** The app version the payload was resolved for at build time. */

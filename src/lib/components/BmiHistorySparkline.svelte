@@ -1,16 +1,16 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { onDestroy } from 'svelte';
 	import { TrendingUp, TrendingDown, Minus } from 'lucide-svelte';
-	import { readBmiHistory } from '$lib/utils/bmi-history';
-	import { t as _t, localeVersion } from '$lib/i18n';
+	import { readBmiHistory } from '#lib/utils/bmi-history.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
 	import {
 		bmiToChartY,
 		clampPlotCoordinate,
 		getBmiSparklineDomain
-	} from '$lib/utils/bmi-sparkline-chart';
+	} from '#lib/utils/bmi-sparkline-chart.ts';
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {
@@ -344,11 +344,12 @@
 							height={plotHeight}
 							rx={PLOT_RADIUS}
 							ry={PLOT_RADIUS}
-						/>
+						></rect>
 					</clipPath>
 					<linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-						<stop offset="0%" stop-color={getBmiColor(chartData.last)} stop-opacity="0.25" />
-						<stop offset="100%" stop-color={getBmiColor(chartData.last)} stop-opacity="0.02" />
+						<stop offset="0%" stop-color={getBmiColor(chartData.last)} stop-opacity="0.25"></stop>
+
+						<stop offset="100%" stop-color={getBmiColor(chartData.last)} stop-opacity="0.02"></stop>
 					</linearGradient>
 				</defs>
 
@@ -360,7 +361,7 @@
 					rx={PLOT_RADIUS}
 					ry={PLOT_RADIUS}
 					class="plot-bg"
-				/>
+				></rect>
 
 				<g clip-path={`url(#${CLIP_ID})`}>
 					<!-- BMI zone bands -->
@@ -372,7 +373,7 @@
 							height={zone.height}
 							fill={zone.color}
 							class="zone-band"
-						/>
+						></rect>
 					{/each}
 
 					<!-- BMI zone boundary lines -->
@@ -386,12 +387,12 @@
 							stroke-width="1"
 							stroke-dasharray="4 4"
 							class="threshold-line"
-						/>
+						></line>
 					{/each}
 
 					{#if chartData.points.length > 1}
 						<!-- Area fill -->
-						<path d={chartData.areaD} fill="url(#sparkGrad)" />
+						<path d={chartData.areaD} fill="url(#sparkGrad)"></path>
 
 						<!-- Line -->
 						<path
@@ -401,19 +402,14 @@
 							stroke-width="3"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-						/>
+						></path>
 					{/if}
 
 					<!-- Data points -->
 					{#each chartData.points as pt, i (i)}
 						{#if i === chartData.points.length - 1}
-							<circle
-								cx={pt.x}
-								cy={pt.y}
-								r="9"
-								fill={getBmiColor(pt.bmi)}
-								class="spark-point-halo"
-							/>
+							<circle cx={pt.x} cy={pt.y} r="9" fill={getBmiColor(pt.bmi)} class="spark-point-halo"
+							></circle>
 						{/if}
 						<circle
 							cx={pt.x}
@@ -424,7 +420,7 @@
 							stroke-width={hoveredIndex === i ? 2 : 1}
 							class="spark-point"
 							opacity={hoveredIndex !== null && hoveredIndex !== i ? 0.4 : 1}
-						/>
+						></circle>
 					{/each}
 
 					<!-- Hover crosshair -->
@@ -437,7 +433,7 @@
 							style="stroke: var(--w-15)"
 							stroke-width="1"
 							stroke-dasharray="3 3"
-						/>
+						></line>
 						<line
 							x1={PAD_LEFT}
 							y1={hoveredPoint.y}
@@ -446,7 +442,7 @@
 							style="stroke: var(--w-10)"
 							stroke-width="1"
 							stroke-dasharray="3 3"
-						/>
+						></line>
 					{/if}
 				</g>
 
@@ -458,7 +454,7 @@
 					rx={PLOT_RADIUS}
 					ry={PLOT_RADIUS}
 					class="plot-border"
-				/>
+				></rect>
 
 				<!-- Y-axis labels -->
 				{#each chartData.thresholdLines as line (line.value)}

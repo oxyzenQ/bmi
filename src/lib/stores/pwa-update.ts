@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
-import { getAppVersionRaw } from '$lib/utils/app-version';
-import { warnDevOnce } from '$lib/utils/warn-dev';
+import { browser } from '$app/env';
+import { getAppVersionRaw } from '#lib/utils/app-version.ts';
+import { warnDevOnce } from '#lib/utils/warn-dev.ts';
 
 const UPSTREAM_PACKAGE_URL = 'https://raw.githubusercontent.com/oxyzenQ/bmi/main/package.json';
 const UPSTREAM_COMMIT_URL = 'https://api.github.com/repos/oxyzenQ/bmi/commits/main';
@@ -12,7 +12,6 @@ const UPSTREAM_COMMIT_URL = 'https://api.github.com/repos/oxyzenQ/bmi/commits/ma
 interface UpstreamPackage {
 	version?: string;
 }
-
 interface UpstreamCommit {
 	sha?: string;
 }
@@ -219,14 +218,15 @@ export function isNewerUpstreamForBuild({
 	localCommit,
 	localBranch,
 	suppressCommitMismatch = false
+
+	/** True while upstream mirrors may still be converging after an
+		            applied update: commit-mismatch-only signals are not updates. */
 }: {
 	latestVersion: string | null;
 	latestCommit: string | null;
 	localVersion: string | null;
 	localCommit: string | null;
 	localBranch: string | null;
-	/** True while upstream mirrors may still be converging after an
-            applied update: commit-mismatch-only signals are not updates. */
 	suppressCommitMismatch?: boolean;
 }): boolean {
 	// A strictly newer upstream version is trusted even inside the

@@ -246,32 +246,49 @@ None of the repo scripts call `api.github.com` or
 `raw.githubusercontent.com`, so the rate-limit failure mode that the
 hosted app had has no toolchain analog.
 
-### 4.3 Dependency freshness against the live registry (2026-11-04)
+### 4.3 Dependency freshness against the live registry (refreshed 2026-11-29, first run 2026-11-04)
 
 `bun.lock` holds 460 packages; all 33 direct dependencies resolve, and
 all 11 security overrides land at their intended floors (`undici
-7.30.1`, `cookie 0.7.2`, `tar 7.5.22`, `devalue 5.9.4`,
+7.30.1`, `cookie 2.0.2`, `tar 7.5.22`, `devalue 5.9.4`,
 `brace-expansion 5.0.12`, `source-map-js 1.2.2`,
 `postcss-selector-parser 7.1.7`, `@humanfs/node 0.16.8`, plus the
-`postcss`/`vite`/`esbuild` floors).
+`postcss`/`vite`/`esbuild` floors). The cookie floor moved 0.7.2 →
+2.0.2 with the kit 3 adoption: kit 3.1.1 declares `cookie ^2.0.1` and
+its postbuild analyse dies on 0.7.2's CommonJS-only export shape
+(`SyntaxError: Named export 'stringifySetCookie' not found`); no repo
+source imports `cookie` directly, so the floor bump is purely the
+resolver unblocking the framework.
 
-| Package                  | Resolved  | Registry latest | Standing                                    |
-| ------------------------ | --------- | --------------- | ------------------------------------------- |
-| vite                     | `8.3.5`   | `8.3.5`         | current                                     |
-| eslint                   | `10.14.0` | `10.14.0`       | current                                     |
-| prettier                 | `3.9.10`  | `3.9.10`        | current                                     |
-| svelte-check             | `4.7.8`   | `4.7.8`         | current                                     |
-| esbuild                  | `0.28.2`  | `0.28.2`        | current                                     |
-| svelte                   | `5.55.9`  | `5.57.3`        | same major, minor behind                    |
-| @noble/hashes            | `2.2.0`   | `2.4.0`         | same major; crypto, exact pin, no weakening |
-| @sveltejs/kit            | `2.70.2`  | `3.1.1`         | next major exists; deliberate pin           |
-| typescript               | `6.0.3`   | `7.0.2`         | next major exists; deliberate pin           |
-| vitest                   | `4.1.12`  | `5.1.0`         | next major exists; deliberate pin           |
-| @sveltejs/adapter-vercel | `6.3.4`   | `7.0.2`         | next major exists; deliberate pin           |
+| Package                  | Resolved  | Registry latest | Standing                                                                  |
+| ------------------------ | --------- | --------------- | ------------------------------------------------------------------------- |
+| vite                     | `8.4.0`   | `8.4.0`         | current                                                                   |
+| eslint                   | `10.14.0` | `10.14.0`       | current                                                                   |
+| prettier                 | `3.9.10`  | `3.9.10`        | current                                                                   |
+| svelte-check             | `4.7.8`   | `4.7.8`         | current                                                                   |
+| esbuild                  | `0.28.2`  | `0.28.2`        | current                                                                   |
+| svelte                   | `5.59.2`  | `5.59.2`        | current                                                                   |
+| @noble/hashes            | `2.2.0`   | `2.4.0`         | same major; crypto, exact pin, no weakening                               |
+| @sveltejs/kit            | `3.1.1`   | `3.4.1`         | current major (the 3.0.0 owner decision landed 2026-11-29); minors behind |
+| typescript               | `6.0.3`   | `7.0.2`         | next major; empirically blocked (see below)                               |
+| vitest                   | `4.1.12`  | `5.1.0`         | next major exists; deliberate pin                                         |
+| @sveltejs/adapter-vercel | `7.0.5`   | `7.0.5`         | current (paired with kit 3)                                               |
 
-The five exact pins (kit, svelte, typescript, vitest, and the crypto
-hash library) are the dormant-correct choice: majors (kit 3, TS 7,
-vitest 5) are owner decisions, not maintenance bumps.
+The kit 3 owner decision landed on 2026-11-29 (night-stellar-dragon-2,
+the official `sv migrate sveltekit-3` codemod plus the manual
+$service-worker → $app/env+$app/manifest+$app/paths migration, the
+service-worker tsconfig project split, and the cookie 2.0.2 floor):
+verdict 16/16 gate steps, 882/882 tests, gate-keepers 16/16, and the
+runtime proof PROVEN 19/19 against the kit 3 build (the module service
+worker serves the offline shell live).
+
+TS 7 stays on the deliberate pin, now with empirical receipts instead
+of caution: installing `typescript@7.0.2` makes `bun run check` die at
+require-time in svelte-check's own `bin/ts-version-check.js`
+(`checkTypeScriptVersion(version)` rejects 7.x), svelte-check 4.7.8 is
+the latest release and peer-ranges `typescript ^5 || ^6` with no
+prerelease beyond it, and kit 3.1.1 itself peer-ranges `^6.0.0`. The
+pin unblocks the day svelte-check accepts ^7 — re-run this probe then.
 
 ### 4.4 Advisory posture, live run (2026-11-04)
 
@@ -287,8 +304,10 @@ so the list cannot rot into a silence switch.
 
 1. A future `runtime-probe` Node 26 bump must raise the `engines` upper
    bound (`<25`) in the same change, or the manifest and CI disagree.
-2. The two kit low GHSAs ride on 2.x until the 3.0.0 owner decision;
-   the allowlist expiry forces the 2027-05-01 re-review.
+2. The two kit low GHSAs rode on 2.x; the 3.0.0 owner decision landed
+   2026-11-29 (night-stellar-dragon-2), which is where their fixes
+   ship — audit:deps re-ran green on kit 3.1.1, and the allowlist
+   expiry still forces the 2027-05-01 re-review.
 3. shellcheck's version floats with the runner image (0.10.0 locally);
    it is skip-with-warning by design, so a future image change degrades
    gracefully rather than red.

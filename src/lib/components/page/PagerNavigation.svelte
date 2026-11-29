@@ -3,9 +3,9 @@
 
 <script lang="ts">
 	import { Wallpaper } from 'lucide-svelte';
-	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
-	import { SECTIONS } from '$lib/utils/animation-config';
-	import type { ThemeKey } from '$lib/utils/page-theme';
+	import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
+	import { SECTIONS } from '#lib/utils/animation-config.ts';
+	import type { ThemeKey } from '#lib/utils/page-theme.ts';
 
 	interface Props {
 		sections: typeof SECTIONS;

@@ -3,8 +3,8 @@
 
 <script lang="ts">
 	import { Percent, Info, AlertCircle } from 'lucide-svelte';
-	import { COLORS } from '$lib/utils/bmi-category';
-	import { t as _t, localeVersion } from '$lib/i18n';
+	import { COLORS } from '#lib/utils/bmi-category.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {

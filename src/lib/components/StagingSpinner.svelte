@@ -2,8 +2,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import DnaHelix from '$lib/components/DnaHelix.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import DnaHelix from '#lib/components/DnaHelix.svelte';
 
 	let { show = false, label = '' }: { show: boolean; label?: string } = $props();
 </script>

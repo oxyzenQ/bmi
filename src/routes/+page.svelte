@@ -2,39 +2,39 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
 <script lang="ts">
 	import { onDestroy, onMount, tick } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { get } from 'svelte/store';
 	import {
 		getPerformanceTier,
 		prefersReducedMotion as checkReducedMotion
-	} from '$lib/utils/animation-config';
-	import { createLazyLoader, createPairedLazyLoader } from '$lib/utils/lazy-load';
-	import { STORAGE_KEYS, storageGet, storageSet, storageInvalidate } from '$lib/utils/storage';
-	import { pwaUpdateState } from '$lib/stores/pwa-update';
-	import { clearLedgerHistory } from '$lib/utils/ledger-continuity';
-	import { installForeignTabCoherence } from '$lib/utils/storage-coherence';
-	import { calculateBmi, isBmiResult } from '$lib/utils/bmi-calculator';
-	import { warnDev, warnDevOnce } from '$lib/utils/warn-dev';
-	import { PAGER, SCROLL, HAPTIC, SECTIONS } from '$lib/utils/animation-config';
-	import { isEditableTarget } from '$lib/utils/dom';
-	import { pendingLedgerWrite, saveBmiToHistory } from '$lib/utils/bmi-history';
+	} from '#lib/utils/animation-config.ts';
+	import { createLazyLoader, createPairedLazyLoader } from '#lib/utils/lazy-load.ts';
+	import { STORAGE_KEYS, storageGet, storageSet, storageInvalidate } from '#lib/utils/storage.ts';
+	import { pwaUpdateState } from '#lib/stores/pwa-update.ts';
+	import { clearLedgerHistory } from '#lib/utils/ledger-continuity.ts';
+	import { installForeignTabCoherence } from '#lib/utils/storage-coherence.ts';
+	import { calculateBmi, isBmiResult } from '#lib/utils/bmi-calculator.ts';
+	import { warnDev, warnDevOnce } from '#lib/utils/warn-dev.ts';
+	import { PAGER, SCROLL, HAPTIC, SECTIONS } from '#lib/utils/animation-config.ts';
+	import { isEditableTarget } from '#lib/utils/dom.ts';
+	import { pendingLedgerWrite, saveBmiToHistory } from '#lib/utils/bmi-history.ts';
 	import {
 		clampSectionIndex,
 		findSectionScroller,
 		indexFromSectionHash,
 		replaceSectionHash
-	} from '$lib/utils/page-sections';
-	import { nextTheme, THEMES, THEME_URLS, type ThemeKey } from '$lib/utils/page-theme';
-	import { getPagerWheelDirection } from '$lib/utils/scroll-helpers';
-	import { createTouchPager } from '$lib/utils/touch-pager';
-	import type { ImportNotifyResult } from '$lib/types/bmi-form';
-	import NotificationHost from '$lib/components/page/NotificationHost.svelte';
-	import PagerNavigation from '$lib/components/page/PagerNavigation.svelte';
-	import PagerControls from '$lib/components/page/PagerControls.svelte';
-	import PagerSections from '$lib/components/page/PagerSections.svelte';
-	import StagingSpinner from '$lib/components/StagingSpinner.svelte';
-	import { t as _t, initLocale, localeVersion } from '$lib/i18n';
-	import { getAppVersionDisplay } from '$lib/utils/app-version';
+	} from '#lib/utils/page-sections.ts';
+	import { nextTheme, THEMES, THEME_URLS, type ThemeKey } from '#lib/utils/page-theme.ts';
+	import { getPagerWheelDirection } from '#lib/utils/scroll-helpers.ts';
+	import { createTouchPager } from '#lib/utils/touch-pager.ts';
+	import type { ImportNotifyResult } from '#lib/types/bmi-form.ts';
+	import NotificationHost from '#lib/components/page/NotificationHost.svelte';
+	import PagerNavigation from '#lib/components/page/PagerNavigation.svelte';
+	import PagerControls from '#lib/components/page/PagerControls.svelte';
+	import PagerSections from '#lib/components/page/PagerSections.svelte';
+	import StagingSpinner from '#lib/components/StagingSpinner.svelte';
+	import { t as _t, initLocale, localeVersion } from '#lib/i18n/index.ts';
+	import { getAppVersionDisplay } from '#lib/utils/app-version.ts';
 	let _rv = $derived($localeVersion);
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {
 		void _rv;
@@ -42,15 +42,15 @@
 	}
 	const appVersionTag = `v${getAppVersionDisplay()}`;
 	let metaTitle = $derived(t('meta.title', { version: appVersionTag }));
-	type BmiFormComponentType = typeof import('$lib/components/BmiForm.svelte').default;
-	type BmiResultsComponentType = typeof import('$lib/components/BmiResults.svelte').default;
-	type BmiRadialGaugeComponentType = typeof import('$lib/components/BmiRadialGauge.svelte').default;
-	type BmiHealthRiskComponentType = typeof import('$lib/components/BmiHealthRisk.svelte').default;
-	type BmiSnapshotComponentType = typeof import('$lib/components/BmiSnapshot.svelte').default;
+	type BmiFormComponentType = typeof import('#lib/components/BmiForm.svelte').default;
+	type BmiResultsComponentType = typeof import('#lib/components/BmiResults.svelte').default;
+	type BmiRadialGaugeComponentType = typeof import('#lib/components/BmiRadialGauge.svelte').default;
+	type BmiHealthRiskComponentType = typeof import('#lib/components/BmiHealthRisk.svelte').default;
+	type BmiSnapshotComponentType = typeof import('#lib/components/BmiSnapshot.svelte').default;
 	type BodyFatEstimateComponentType =
-		typeof import('$lib/components/BodyFatEstimate.svelte').default;
-	type ReferenceTableComponentType = typeof import('$lib/components/ReferenceTable.svelte').default;
-	type BmiGoalTrackerComponentType = typeof import('$lib/components/BmiGoalTracker.svelte').default;
+		typeof import('#lib/components/BodyFatEstimate.svelte').default;
+	type ReferenceTableComponentType = typeof import('#lib/components/ReferenceTable.svelte').default;
+	type BmiGoalTrackerComponentType = typeof import('#lib/components/BmiGoalTracker.svelte').default;
 	let BmiFormComponent: BmiFormComponentType | null = $state(null);
 	let BmiResultsComponent: BmiResultsComponentType | null = $state(null);
 	let BmiRadialGaugeComponent: BmiRadialGaugeComponentType | null = $state(null);
@@ -61,8 +61,8 @@
 	let BmiGoalTrackerComponent: BmiGoalTrackerComponentType | null = $state(null);
 
 	const calculatorLoader = createPairedLazyLoader<BmiFormComponentType, BmiResultsComponentType>(
-		() => import('$lib/components/BmiForm.svelte'),
-		() => import('$lib/components/BmiResults.svelte'),
+		() => import('#lib/components/BmiForm.svelte'),
+		() => import('#lib/components/BmiResults.svelte'),
 		(comp) => {
 			BmiFormComponent = comp;
 		},
@@ -71,37 +71,37 @@
 		}
 	);
 	const gaugeLoader = createLazyLoader<BmiRadialGaugeComponentType>({
-		importer: () => import('$lib/components/BmiRadialGauge.svelte'),
+		importer: () => import('#lib/components/BmiRadialGauge.svelte'),
 		onLoad: (comp) => {
 			BmiRadialGaugeComponent = comp;
 		}
 	});
 	const healthRiskLoader = createLazyLoader<BmiHealthRiskComponentType>({
-		importer: () => import('$lib/components/BmiHealthRisk.svelte'),
+		importer: () => import('#lib/components/BmiHealthRisk.svelte'),
 		onLoad: (comp) => {
 			BmiHealthRiskComponent = comp;
 		}
 	});
 	const snapshotLoader = createLazyLoader<BmiSnapshotComponentType>({
-		importer: () => import('$lib/components/BmiSnapshot.svelte'),
+		importer: () => import('#lib/components/BmiSnapshot.svelte'),
 		onLoad: (comp) => {
 			BmiSnapshotComponent = comp;
 		}
 	});
 	const bodyFatLoader = createLazyLoader<BodyFatEstimateComponentType>({
-		importer: () => import('$lib/components/BodyFatEstimate.svelte'),
+		importer: () => import('#lib/components/BodyFatEstimate.svelte'),
 		onLoad: (comp) => {
 			BodyFatEstimateComponent = comp;
 		}
 	});
 	const referenceLoader = createLazyLoader<ReferenceTableComponentType>({
-		importer: () => import('$lib/components/ReferenceTable.svelte'),
+		importer: () => import('#lib/components/ReferenceTable.svelte'),
 		onLoad: (comp) => {
 			ReferenceTableComponent = comp;
 		}
 	});
 	const goalTrackerLoader = createLazyLoader<BmiGoalTrackerComponentType>({
-		importer: () => import('$lib/components/BmiGoalTracker.svelte'),
+		importer: () => import('#lib/components/BmiGoalTracker.svelte'),
 		onLoad: (comp) => {
 			BmiGoalTrackerComponent = comp;
 		}

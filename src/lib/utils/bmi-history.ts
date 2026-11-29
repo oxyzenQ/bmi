@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { STORAGE_KEYS, storageGetJSON, storageSet, storageSetJSON } from './storage';
 import { isValidRecord, toRecord } from './history-io';
 import {
@@ -17,7 +17,7 @@ import { getWitnessKeyFingerprint, getWitnessMac } from './witness-key';
 import { withLedgerLock } from './ledger-lock';
 import { refreshHealthKeysFromMirror } from './storage-coherence';
 import { warnDev } from './warn-dev';
-import type { BmiRecord } from '$lib/types/bmi-record';
+import type { BmiRecord } from '#lib/types/bmi-record.ts';
 
 interface SaveBmiHistoryInput {
 	bmi: number;

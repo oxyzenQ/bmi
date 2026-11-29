@@ -14,7 +14,7 @@
  * members so every existing import path keeps working.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import {
 	argon2idHashInWorker,
 	isKdfWorkerAvailable,

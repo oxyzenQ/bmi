@@ -14,14 +14,14 @@
 	 */
 
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
-	import { logger, type LogEntry, type LogLevel } from '$lib/utils/logger';
-	import { getSessionTraceId } from '$lib/utils/trace';
-	import { STORAGE_KEYS, storageGet, isStorageAvailable } from '$lib/utils/storage';
-	import { isIndexedDbAvailable } from '$lib/utils/db';
-	import { getEncryptionStatus } from '$lib/utils/crypto';
-	import { getBackupStatus } from '$lib/utils/backup';
-	import { getPerformanceTier } from '$lib/utils/animation-config';
+	import { browser } from '$app/env';
+	import { logger, type LogEntry, type LogLevel } from '#lib/utils/logger.ts';
+	import { getSessionTraceId } from '#lib/utils/trace.ts';
+	import { STORAGE_KEYS, storageGet, isStorageAvailable } from '#lib/utils/storage.ts';
+	import { isIndexedDbAvailable } from '#lib/utils/db.ts';
+	import { getEncryptionStatus } from '#lib/utils/crypto.ts';
+	import { getBackupStatus } from '#lib/utils/backup.ts';
+	import { getPerformanceTier } from '#lib/utils/animation-config.ts';
 	import { FileText, Cpu, Database, Trash2, ChevronRight } from 'lucide-svelte';
 
 	// Guard: never render in production

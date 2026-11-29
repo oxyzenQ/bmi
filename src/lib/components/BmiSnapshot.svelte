@@ -1,13 +1,13 @@
 <!-- SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ) -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only OR Commercial -->
-
 <script lang="ts">
 	import { TrendingDown, TrendingUp, Award, Scale, Activity, ClipboardList } from 'lucide-svelte';
-	import { browser } from '$app/environment';
+
+	import { browser } from '$app/env';
 	import BmiHistorySparkline from './BmiHistorySparkline.svelte';
-	import { COLORS, BMI_THRESHOLDS } from '$lib/utils/bmi-category';
-	import { t as _t, localeVersion } from '$lib/i18n';
-	import { readBmiHistory } from '$lib/utils/bmi-history';
+	import { COLORS, BMI_THRESHOLDS } from '#lib/utils/bmi-category.ts';
+	import { t as _t, localeVersion } from '#lib/i18n/index.ts';
+	import { readBmiHistory } from '#lib/utils/bmi-history.ts';
 	let _rv = $derived($localeVersion);
 	// Reactive t() — reading _rv creates a dependency so template {t('key')} re-runs on locale change
 	function t(key: string, params?: Record<string, string | number | undefined | null>): string {

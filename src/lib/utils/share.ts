@@ -8,7 +8,7 @@
  * C-2: Copy formatted BMI text to clipboard
  */
 
-import { t, getLocale } from '$lib/i18n';
+import { t, getLocale } from '#lib/i18n/index.ts';
 import { getCategoryLabel } from './bmi-category';
 import { warnDev } from './warn-dev';
 

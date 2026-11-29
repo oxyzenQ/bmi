@@ -10,7 +10,7 @@
  *
  * Usage:
  *   const { ensure, component } = createLazyLoader({
- *     importer: () => import('$lib/components/Foo.svelte'),
+ *     importer: () => import('#lib/components/Foo.svelte'),
  *     onLoad: (comp) => { FooComponent = comp; }  // bridges to Svelte 5 $state
  *   });
  *   // In $effect:
@@ -19,7 +19,7 @@
  *   {#if FooComponent} <FooComponent /> {/if}
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 interface LazyLoaderOptions<T> {
 	/** Dynamic import function returning the module */

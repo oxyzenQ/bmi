@@ -3,11 +3,16 @@
 
 import { readFile } from 'node:fs/promises';
 
-const source = await readFile('src/service-worker.ts', 'utf8');
+const source = await readFile('src/service-worker/index.ts', 'utf8');
 
 const requiredSnippets = [
-	"import { base, build, files, version } from '$service-worker';",
-	'const APP_SHELL_URL = `${base}/`;',
+	// kit 3 (night-stellar-dragon-2): the removed $service-worker module's
+	// exports now ride $app/env, $app/manifest, and $app/paths; the shell
+	// URL resolves through the base path instead of the old base export.
+	"import { version } from '$app/env';",
+	"import { assets, immutable } from '$app/manifest';",
+	"import { asset, resolve } from '$app/paths';",
+	"const APP_SHELL_URL = resolve('');",
 	'await fetchAndCacheAppShell(cache);',
 	'await cache.put(APP_SHELL_URL, response.clone());',
 	'async function findCachedAppShell()',

@@ -1,8 +1,9 @@
+import type { Handle } from '@sveltejs/kit/hooks';
+
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-import { dev } from '$app/environment';
-import type { Handle } from '@sveltejs/kit';
+import { dev } from '$app/env';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const isDev = dev;

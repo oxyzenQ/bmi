@@ -12,7 +12,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 // Mock i18n
-vi.mock('$lib/i18n', () => ({
+vi.mock('#lib/i18n/index.ts', () => ({
 	t: (key: string, params?: Record<string, string | number>) => {
 		const translations: Record<string, string> = {
 			'share.card_header': 'BMI Result',
