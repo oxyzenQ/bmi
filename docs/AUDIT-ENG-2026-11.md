@@ -299,12 +299,25 @@ runtime proof PROVEN 19/19 against the kit 3 build (the module service
 worker serves the offline shell live).
 
 TS 7 stays on the deliberate pin, now with empirical receipts instead
-of caution: installing `typescript@7.0.2` makes `bun run check` die at
-require-time in svelte-check's own `bin/ts-version-check.js`
-(`checkTypeScriptVersion(version)` rejects 7.x), svelte-check 4.7.8 is
-the latest release and peer-ranges `typescript ^5 || ^6` with no
-prerelease beyond it, and kit 3.1.1 itself peer-ranges `^6.0.0`. The
-pin unblocks the day svelte-check accepts ^7 — re-run this probe then.
+of caution. First probe (2026-11-28): installing `typescript@7.0.2`
+makes `bun run check` die at require-time in svelte-check's own
+`bin/ts-version-check.js` (`checkTypeScriptVersion(version)` rejects
+7.x). Re-probe (2026-11-29, night-focus-2b — registry unchanged:
+7.0.2 still the latest stable, svelte-check 4.7.8 still peer-ranges
+`typescript ^5 || ^6` with no prerelease beyond it, kit 3.4.1
+peer-ranges `^6.0.0`, typescript-eslint caps `<6.1.0`) sharpened the
+picture: the install now fails earlier and louder — kit 3.4.1's own
+`prepare` script refuses it with the named guard
+`kit/typescript_compiler_api_missing` ("TypeScript 7.0.2 does not
+provide the JavaScript compiler API required by SvelteKit"), pointing
+at `typescript@^6` plus a separate `@typescript/native` sidecar for
+native type checking — and that sidecar package is not published
+(E404). The raw compiler is real and fast: native `tsc --noEmit`
+passes this tree in 0.89s against 3.7s for 6.0.3 (~4.2x), so the speed
+is not the question; the JavaScript Compiler API seam is — exactly the
+surface svelte-check, svelte2tsx, and typescript-eslint consume. The
+pin unblocks the day svelte-check accepts ^7 or a published native
+sidecar ships with svelte-check support — re-run this probe then.
 
 ### 4.4 Advisory posture, live run (2026-11-04)
 

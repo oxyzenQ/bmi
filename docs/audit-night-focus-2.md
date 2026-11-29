@@ -101,12 +101,21 @@ audit does not re-file them:
 
 ## D. Blocked on the ecosystem (unblock conditions recorded)
 
-- **TypeScript 7** — empirically blocked: `typescript@7.0.2` kills
-  `svelte-check` at require-time; svelte-check 4.7.8 (latest) peer-ranges
-  `^5 || ^6` with no supporting prerelease; kit 3.4.1 peer-ranges `^6`.
-  Unblock: the first svelte-check release accepting `^7` → re-run the
-  probe (AUDIT-ENG §4.3). Until then 6.0.3 is the newest release of the
-  line the toolchain consumes — current, not stale.
+- **TypeScript 7** — empirically blocked, re-probed 2026-11-29
+  (night-focus-2b): installing `typescript@7.0.2` now fails in kit
+  3.4.1's own `prepare` script with the named guard
+  `kit/typescript_compiler_api_missing` — the JavaScript Compiler API
+  ChatGPT-class advice warns about is a hard gate in SvelteKit itself;
+  svelte-check 4.7.8 (latest) peer-ranges `^5 || ^6` with no supporting
+  prerelease; kit 3.4.1 peer-ranges `^6`; typescript-eslint caps
+  `<6.1.0`; and kit's recommended `@typescript/native` sidecar is not
+  published (E404). The native CLI itself is real and fast on this
+  tree — bare `tsc --noEmit` passes at 0.89s vs 3.7s on 6.0.3 (~4.2x) —
+  so the speed claim holds; only the API seam blocks. Unblock: the
+  first svelte-check release accepting `^7`, or a published native
+  sidecar with svelte-check support → re-run the probe (AUDIT-ENG
+  §4.3). Until then 6.0.3 is the newest release of the line the
+  toolchain consumes — current, not stale.
 - **vite 8.4.0** — drops esbuild; the svelte preprocess chain dies on a
   fresh install. Unblock: the `transformWithOxc` migration (audit table
   row).
