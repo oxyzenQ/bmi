@@ -10,6 +10,7 @@ For the full architectural context behind any release, see [`docs/furthermore.md
 
 ## [Released]
 
+v80.7.0
 v80.6.2
 v80.6.2-dragon.1
 v80.6.1
@@ -35,6 +36,26 @@ v80.0.1
 v80.0.0
 v80.0.0-night.2
 v80.0.0-night.1
+
+## [80.7.0]
+
+### Added
+
+- **Runtime proof claim P17 — the install flow joins the real-browser battery** _(night-silent-2)_: the production build serves a Chrome-installable manifest (the shell-declared link resolves, every icon decodes to its declared PNG size, the 192+512 any pair and the maskable tier ride, display is standalone, the service worker is live). The claim set reads nineteen (P1a–P17) across README, DORMANT.md, and furthermore.md.
+
+### Changed
+
+- **The export warning reads smoothly again** _(night-read-1)_: the floating export window glued two sentences together — "…permanently inaccessible.Do not lose your passphrase" — because the compensating space sat in markup where Svelte's whitespace condensing eats it after prettier reflows the block; the sentence gap now lives as a CSS `::before` space on the highlight (surviving prettier, the compiler, and minification verbatim), and a full text + typography audit found no other join bug across the four locales (the CJK strings are correct spaceless typography) and confirmed every font stack stays token-driven (Inter, JetBrains Mono).
+- **The master identity governance lands** _(night-art-1)_: the owner's immutable-master LTS standard is adopted for the brand surface — the selected master is declared permanently frozen, the superseded artwork (the square original master, the first z pick with its rounded landing, the final raw pick) is preserved byte-exact from git history under `IP-EVIDENCE/` with original filenames, and the provenance trail (`timeline.md` + `SHA256SUMS.txt`) records the lineage with verified digests; the landing state itself was independently re-verified (18/18 BLAKE3 through the canonical CLI and a second implementation, pixel probes, three-way disk-manifest-docs match).
+- **The Evidence Hash Standard lands** _(night-art-1b)_: the IP-EVIDENCE trail's integrity manifest becomes three cryptographic lanes — BLAKE3, SHA-512, and SHAKE256-512 (explicit 64-byte output per `hashlib.shake_256(...).hexdigest(64)`) — under `IP-EVIDENCE/manifests/`, covering the identical 8-file set per the owner's cross-project decision; SHA-256 is demoted to an optional compatibility digest. All three lanes verify clean with their native tools and with independent recomputation, and the structure mirrors the three-digest release sidecars the README already ships.
+- **The z pick lands as the final master logo** _(night-z-final)_: `assets/z.png` is rounded once at the master size (the 68 px recipe in `assets/tools.md`), overwrites the 1254x1254 master plate, regenerates the seven square PWA derivatives and the maskable tile (its background now samples `p{127,2}`, just outside the corner cut), and the BLAKE3 signature surface refreshes in the same commit; the raw pick itself is removed so no residue lingers. Across both landings the eight client-shipped derivatives shed 238,441 bytes (14.01%) off the service-worker precache.
+- **The SvelteKit 3 migration lands** _(night-stellar-dragon-2)_: the official `sv migrate sveltekit-3` codemod, the manual `$service-worker` → `$app/env` + `$app/manifest` + `$app/paths` migration, the service-worker tsconfig project split, and the cookie 2.0.2 floor; runtime proof PROVEN 19/19 against the kit 3 build, 882/882 tests.
+- **esbuild becomes a direct devDependency** _(night-stellar-dragon-2c)_: the module service-worker bundling rides vite's worker esbuild transform, and the override floor alone installs nothing.
+- **Dependencies ride their current minors** _(night-stellar-dragon-2b/2d, night-focus-2)_: kit 3.4.1 (its peers sit inside the floors the repo already rides), vite pinned below 8.4.0 with the transformWithOxc revisit condition recorded in the audit table, vitest 5.1.0 (the jest-dom setup entry moved to `/vitest` — one line — and the full gate stays green).
+
+### Fixed
+
+- **The pre-LTS honesty pass** _(night-focus-2)_: nine stale claims fixed across README, DORMANT.md, furthermore.md, the two consolidated audits, and SECURITY.md — the at-rest limitation line now names the night-cafe-10 unlock door (README carried the pre-cafe-9 "no production flow" wording), the runtime-proof claim count reads nineteen, the Argon2id surfaces carry the device-tier ladder, DORMANT.md names SvelteKit 3, the engineering audit gains the Node 26 and lane-retirement sync notes (its §4.1/§4.2 tables predate the 2026-11-15 bump and the 2026-11-22 retirements), the security audit's queue marks the img-src tightening, the stale WASM comment, and the kit 3 advisory fix DONE, and the changelog-range line points at v80.6.2. Receipts: docs/audit-night-focus-2.md.
 
 ## [80.6.2]
 
@@ -1115,21 +1136,3 @@ When waking the project after a dormant period, expect `bun audit` to flag advis
 _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` tags; sections from the `v*` tag era onward match `package.json` directly. Commits referenced by short SHA can be inspected via `git show <sha>`._
 
 ## [Unreleased]
-
-### Added
-
-- **Runtime proof claim P17 — the install flow joins the real-browser battery** _(night-silent-2)_: the production build serves a Chrome-installable manifest (the shell-declared link resolves, every icon decodes to its declared PNG size, the 192+512 any pair and the maskable tier ride, display is standalone, the service worker is live). The claim set reads nineteen (P1a–P17) across README, DORMANT.md, and furthermore.md.
-
-### Changed
-
-- **The export warning reads smoothly again** _(night-read-1)_: the floating export window glued two sentences together — "…permanently inaccessible.Do not lose your passphrase" — because the compensating space sat in markup where Svelte's whitespace condensing eats it after prettier reflows the block; the sentence gap now lives as a CSS `::before` space on the highlight (surviving prettier, the compiler, and minification verbatim), and a full text + typography audit found no other join bug across the four locales (the CJK strings are correct spaceless typography) and confirmed every font stack stays token-driven (Inter, JetBrains Mono).
-- **The master identity governance lands** _(night-art-1)_: the owner's immutable-master LTS standard is adopted for the brand surface — the selected master is declared permanently frozen, the superseded artwork (the square original master, the first z pick with its rounded landing, the final raw pick) is preserved byte-exact from git history under `IP-EVIDENCE/` with original filenames, and the provenance trail (`timeline.md` + `SHA256SUMS.txt`) records the lineage with verified digests; the landing state itself was independently re-verified (18/18 BLAKE3 through the canonical CLI and a second implementation, pixel probes, three-way disk-manifest-docs match).
-- **The Evidence Hash Standard lands** _(night-art-1b)_: the IP-EVIDENCE trail's integrity manifest becomes three cryptographic lanes — BLAKE3, SHA-512, and SHAKE256-512 (explicit 64-byte output per `hashlib.shake_256(...).hexdigest(64)`) — under `IP-EVIDENCE/manifests/`, covering the identical 8-file set per the owner's cross-project decision; SHA-256 is demoted to an optional compatibility digest. All three lanes verify clean with their native tools and with independent recomputation, and the structure mirrors the three-digest release sidecars the README already ships.
-- **The z pick lands as the final master logo** _(night-z-final)_: `assets/z.png` is rounded once at the master size (the 68 px recipe in `assets/tools.md`), overwrites the 1254x1254 master plate, regenerates the seven square PWA derivatives and the maskable tile (its background now samples `p{127,2}`, just outside the corner cut), and the BLAKE3 signature surface refreshes in the same commit; the raw pick itself is removed so no residue lingers. Across both landings the eight client-shipped derivatives shed 238,441 bytes (14.01%) off the service-worker precache.
-- **The SvelteKit 3 migration lands** _(night-stellar-dragon-2)_: the official `sv migrate sveltekit-3` codemod, the manual `$service-worker` → `$app/env` + `$app/manifest` + `$app/paths` migration, the service-worker tsconfig project split, and the cookie 2.0.2 floor; runtime proof PROVEN 19/19 against the kit 3 build, 882/882 tests.
-- **esbuild becomes a direct devDependency** _(night-stellar-dragon-2c)_: the module service-worker bundling rides vite's worker esbuild transform, and the override floor alone installs nothing.
-- **Dependencies ride their current minors** _(night-stellar-dragon-2b/2d, night-focus-2)_: kit 3.4.1 (its peers sit inside the floors the repo already rides), vite pinned below 8.4.0 with the transformWithOxc revisit condition recorded in the audit table, vitest 5.1.0 (the jest-dom setup entry moved to `/vitest` — one line — and the full gate stays green).
-
-### Fixed
-
-- **The pre-LTS honesty pass** _(night-focus-2)_: nine stale claims fixed across README, DORMANT.md, furthermore.md, the two consolidated audits, and SECURITY.md — the at-rest limitation line now names the night-cafe-10 unlock door (README carried the pre-cafe-9 "no production flow" wording), the runtime-proof claim count reads nineteen, the Argon2id surfaces carry the device-tier ladder, DORMANT.md names SvelteKit 3, the engineering audit gains the Node 26 and lane-retirement sync notes (its §4.1/§4.2 tables predate the 2026-11-15 bump and the 2026-11-22 retirements), the security audit's queue marks the img-src tightening, the stale WASM comment, and the kit 3 advisory fix DONE, and the changelog-range line points at v80.6.2. Receipts: docs/audit-night-focus-2.md.
