@@ -124,7 +124,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain)" ]; then
+          # The decision mirrors the commit lane's staging law: the ship
+          # job stages bun.lock and repos-for-ci/*.txt explicitly, so
+          # untracked files can never ride the commit. -uno decides on
+          # committable (tracked) changes only - a stray untracked file
+          # from the bun tooling must not burn the quality checks, the
+          # build, and the artifact upload on an already-current week
+          # (caught live by the 2026-11-30 dispatched run: porcelain
+          # non-empty, diff list empty).
+          if [ -z "$(git status --porcelain -uno)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Dependencies and the address catalog are already up to date"
             exit 0
