@@ -10,6 +10,7 @@ For the full architectural context behind any release, see [`docs/furthermore.md
 
 ## [Released]
 
+v80.7.3
 v80.7.2
 v80.7.1
 v80.7.0
@@ -38,6 +39,15 @@ v80.0.1
 v80.0.0
 v80.0.0-night.2
 v80.0.0-night.1
+
+## [80.7.3]
+
+### Changed
+
+- **Internal research: the 80.7.2 ledger section records its own release commit (night-release-1)** _(2b1353c)_
+- **** _(gpg: Signature made Mon 30 Nov 2026 09:56:40 PM WIB)_
+- **** _(gpg: using EDDSA key 2B52187D2AB618A7591D45C9C7F8B07418899C4E)_
+- **** _(gpg: aka "Rezky Cahya Sahputra (cosmic dragon) <130107241+oxyzenQ@users.noreply.github.com>" [ultimate])_
 
 ## [80.7.2]
 
