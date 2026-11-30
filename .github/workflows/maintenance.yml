@@ -179,11 +179,18 @@ jobs:
       contents: write
 
     steps:
+      # The ship lane pushes with the owner's own repo-scoped PAT, not
+      # the GITHUB_TOKEN - the ruleset evaluates the push's identity,
+      # and the built-in github-actions[bot] cannot enter a ruleset
+      # bypass list at all (the zylaxion night-simple-2 law, run
+      # 46376783688: remote rejected under a workflow_dispatch by the
+      # very user the bypass names). The || fallback keeps the lane
+      # green before the secret lands on this repository.
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
         with:
           ref: ${{ env.BASE_BRANCH }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.MAINTENANCE_PAT || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
           fetch-tags: false
 
@@ -195,6 +202,8 @@ jobs:
 
       - name: Commit and push changes
         shell: bash
+        env:
+          MAINTENANCE_PAT: ${{ secrets.MAINTENANCE_PAT }}
         run: |
           set -euo pipefail
           cp .auto-update/bun.lock bun.lock
@@ -207,6 +216,33 @@ jobs:
             echo "Validated lockfile is already current"
             exit 0
           fi
+
+          # The ship credential preflight (the zylaxion Dragon Guard
+          # shape): a dead credential must never burn the ship lane
+          # into a cryptic remote rejection. It rides after the
+          # already-current early exit on purpose - a no-op week with
+          # a stale token stays green, a ship week dies fast and loud
+          # with the exact fix instead of red after fifteen minutes.
+          if [ -z "$MAINTENANCE_PAT" ]; then
+            echo "::error::the MAINTENANCE_PAT secret is not set - add the repo-scoped PAT under"
+            echo "::error::Settings > Secrets and variables > Actions; until it lands,"
+            echo "::error::the Sunday lane ships nothing"
+            exit 1
+          fi
+          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
+            -H "Authorization: Bearer $MAINTENANCE_PAT" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}")"
+          if [ "$code" = "401" ]; then
+            echo "::error::the MAINTENANCE_PAT token is expired or revoked - regenerate it"
+            echo "::error::and update the MAINTENANCE_PAT secret"
+            exit 1
+          fi
+          if [ "$code" != "200" ]; then
+            echo "::error::the MAINTENANCE_PAT token answered ${code} on the repository"
+            echo "::error::endpoint - check its scope and expiry"
+            exit 1
+          fi
+          echo "preflight: the ship credential answers (HTTP ${code})"
 
           git diff --name-only | tee /tmp/changed-files.txt
           if grep -vE '^(bun\.lock|repos-for-ci/)' /tmp/changed-files.txt; then
@@ -351,11 +387,14 @@ jobs:
       contents: write
 
     steps:
+      # The same ship law as the lockfile lane above: the push rides
+      # the owner's PAT (the MAINTENANCE_PAT secret, GITHUB_TOKEN
+      # fallback), because the ruleset judges the push identity.
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
         with:
           ref: ${{ env.BASE_BRANCH }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.MAINTENANCE_PAT || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
           fetch-tags: false
 
@@ -367,6 +406,8 @@ jobs:
 
       - name: Commit and push changes
         shell: bash
+        env:
+          MAINTENANCE_PAT: ${{ secrets.MAINTENANCE_PAT }}
         run: |
           set -euo pipefail
           # The exact-path staging wall: the lockfile lands from the
@@ -381,6 +422,33 @@ jobs:
             echo "Validated rust lockfile is already current"
             exit 0
           fi
+
+          # The ship credential preflight (the zylaxion Dragon Guard
+          # shape): a dead credential must never burn the ship lane
+          # into a cryptic remote rejection. It rides after the
+          # already-current early exit on purpose - a no-op week with
+          # a stale token stays green, a ship week dies fast and loud
+          # with the exact fix instead of red after fifteen minutes.
+          if [ -z "$MAINTENANCE_PAT" ]; then
+            echo "::error::the MAINTENANCE_PAT secret is not set - add the repo-scoped PAT under"
+            echo "::error::Settings > Secrets and variables > Actions; until it lands,"
+            echo "::error::the Sunday lane ships nothing"
+            exit 1
+          fi
+          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
+            -H "Authorization: Bearer $MAINTENANCE_PAT" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}")"
+          if [ "$code" = "401" ]; then
+            echo "::error::the MAINTENANCE_PAT token is expired or revoked - regenerate it"
+            echo "::error::and update the MAINTENANCE_PAT secret"
+            exit 1
+          fi
+          if [ "$code" != "200" ]; then
+            echo "::error::the MAINTENANCE_PAT token answered ${code} on the repository"
+            echo "::error::endpoint - check its scope and expiry"
+            exit 1
+          fi
+          echo "preflight: the ship credential answers (HTTP ${code})"
 
           git diff --name-only | tee /tmp/changed-files.txt
           if grep -vE '^engine/argon2id/Cargo\.lock$' /tmp/changed-files.txt; then
