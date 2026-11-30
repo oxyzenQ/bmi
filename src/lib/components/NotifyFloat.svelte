@@ -182,6 +182,18 @@
 		padding: 2rem;
 	}
 
+	/* The notification card holds its designed 420px lease (the same
+           lease UnlockLedgerFloat names): the shell sizes its panel to the
+           content's max-content width, so a long localized message blew the
+           card out toward the 90vw cap and the notice rendered as one long
+           banner line instead of a centered card. Above the shell's mobile
+           breakpoint the shell's own ≤480px width law still rules. */
+	@media (min-width: 481px) {
+		:global(.modal-shell-panel.notify-float-box) {
+			width: min(420px, 92vw);
+		}
+	}
+
 	.notify-close {
 		/* Neutral ghost, not the danger red: this X sits on every
                    notification - success, warn, delete - and a destructive red

@@ -422,6 +422,13 @@
 		border-radius: var(--modal-panel-radius);
 		padding: 2rem;
 		min-width: 340px;
+		/* The controlled lease: the backdrop is a flex-centered row, so the
+                   box grows to its content's max-content width - the longest
+                   localized line picked the panel's width, and the security dialog
+                   blew out toward the 90vw cap as locales varied. The dialog holds
+                   its 680px lease instead (the ≤480px law below still rules on
+                   phones); the composition stays authored, never line-driven. */
+		width: min(680px, 92vw);
 		max-width: 90vw;
 		max-height: min(calc(100dvh - 2rem), 760px);
 		overflow-y: auto;
