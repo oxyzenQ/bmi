@@ -208,6 +208,7 @@ check_all() {
   run_step "audit:headers"     "$BUN_BIN" run audit:headers
   run_step "audit:proof-manifest" "$BUN_BIN" run audit:proof-manifest
   run_step "audit:version-sync" "$BUN_BIN" run audit:version-sync
+  run_step "audit:release-ledger" "$BUN_BIN" run audit:release-ledger
   run_step "audit:branding"    "$BUN_BIN" run audit:branding
   run_step "audit:signature"   "$BUN_BIN" run audit:signature
   run_step "audit:pwa-offline" "$BUN_BIN" run audit:pwa-offline
@@ -225,6 +226,7 @@ quick() {
   run_step "audit:headers"     "$BUN_BIN" run audit:headers
   run_step "audit:proof-manifest" "$BUN_BIN" run audit:proof-manifest
   run_step "audit:version-sync" "$BUN_BIN" run audit:version-sync
+  run_step "audit:release-ledger" "$BUN_BIN" run audit:release-ledger
   run_step "audit:branding"    "$BUN_BIN" run audit:branding
   run_step "audit:signature"   "$BUN_BIN" run audit:signature
   run_step "audit:pwa-offline" "$BUN_BIN" run audit:pwa-offline
@@ -244,6 +246,7 @@ audit_only() {
   run_step "audit:headers"     "$BUN_BIN" run audit:headers
   run_step "audit:proof-manifest" "$BUN_BIN" run audit:proof-manifest
   run_step "audit:version-sync" "$BUN_BIN" run audit:version-sync
+  run_step "audit:release-ledger" "$BUN_BIN" run audit:release-ledger
   run_step "audit:branding"    "$BUN_BIN" run audit:branding
   run_step "audit:signature"   "$BUN_BIN" run audit:signature
   run_step "audit:pwa-offline" "$BUN_BIN" run audit:pwa-offline
@@ -276,7 +279,7 @@ case "$MODE" in
 Usage: scripts/build.sh <mode>
 
 Modes:
-  check-all  Full CI gate (default). 16 steps: format + 10 audits + type-check + lint + test:ci + build + artifact provenance.
+  check-all  Full CI gate (default). 17 steps: format + 10 audits + type-check + lint + test:ci + build + artifact provenance.
   quick      Same as check-all but uses test:fast (skips crypto/history-io slow tests).
   audit      Only format:check + the 10 audit-* steps.
   test       Only vitest test:ci.

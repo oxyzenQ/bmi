@@ -26,6 +26,7 @@
 		"audit:loc": "bun run scripts/gates/check-loc.ts",
 		"audit:headers": "bun run scripts/gates/check-headers.ts",
 		"audit:version-sync": "bun run scripts/gates/check-version-sync.ts",
+		"audit:release-ledger": "bun run scripts/gates/check-release-ledger.ts",
 		"audit:pwa-offline": "bun run scripts/gates/check-pwa-offline-shell.ts",
 		"audit:branding": "bun run scripts/gates/check-branding.ts",
 		"audit:signature": "bun run scripts/gates/check-signature.ts",
