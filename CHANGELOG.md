@@ -10,6 +10,7 @@ For the full architectural context behind any release, see [`docs/furthermore.md
 
 ## [Released]
 
+v80.7.2
 v80.7.1
 v80.7.0
 v80.6.2
@@ -37,6 +38,27 @@ v80.0.1
 v80.0.0
 v80.0.0-night.2
 v80.0.0-night.1
+
+## [80.7.2]
+
+### Changed
+
+- **Internal research: the engine toolchain rides the zelynic 1.98.1 pin (night-pin-1)** _(bbbe40e)_
+- **Internal research: the modal fleet holds its designed lease (night-ux-1)** _(7ec8a39)_
+- **Internal research: the release ritual tags the heal commit, not the bare release commit (night-ux-1)** _(fae1e75)_
+- **Internal research: the release-ledger gate rides the full CI fleet (night-ux-1)** _(ee9086a)_
+- **Internal research: the floating changelog serves the ledger with precision (night-ux-1)** _(c8f2716)_
+- **Internal research: the ledger records the release lines the dead hook skipped (night-ux-1)** _(9b98da7)_
+- **Internal research: the release-line hook gains its executable bit (night-ux-1)** _(2329e97)_
+- **Internal research: the release-line heal sweeps every reachable release section (night-ux-1)** _(baca792)_
+- **Internal research: the dormant guide rides the new ship law (night-simple-2)** _(3e1373a)_
+- **Internal research: the release action pin rides its fresh release (night-simple-2)** _(2f28620)_
+- **Internal research: the maintenance decision counts committable changes only (night-simple-2)** _(b0fd546)_
+- **Internal research: the maintenance ship lane rides the owner's PAT (night-simple-2)** _(1c9a3f1)_
+
+### Chore
+
+- **maintenance address catalog weekly** _(596a82f)_
 
 ## [80.7.1]
 

@@ -85,7 +85,7 @@ dependencies = [
 
 [[package]]
 name = "bmi-stellar-argon2id"
-version = "80.7.1"
+version = "80.7.2"
 dependencies = [
  "aes-gcm",
  "argon2",
