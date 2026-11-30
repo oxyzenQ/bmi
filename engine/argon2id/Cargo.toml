@@ -8,7 +8,7 @@ edition = "2021"
 # The MSRV floor pins the same surface the toolchain channel pins (the
 # version-sync gate, scripts/gates/check-rust-version-sync.sh, ties all
 # three surfaces together: channel, MSRV, and the maintenance workflow).
-rust-version = "1.100.0"
+rust-version = "1.98.1"
 # The commercial seat rides the ISO SPDX LicenseRef- form: bare
 # "Commercial" is not a valid SPDX term and this field is machine-
 # validated as an SPDX expression (cargo-deny, the registry). The file
