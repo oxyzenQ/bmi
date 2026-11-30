@@ -27,37 +27,69 @@ bun run bmi-update-version <version>    # the same manager through bun
 git add -A && git commit -m "chore: prepare for release v<major>.<minor>.<patch>"
 git push origin main
 
-# 3. Tag (signed) and push
-#   night-netrunner-Z1: the release lane fails closed unless the tag
-#   carries a good GPG signature from the key pinned in the
-#   RELEASE_GPG_PUBLIC_KEY repository secret (a plain variable works
-#   too). An unsigned tag never
-#   publishes.
+# 3. Tag (signed) and push - on the heal commit, never on the bare
+#    release commit:
+#   The release commit (its subject starts with "release v<version>")
+#   is the moment the section becomes healable: the .githooks/post-commit
+#   hook (755, shebang-parity) runs the sweep and commits the heal itself
+#   as "chore: the ledger backfills the release line". Tag THAT commit -
+#   the release build reads CHANGELOG.md at build time, so a tag cut on
+#   the bare release commit ships a UI whose newest section lacks its own
+#   title line (the v80.7.1 lesson). If the hook missed, run the manual
+#   block below, commit, then tag.
 git tag -s v<major>.<minor>.<patch> -m "v<major>.<minor>.<patch>"
 git push origin v<major>.<minor>.<patch>
 ```
 
 The workflow validates the tag format (`v<major>.<minor>.<patch>`, with an optional pre-release suffix like `-night.1`) and exact version match, verifies the tag's GPG signature against the pinned release key (`git tag -v`), builds a static archive, generates a commit-based changelog, records a GitHub attestation for both archives in the public transparency log, and publishes the GitHub Release with source + build artifacts.
 
-### 3.5 Backfill the release line (the one-release-late gap)
+### 3.5 The release line and the tag order (the one-release-late gap)
 
 The splice writes the section before the release commit exists, so every
 fresh section is born without its own release line - the one-release-late
 gap (ba942cf patched it by hand once and it bit again on the very next
-release). The tool heals it mechanically now, at both moments:
+release). The tool heals it mechanically now, at every moment it can:
 
 ```bash
-# right after tagging (the machine's own step):
+# right after the release commit, BEFORE tagging (the machine's own
+# step - the post-commit hook runs this same sweep and commits the
+# heal itself; the manual block is the fallback for a missed hook):
 ./scripts/dev/version-to.sh --release-line      # or --release-line --dry-run to preview
 git add CHANGELOG.md
 git commit -m "chore: the ledger backfills the release line"
 git push origin main
+# ...then tag the heal commit (see step 3 above) and push the tag.
 ```
 
-- The heal finds the ledger's newest version, locates its `release v<ver>` commit reachable from HEAD, and inserts `- **release v<ver> ...** _(sha)_` above the first bullet of that section - the exact shape the autofill writes. Idempotent: a section that already records the SHA is left alone.
-- Every bump runs the same heal defensively before the ledger work, so a missed post-release step self-heals on the next bump.
-- The `chore: the ledger backfills the release line` subject is on the autofill's skip list - the bookkeeping never reports itself as a bullet.
-- `.githooks/post-commit` runs the same heal the moment a `release v*` commit lands - it heals the fresh section and makes the bookkeeping commit itself, so the manual block above is the fallback for a missed hook or a post-heal amend, not a duty to remember.
+- The sweep scans every reachable release commit (subject
+  `release v<semver>`, boundary-hardened so `v80.5.2-night.1` can never
+  claim the stable `80.5.2`) and heals each version's section: the
+  release line - the commit's own subject verbatim and its short SHA,
+  in the exact shape the splice writes - rides above the first bullet.
+  A section already recording its own commit's SHA is left alone (the
+  idempotency check is per section; a SHA in a sibling section does not
+  satisfy this one), and a section carrying a release line attributed
+  to a DIFFERENT release commit is corrected in place (the loose
+  prefix match of the early heal recorded v80.5.2-night.1's line inside
+  `## [80.5.2]`). Every failure path warns and writes nothing.
+- Every bump runs the same sweep defensively before the ledger work, so
+  a missed post-release step self-heals on the next bump.
+- The `chore: the ledger backfills the release line` subject is on the
+  autofill's skip list - the bookkeeping never reports itself as a
+  bullet.
+- `.githooks/post-commit` runs the same sweep the moment a
+  `release v*` commit lands. The hook file carries the executable bit
+  (100755, the shebang-parity law) - git silently ignores a
+  non-executable hook, which is exactly how five sections lost their
+  lines while the hook sat at 100644.
+- `audit:release-ledger` (scripts/gates/check-release-ledger.ts,
+  wired into `check-all`) is the fail-closed seat: for every reachable
+  release commit, the section carrying that version must record that
+  commit's digest, read through the UI's own extractor. It fails with
+  the heal command the day the hook misses again.
+- Amending the release commit after the heal moves its SHA: re-run the
+  sweep - the mis-attribution correction replaces the stale line with
+  the new commit's in place.
 
 ## Artifacts
 
