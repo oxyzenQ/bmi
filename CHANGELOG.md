@@ -42,6 +42,7 @@ v80.0.0-night.1
 
 ### Changed
 
+- **release v80.7.1 an honor to curiosity** _(9a4ddf5)_
 - **Release notes go default** — the release lane's custom changelog generator is retired (night-simple-1): the "Generate changelog" step with its prerelease/stable tag-span filter no longer runs, and the release page renders GitHub's native auto-generated notes — the same "What's Changed" list every GitHub project shows, with zero custom code to maintain. The tag-signing, draft-immutable, three-digest sidecar and attestation contracts are untouched.
 
 ### Fixed
@@ -78,6 +79,7 @@ v80.0.0-night.1
 
 ### Changed
 
+- **release v80.7.0-dragon.1 learning, into the darkness** _(257ba4e)_
 - **Internal research: release notes go default, the custom generator retires (night-simple-1)** _(af0cbdf)_
 
 ### Fixed
@@ -89,6 +91,7 @@ v80.0.0-night.1
 
 ### Changed
 
+- **release v80.6.2 learning, into the darkness** _(00a34f6)_
 - **the release line lands itself: a post-commit hook heals the fresh section** _(268933f)_
 - **land the final z plate as the master logo, regen the rounded derivatives** _(5ba07ad)_
 - **** _(gpg: Signature made Sat 28 Nov 2026 02:01:45 PM WIB)_
@@ -230,7 +233,7 @@ v80.0.0-night.1
 - **** _(gpg: using EDDSA key 2B52187D2AB618A7591D45C9C7F8B07418899C4E)_
 - **** _(gpg: Good signature from "rezky_nightky (oxyzenQ) <oxyzenQ@proton.me>" [ultimate])_
 - **** _(gpg: aka "Rezky Cahya Sahputra (cosmic dragon) <130107241+oxyzenQ@users.noreply.github.com>" [ultimate])_
-- **release v80.5.2-night.1 test ci release** _(f42ee26)_
+- **release v80.5.2 focus** _(f4bb746)_
 - **Internal research: bump the attestation action pin to the current release** _(7d636a9)_
 - **Internal research: document the D3 publisher layer, the artifact gate, and the signed release channel** _(6eb9c2c)_
 - **Internal research: bind the release channel to a signed tag and OIDC attestations** _(5abdbd1)_
@@ -247,6 +250,7 @@ v80.0.0-night.1
 
 ### Changed
 
+- **release v80.5.2-night.1 test ci release** _(f42ee26)_
 - **Internal research: bump the attestation action pin to the current release** _(7d636a9)_
 - **Internal research: document the D3 publisher layer, the artifact gate, and the signed release channel** _(6eb9c2c)_
 - **Internal research: bind the release channel to a signed tag and OIDC attestations** _(5abdbd1)_
@@ -263,6 +267,7 @@ v80.0.0-night.1
 
 ### Added
 
+- **release v80.5.1 focus** _(1b51a2d)_
 - **The AXP1-ZnQ supply-chain defense verdict engine (night-solid-defense-1).** The raw audit gates answer "is something dangerous in the tree?"; AXP1-ZnQ answers the question the owner actually wakes up for: "can the robot fix it, or is this mine to decide?" `scripts/gates/axp1-znq.ts` replays the exact remediation the maintenance lane runs (a maximal `bun update --lockfile-only` inside an isolated scratch tree), re-audits the refreshed scratch lock against the same advisory DB, and classifies every dangerous advisory by remediability: cleared by the replay = UPDATE-SOON (exit 0 with loud warnings - one compatible refresh away), surviving the replay = CALL-OWNER (exit 1 - no fixed release inside the pinned ranges, an override bump or major upgrade is an owner decision), absent before the replay but present after = CALL-OWNER (the arrayref regression class: the compatible refresh itself pulled a vulnerable release), stale allowlist entry or unknown severity = the same fail-closed law `audit-deps.ts` enforces. Verdicts land in the console, GitHub annotations, and the run summary. The engine proves its contract on fixtures with a frozen clock (`bun run audit:axp1-znq --selftest`, nine scenarios, no network) before the network gets a vote, and the lane (`.github/workflows/axp1-znq.yml`) chains off the weekly maintenance completion plus manual dispatch.
 
 ### Changed
