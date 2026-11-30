@@ -87,10 +87,19 @@
 										{#each group.entries as entry, j (j)}
 											<li class="changelog-entry">
 												<span class="changelog-entry-text">{entry.text}</span>
-												{#if entry.sha}
-													<span class="changelog-entry-sha">
-														<GitCommitHorizontal size={13} aria-hidden="true" />
-														{entry.sha}
+												{#if entry.shas.length > 0}
+													<span class="changelog-entry-shas">
+														<!-- Index key: the ledger may record the
+                                                                                                                     same digest twice in one slot
+                                                                                                                     (a paste artifact that stays
+                                                                                                                     visible - nothing hidden), and
+                                                                                                                     a sha key would crash on it. -->
+														{#each entry.shas as sha, k (k)}
+															<span class="changelog-entry-sha">
+																<GitCommitHorizontal size={13} aria-hidden="true" />
+																{sha}
+															</span>
+														{/each}
 													</span>
 												{/if}
 											</li>
@@ -124,29 +133,29 @@
 		display: flex;
 		flex-direction: column;
 		/* One boundary language: the panel frame draws the only lines,
-		   the well is a bare surface - no header, action or well edges
-		   (nested lines read as a box inside a box). The gap keeps the
-		   three zones breathing apart. */
+                   the well is a bare surface - no header, action or well edges
+                   (nested lines read as a box inside a box). The gap keeps the
+                   three zones breathing apart. */
 		gap: var(--space-4);
 		/* The frame owns the height: header and actions stay pinned
-		   while only the history body scrolls between them. The cap
-		   subtracts the modal shell's own padding (2rem top + 2rem
-		   bottom on desktop) and its 3px frame border on each side,
-		   so the float always fits the panel's content box - the
-		   shell's overflow never engages and the float is the only
-		   scrolling surface. Adaptive: it tracks the viewport
-		   through dvh instead of a fixed bulk size. */
+                   while only the history body scrolls between them. The cap
+                   subtracts the modal shell's own padding (2rem top + 2rem
+                   bottom on desktop) and its 3px frame border on each side,
+                   so the float always fits the panel's content box - the
+                   shell's overflow never engages and the float is the only
+                   scrolling surface. Adaptive: it tracks the viewport
+                   through dvh instead of a fixed bulk size. */
 		max-height: min(calc(100dvh - 6rem - 6px), 640px);
 		min-height: 0;
 	}
 	/* The float leases the shell's panel: scrolling stays inside the
-	   history body, the shell itself must never gain a scrollbar.
-	   Night-cafe-10 spaceship monitor: a near-black grey gradient falls
-	   down the frame like a dark instrument screen, a faint top inset
-	   light reads as the bezel highlight, and a deep shadow grounds the
-	   well. The background needs !important because ModalShell strips
-	   panel backgrounds on coarse-pointer devices with its own
-	   !important; the two-class selector out-weighs it everywhere. */
+           history body, the shell itself must never gain a scrollbar.
+           Night-cafe-10 spaceship monitor: a near-black grey gradient falls
+           down the frame like a dark instrument screen, a faint top inset
+           light reads as the bezel highlight, and a deep shadow grounds the
+           well. The background needs !important because ModalShell strips
+           panel backgrounds on coarse-pointer devices with its own
+           !important; the two-class selector out-weighs it everywhere. */
 	:global(.modal-shell-panel.changelog-panel) {
 		overflow: hidden;
 		background:
@@ -159,9 +168,21 @@
 			linear-gradient(180deg, #16181d 0%, #0d0e11 52%, #070809 100%) !important;
 		border-color: rgba(255, 255, 255, 0.14);
 	}
+	/* The reading measure: the shell sizes its panel to the content's
+           max-content width (capped at 90vw), so a long ledger line blew
+           the panel out to the full viewport and every entry rendered as
+           a ~150-character wall of text. The float was designed at its
+           520px lease - the same width the panelMinWidth prop names - so
+           the panel is pinned there above the shell's mobile breakpoint;
+           the ≤480px media law below it keeps the shell's own width. */
+	@media (min-width: 481px) {
+		:global(.modal-shell-panel.changelog-panel) {
+			width: min(520px, 92vw);
+		}
+	}
 	/* The bezel light: a 1px seam across the panel's top edge. base.css
-	   bans box-shadows globally (the flat design law), so the monitor
-	   highlight is drawn by a positioned seam element instead. */
+           bans box-shadows globally (the flat design law), so the monitor
+           highlight is drawn by a positioned seam element instead. */
 	:global(.modal-shell-panel.changelog-panel)::before {
 		content: '';
 		position: absolute;
@@ -195,7 +216,7 @@
 	}
 	.changelog-version {
 		/* The current release as a quiet pill: the build the reader is
-		   on, stated once, not a heading competing with the history. */
+                   on, stated once, not a heading competing with the history. */
 		display: inline-flex;
 		align-items: center;
 		padding: 0.2rem 0.75rem;
@@ -208,7 +229,7 @@
 	}
 	.changelog-body {
 		/* The one scrolling region: the frame above and the action
-		   below never move, the history moves under them. */
+                   below never move, the history moves under them. */
 		flex: 1 1 auto;
 		min-height: 0;
 		overflow-y: auto;
@@ -217,10 +238,10 @@
 		scrollbar-width: thin;
 		scrollbar-color: var(--w-20) transparent;
 		/* The scroll well: a bare rounded surface, the faint fill
-		   alone bounds the scrollable area. It draws no border - a
-		   line around the well while the panel frame already has
-		   one reads as a box inside a box. The surface is the
-		   boundary; the frame keeps its single line. */
+                   alone bounds the scrollable area. It draws no border - a
+                   line around the well while the panel frame already has
+                   one reads as a box inside a box. The surface is the
+                   boundary; the frame keeps its single line. */
 		background: var(--w-5);
 		border-radius: var(--radius-lg);
 	}
@@ -241,12 +262,15 @@
 		padding: var(--space-3);
 	}
 	/* Scroll-edge fades: pinned to the well's rounded ends, they veil
-	   the history as it passes the cut so no line of text is sliced
-	   hard mid-glyph. Zero-height sticky anchors - they take no room,
-	   ease in with a short opacity fade, and the script only lights
-	   them when there is more history in that direction. The gradient
-	   starts at the well's own composite fill (--w-5 over the black
-	   panel) so the veil and the surface blend into one plane. */
+           the history as it passes the cut so no line of text is sliced
+           hard mid-glyph. Zero-height sticky anchors - they take no room,
+           ease in with a short opacity fade, and the script only lights
+           them when there is more history in that direction. The gradient
+           starts at the well's own composite fill (--w-5 over the black
+           panel) so the veil and the surface blend into one plane, and the
+           veil is one full text line tall (28px): a line passing the edge
+           dissolves completely instead of being half-covered and sliced
+           mid-glyph. */
 	.changelog-fade {
 		position: sticky;
 		height: 0;
@@ -267,7 +291,7 @@
 		top: 0;
 		left: 0;
 		right: 0;
-		height: 20px;
+		height: 28px;
 		background: linear-gradient(to bottom, color-mix(in srgb, white 5%, black), transparent);
 	}
 	.changelog-fade-bottom {
@@ -279,7 +303,7 @@
 		bottom: 0;
 		left: 0;
 		right: 0;
-		height: 20px;
+		height: 28px;
 		background: linear-gradient(to top, color-mix(in srgb, white 5%, black), transparent);
 	}
 	.changelog-release + .changelog-release {
@@ -295,8 +319,8 @@
 	}
 	.changelog-group-title {
 		/* Editorial ledger label: small caps with a wide track, the
-		   group reads as a label above its entries, not a heading
-		   competing with the release version above it. */
+                   group reads as a label above its entries, not a heading
+                   competing with the release version above it. */
 		font-size: var(--text-sm);
 		font-weight: 600;
 		text-transform: uppercase;
@@ -327,12 +351,19 @@
 		line-height: 1.55;
 		color: var(--w-95);
 	}
+	.changelog-entry-shas {
+		/* The digest pills wrap as one row under the entry text: a
+                   multi-commit entry reads its full provenance without ever
+                   leaving the entry's rail. */
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
 	.changelog-entry-sha {
 		/* The sha as a quiet pill: the commit ref reads as metadata,
-		   not as a second line of the entry text. */
+                   not as a second line of the entry text. */
 		display: inline-flex;
 		align-items: center;
-		align-self: flex-start;
 		gap: 0.3rem;
 		padding: 0.15rem 0.5rem;
 		font-family: var(--font-mono);
@@ -355,8 +386,8 @@
 	@media (max-width: 480px) {
 		.changelog-float {
 			/* Mobile: the shell panel pads 1.5rem per side and frames
-			   itself with a 3px border, so the float caps at exactly
-			   the panel's content box. */
+                           itself with a 3px border, so the float caps at exactly
+                           the panel's content box. */
 			max-height: calc(100dvh - 5rem - 6px);
 		}
 		.changelog-title {

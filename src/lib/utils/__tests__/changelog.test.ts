@@ -37,12 +37,12 @@ describe('extractChangelogSection', () => {
 		expect(section?.groups[0].entries).toHaveLength(2);
 		expect(section?.groups[0].entries[0]).toEqual({
 			text: 'Internal research: the runtime-claim registry re-truthed',
-			sha: '978adb1'
+			shas: ['978adb1']
 		});
 		expect(section?.groups[1].title).toBe('Chore');
 		expect(section?.groups[1].entries[0]).toEqual({
 			text: 'maintenance deps weekly',
-			sha: '4994235'
+			shas: ['4994235']
 		});
 	});
 
@@ -76,7 +76,7 @@ describe('extractChangelogSection', () => {
 		const section = extractChangelogSection(ledger, '80.5.4');
 		expect(section?.groups[1].entries[0]).toEqual({
 			text: 'plain entry without decoration',
-			sha: null
+			shas: []
 		});
 	});
 
@@ -91,9 +91,9 @@ describe('extractChangelogSection', () => {
 		const section = extractChangelogSection(ledger, '80.5.4');
 		expect(section?.groups[0]).toEqual({
 			title: '',
-			entries: [{ text: 'loose bullet', sha: 'abc1234' }]
+			entries: [{ text: 'loose bullet', shas: ['abc1234'] }]
 		});
-		expect(section?.groups[1].entries[0]).toEqual({ text: 'grouped bullet', sha: null });
+		expect(section?.groups[1].entries[0]).toEqual({ text: 'grouped bullet', shas: [] });
 	});
 
 	it('handles ledger line endings and suffix whitespace', () => {
@@ -120,7 +120,7 @@ describe('extractChangelogSection', () => {
 		const section = extractChangelogSection(ledger, '80.5.5');
 		expect(section?.groups).toHaveLength(1);
 		expect(section?.groups[0].entries).toHaveLength(1);
-		expect(section?.groups[0].entries[0]).toEqual({ text: 'engrave the ux', sha: 'e696f63' });
+		expect(section?.groups[0].entries[0]).toEqual({ text: 'engrave the ux', shas: ['e696f63'] });
 		const flat = JSON.stringify(section);
 		expect(flat).not.toContain('gpg:');
 		expect(flat).not.toContain('oxyzenQ');
@@ -144,11 +144,122 @@ describe('extractChangelogSection', () => {
 		const section = extractChangelogSection(ledger, '80.5.6');
 		expect(section?.groups).toHaveLength(1);
 		expect(section?.groups[0].entries).toHaveLength(1);
-		expect(section?.groups[0].entries[0]).toEqual({ text: 'engrave the ux', sha: 'e696f63' });
+		expect(section?.groups[0].entries[0]).toEqual({ text: 'engrave the ux', shas: ['e696f63'] });
 		const flat = JSON.stringify(section);
 		expect(flat).not.toContain('gpg:');
 		expect(flat).not.toContain('oxyzenQ');
 		expect(flat).not.toContain('noreply');
+	});
+
+	it('serves a comma-separated digest list as one pill per commit', () => {
+		const ledger = [
+			'## [80.0.6]',
+			'',
+			'### Changed',
+			'- **Twelve UX/UI consistency iterations** — polish across all sections _(793412e, da9f1b3, 1cfdb30)_',
+			''
+		].join('\n');
+		const section = extractChangelogSection(ledger, '80.0.6');
+		expect(section?.groups[0].entries[0]).toEqual({
+			text: 'Twelve UX/UI consistency iterations — polish across all sections',
+			shas: ['793412e', 'da9f1b3', '1cfdb30']
+		});
+	});
+
+	it('serves the single digest shape exactly as the ledger records it', () => {
+		const ledger = [
+			'## [80.0.6]',
+			'',
+			'### Fixed',
+			'- **release v80.7.1 an honor to curiosity** _(9a4ddf5)_',
+			''
+		].join('\n');
+		const section = extractChangelogSection(ledger, '80.0.6');
+		expect(section?.groups[0].entries[0]).toEqual({
+			text: 'release v80.7.1 an honor to curiosity',
+			shas: ['9a4ddf5']
+		});
+	});
+
+	it('joins a hand-wrapped bullet into one honest entry', () => {
+		// The ledger wraps long bullets across lines (the prettier
+		// continuation indent); the UI serves the joined paragraph,
+		// never the truncated first line - and the digest slot riding
+		// on the last continuation line still parses into pills.
+		const ledger = [
+			'## [80.0.7]',
+			'',
+			'### Changed',
+			'- **a wrapped bullet** — the sentence keeps going across the',
+			'  ledger wrap and ends here. _(7b8fc98, 1f2ac8a)_',
+			'- **a later bullet** _(aaaaaaa)_',
+			''
+		].join('\n');
+		const section = extractChangelogSection(ledger, '80.0.7');
+		expect(section?.groups[0].entries).toHaveLength(2);
+		expect(section?.groups[0].entries[0]).toEqual({
+			text: 'a wrapped bullet — the sentence keeps going across the ledger wrap and ends here.',
+			shas: ['7b8fc98', '1f2ac8a']
+		});
+		expect(section?.groups[0].entries[1]).toEqual({
+			text: 'a later bullet',
+			shas: ['aaaaaaa']
+		});
+	});
+
+	it('never ships a stray indented line as an entry of its own', () => {
+		const ledger = [
+			'## [80.0.7]',
+			'',
+			'### Changed',
+			'  an indented prose line with no bullet above it',
+			'- **a real bullet** _(aaaaaaa)_',
+			''
+		].join('\n');
+		const section = extractChangelogSection(ledger, '80.0.7');
+		expect(section?.groups[0].entries).toHaveLength(1);
+		expect(section?.groups[0].entries[0]).toEqual({
+			text: 'a real bullet',
+			shas: ['aaaaaaa']
+		});
+	});
+
+	it('redacts the builder identity a quoted historical string carries', () => {
+		// The ship-path identity law: the ledger keeps the record, the
+		// bundle carries no plaintext identity (the artifact provenance
+		// gate's identityNeedles). A quoted old footer naming the
+		// builder serves with the neutral noun; the record survives.
+		const ledger = [
+			'## [80.0.0-night.1]',
+			'',
+			'### Changed',
+			'- **The share card footer dropped the brand line.** The line used to render `BMI Stellar - by rezky_nightky (oxyzenQ) - vN` through a violet gradient; it now reads the plain neutral tier.',
+			''
+		].join('\n');
+		const section = extractChangelogSection(ledger, '80.0.0-night.1');
+		expect(section?.groups[0].entries[0].text).toBe(
+			'The share card footer dropped the brand line. The line used to render `BMI Stellar - by the builder - vN` through a violet gradient; it now reads the plain neutral tier.'
+		);
+	});
+
+	it('drops whole the entry a redaction cannot clear, ledger intact', () => {
+		// Fail-closed: the needle survives the redaction map, so the
+		// entry never ships - and the repo URL stays untouched (the
+		// gate deliberately tolerates the public brand material).
+		const ledger = [
+			'## [80.0.0-night.1]',
+			'',
+			'### Changed',
+			'- **a real entry** _(aaaaaaa)_',
+			'- **signed off as oxyzenQ) in prose** _(bbbbbbb)_',
+			'- **links github.com/oxyzenQ/bmi in prose** _(ccccccc)_',
+			''
+		].join('\n');
+		const section = extractChangelogSection(ledger, '80.0.0-night.1');
+		expect(section?.groups[0].entries).toHaveLength(2);
+		const flat = JSON.stringify(section);
+		expect(flat).not.toContain('oxyzenQ)');
+		expect(flat).toContain('github.com/oxyzenQ/bmi');
 	});
 
 	it('ships the honest empty state when a section dissolves to ritual bullets alone', () => {
@@ -242,8 +353,11 @@ describe('extractChangelogHistory', () => {
 		expect(history).toHaveLength(1);
 		expect(history[0].version).toBe('80.5.4');
 		expect(history[0].groups[0].title).toBe('');
-		expect(history[0].groups[0].entries[0]).toEqual({ text: 'loose bullet', sha: 'abc1234' });
-		expect(history[0].groups[1].entries[0]).toEqual({ text: 'grouped bullet', sha: null });
+		expect(history[0].groups[0].entries[0]).toEqual({
+			text: 'loose bullet',
+			shas: ['abc1234']
+		});
+		expect(history[0].groups[1].entries[0]).toEqual({ text: 'grouped bullet', shas: [] });
 	});
 
 	it('handles ledger line endings across the whole walk', () => {

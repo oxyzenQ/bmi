@@ -13,8 +13,9 @@
 export interface ChangelogEntry {
 	/** The entry text, with the ledger's markdown bold markers stripped. */
 	text: string;
-	/** The commit digest suffix `_(abc1234)_` when the ledger records one. */
-	sha: string | null;
+	/** The commit digests recorded in the reference slot `_(abc1234)_` or
+	 *  `_(abc1234, def5678)_` - one pill per digest in the UI. */
+	shas: string[];
 }
 
 export interface ChangelogGroup {
@@ -28,12 +29,27 @@ export interface ChangelogSection {
 	groups: ChangelogGroup[];
 }
 
-/** Split `entry text _(abc1234)_` into the text plus its digest. */
-function parseEntry(raw: string): ChangelogEntry {
+/** Split `entry text _(abc1234)_` (or a comma list `_(abc1234, def5678)_`)
+ *  into the text plus its digests. Returns null when the text carries
+ *  plaintext identity the redaction cannot clear (the fail-closed ship
+ *  path - the entry stays in the ledger, never in the bundle). */
+function parseEntry(raw: string): ChangelogEntry | null {
 	const text = raw.replaceAll('**', '').trim();
-	const shaMatch = text.match(/ _\(([0-9a-f]{7,40})\)_$/);
-	if (!shaMatch) return { text, sha: null };
-	return { text: text.slice(0, shaMatch.index).trim(), sha: shaMatch[1] };
+	const shaMatch = text.match(/ _\(([0-9a-f]{7,40}(?:,[ ]?[0-9a-f]{7,40})*)\)_$/);
+	const shas = shaMatch ? shaMatch[1].split(',').map((sha) => sha.trim()) : [];
+	const body = shaMatch ? text.slice(0, shaMatch.index).trimEnd() : text;
+	// The ship-path identity law: the ledger records everything, the
+	// bundle carries no plaintext identity. Mechanical redaction first
+	// (a quoted historical string naming the builder reads as "the
+	// builder" once served), then the fail-closed assert - an entry a
+	// redaction cannot clear is dropped whole, the same law the ritual
+	// filter enforces.
+	const redacted = IDENTITY_REDACTIONS.reduce(
+		(carry, [pattern, replacement]) => carry.replace(pattern, replacement),
+		body
+	);
+	if (IDENTITY_NEEDLES.some((needle) => redacted.includes(needle))) return null;
+	return { text: redacted, shas };
 }
 
 /**
@@ -60,6 +76,39 @@ function parseEntry(raw: string): ChangelogEntry {
 const GPG_RITUAL_BULLET = /^[*_ \t]*\(gpg:/;
 
 /**
+ * The ship-path identity law (night-ux-1, the join that surfaced
+ * history): the parser serves the ledger's full wrapped text, and some
+ * of that history quotes strings that name the builder (an old footer
+ * read `BMI Stellar - by rezky_nightky (oxyzenQ) - vN`). The artifact
+ * provenance gate forbids plaintext identity in ANY shipped payload
+ * (scripts/gates/check-artifact-provenance.ts, identityNeedles; CI #719
+ * shipped the signer contact inside the version section the app
+ * bundles) - the runtime surfaces carry the identity masked instead
+ * (decimal BigInt words decoded client-side). The ship path follows the
+ * same law: the builder's name redacts to the project's neutral noun,
+ * the brand material the gate deliberately tolerates (the bare repo
+ * URL, the bare oxyzenQ brand) passes untouched, and any entry a
+ * redaction cannot clear drops whole. The needles are kept in step with
+ * the artifact gate's identityNeedles by hand - the manifest/authors
+ * needles there are computed runtime material, not literals.
+ */
+const IDENTITY_NEEDLES = [
+	'rezky_nightky',
+	'oxyzenQ)',
+	'(oxyzenQ)',
+	'oxyzenQ@proton.me',
+	'Official Build by rezky_nightky'
+];
+
+/** The mechanical redactions, most specific pair first. */
+const IDENTITY_REDACTIONS: [RegExp, string][] = [
+	[/rezky_nightky \(oxyzenQ\)/g, 'the builder'],
+	[/rezky_nightky/g, 'the builder'],
+	[/\(oxyzenQ\)/g, '(the builder)'],
+	[/oxyzenQ@proton\.me/g, "the builder's contact"]
+];
+
+/**
  * The book headings that organize the ledger but record no release
  * content of their own. `## [Released]` holds the bare version ledger
  * (the newest-first list the release tooling maintains) and
@@ -72,15 +121,18 @@ const RELEASE_HEADING = /^## \[([^\]]+)\](?:\s.*)?$/;
 
 /**
  * One release section under construction: the heading's version plus
- * the groups and bullets collected until the next `## ` heading.
+ * the groups and bullets collected until the next `## ` heading. Bullets
+ * accumulate as raw text - the ledger wraps long bullets across lines
+ * (prettier's own continuation indent), so an entry's full text only
+ * exists once the wrap joins; parsing happens at finalize time.
  */
 interface SectionBuilder {
 	version: string;
-	groups: ChangelogGroup[];
-	current: ChangelogGroup | null;
+	groups: { title: string; raws: string[] }[];
+	current: { title: string; raws: string[] } | null;
 }
 
-/** Close a builder: prune group shells, keep only sections with content. */
+/** Close a builder: join the wraps, parse the entries, prune the shells. */
 function finalize(builder: SectionBuilder | null, sections: ChangelogSection[]): void {
 	if (!builder) return;
 	// The ritual filter can empty a group out (a heading followed only by
@@ -88,7 +140,12 @@ function finalize(builder: SectionBuilder | null, sections: ChangelogSection[]):
 	// carries at least one entry, so prune the shells. A section left
 	// with no groups at all is no section: it never enters the history,
 	// so the UI cannot render a version heading over a blank body.
-	const filled = builder.groups.filter((group) => group.entries.length > 0);
+	const filled = builder.groups
+		.map((group) => ({
+			title: group.title,
+			entries: group.raws.map(parseEntry).filter((entry): entry is ChangelogEntry => entry !== null)
+		}))
+		.filter((group) => group.entries.length > 0);
 	if (filled.length === 0) return;
 	sections.push({ version: builder.version, groups: filled });
 }
@@ -125,18 +182,29 @@ export function extractChangelogHistory(markdown: string): ChangelogSection[] {
 		if (!collecting || !builder) continue;
 		const groupMatch = line.match(/^### (.+)$/);
 		if (groupMatch) {
-			builder.current = { title: groupMatch[1].trim(), entries: [] };
+			builder.current = { title: groupMatch[1].trim(), raws: [] };
 			builder.groups.push(builder.current);
+			continue;
+		}
+		// The ledger wraps long bullets across lines (the prettier
+		// continuation indent): a two-space indented line continues
+		// the bullet above it, so the entry text the UI serves is the
+		// joined paragraph, never the truncated first line.
+		if (/^ {2,}\S/.test(line)) {
+			const raws = builder.current?.raws;
+			if (raws && raws.length > 0) {
+				raws[raws.length - 1] += ` ${line.trim()}`;
+			}
 			continue;
 		}
 		const bulletMatch = line.match(/^- (.+)$/);
 		if (bulletMatch) {
 			if (GPG_RITUAL_BULLET.test(bulletMatch[1])) continue;
 			if (!builder.current) {
-				builder.current = { title: '', entries: [] };
+				builder.current = { title: '', raws: [] };
 				builder.groups.push(builder.current);
 			}
-			builder.current.entries.push(parseEntry(bulletMatch[1]));
+			builder.current.raws.push(bulletMatch[1]);
 		}
 	}
 	finalize(builder, sections);
