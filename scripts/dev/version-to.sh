@@ -18,14 +18,19 @@
 #   ./scripts/dev/version-to.sh patch|minor|major   # bump word from the current version
 #   ./scripts/dev/version-to.sh <target> --dry-run  # preview every rewrite, write nothing
 #   ./scripts/dev/version-to.sh <target> --commit   # update, then stage + commit the surfaces
-#   ./scripts/dev/version-to.sh --release-line      # backfill the newest release with its
-#                                                   #   own release commit line (the
-#                                                   #   one-release-late gap); run it right
-#                                                   #   after tagging, commit the heal with
-#                                                   #   "chore: the ledger backfills the
-#                                                   #   release line" - a subject the
-#                                                   #   autofill skips so the bookkeeping
-#                                                   #   never reports itself as a bullet
+#   ./scripts/dev/version-to.sh --release-line      # sweep every reachable release
+#                                                   #   commit into its ledger section: each
+#                                                   #   section gains its own release commit
+#                                                   #   line (the one-release-late gap), a
+#                                                   #   mis-attributed line is corrected in
+#                                                   #   place; run it right after the release
+#                                                   #   commit and BEFORE tagging so the
+#                                                   #   shipped UI carries the line, commit
+#                                                   #   the heal with "chore: the ledger
+#                                                   #   backfills the release line" - a
+#                                                   #   subject the autofill skips so the
+#                                                   #   bookkeeping never reports itself as
+#                                                   #   a bullet
 #
 # Surfaces updated (the night-improve-3 contracts, unchanged from the
 # TypeScript tool this file replaces):
@@ -158,65 +163,104 @@ trim_blank_edges() {
         awk '{ l[NR] = $0 } END { n = NR; while (n > 0 && l[n] == "") n--; s = 1; while (s <= n && l[s] == "") s++; for (i = s; i <= n; i++) print l[i] }'
 }
 
-# --- the release-line backfill (the one-release-late gap, ba942cf's
-# lesson made mechanical) ---
+# --- the release-line sweep (the one-release-late gap, ba942cf's
+# lesson made mechanical, the whole-reachable sweep of night-ux-1) ---
 # The splice records the history since the previous reachable tag, so a
 # release section always lacks its own release commit: that commit is
 # born after the section was written, and its short SHA cannot be known
 # before the commit exists. The gap was patched by hand once and bit
-# again on the very next release. This heal closes it mechanically: the
-# newest ledger version's section gains the release line - the commit's
-# own subject verbatim and its short SHA, in the exact shape the splice
-# writes - as the first bullet of its first group. Idempotent: a section
-# that already records the SHA is left alone. Every failure path warns
-# and writes nothing (a shallow history, a missing release commit, a
-# section with no bullet to sit above), so a heal this tool cannot prove
-# is never a heal it pretends to have made.
+# again on the very next release. This heal closes it mechanically for
+# EVERY reachable release commit, not just the ledger's newest version:
+# each version's section gains the release line - the commit's own
+# subject verbatim and its short SHA, in the exact shape the splice
+# writes - as the first bullet of its first group. A section that
+# already records its own commit's SHA is left alone (the idempotency
+# check is per section: a SHA recorded in a sibling section does not
+# satisfy this one). A section carrying a release line attributed to a
+# DIFFERENT release commit (the loose prefix match of the early heal
+# recorded v80.5.2-night.1's line inside ## [80.5.2]) is corrected in
+# place - the true line replaces the mis-attribution. The subject scan
+# is boundary-hardened: 'release v80.5.2-night.1 ...' can never claim
+# the version 80.5.2 - the exact mistake that produced the
+# mis-attribution. Every failure path warns and writes nothing (a
+# shallow history, a missing section, a section with no bullet to sit
+# above), so a heal this tool cannot prove is never a heal it pretends
+# to have made.
 backfill_release_line() {
-        local top rel relsha relsubj
-        top="$(awk '/^## \[Released\]$/{f=1;next} f && $0 != "" { sub(/^v/, ""); print; exit }' CHANGELOG.md)"
-        if [ -z "${top}" ]; then
-                warn "release line - the ledger holds no version to heal, nothing to write"
-                return 1
-        fi
-        rel="$(git log --format='%h%x09%s' 2>/dev/null | awk -v pat="release v${top}" '
-                {
-                        i = index($0, "\t")
-                        sha = substr($0, 1, i - 1)
-                        subj = substr($0, i + 1)
-                        if (index(subj, pat) == 1) {
-                                rest = substr(subj, length(pat) + 1)
-                                if (rest == "" || substr(rest, 1, 1) == " ") { print; exit }
-                        }
+        local candidates sha ver subj bullet mode reln
+        candidates="$(git log --format='%h%x09%s' 2>/dev/null | awk -F'\t' '
+                NF == 2 && $2 ~ /^release v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?($| )/ {
+                        ver = $2
+                        sub(/^release v/, "", ver)
+                        sub(/ .*$/, "", ver)
+                        if (!(ver in seen)) { seen[ver] = 1; print $1 "\t" ver "\t" $2 }
                 }')"
-        if [ -z "${rel}" ]; then
-                warn "release line - no 'release v${top}' commit reachable from HEAD (shallow history?), nothing to write"
+        if [ -z "${candidates}" ]; then
+                warn "release line - no release commit reachable from HEAD (shallow history?), nothing to write"
                 return 1
         fi
-        relsha="${rel%%$'\t'*}"
-        relsubj="${rel#*$'\t'}"
-        if grep -qF "_(${relsha})_" CHANGELOG.md; then
-                same "release line - release v${top} (${relsha}) already recorded, nothing to write"
-                return 0
-        fi
-        awk -v ver="${top}" -v bullet="- **${relsubj}** _(${relsha})_" '
-                /^## \[/ { insec = ($0 == "## [" ver "]") }
-                {
-                        if (insec && !inserted && $0 ~ /^- /) { print bullet; inserted = 1 }
-                        print
+        while IFS=$'\t' read -r sha ver subj; do
+                [ -n "${sha}" ] || continue
+                bullet="- **${subj}** _(${sha})_"
+                if ! grep -qF "## [${ver}]" CHANGELOG.md; then
+                        warn "release line - no ## [${ver}] section in the ledger, ${sha} stays unrecorded"
+                        continue
+                fi
+                # The per-section idempotency probe: the section is healed
+                # only when its own body lacks this commit's SHA.
+                if awk -v ver="${ver}" -v sha="${sha}" '
+                        /^## \[/ { insec = ($0 == "## [" ver "]") }
+                        insec && index($0, "_(" sha ")_") { found = 1; exit }
+                        END { exit found ? 0 : 1 }
+                ' CHANGELOG.md; then
+                        same "release line - release v${ver} (${sha}) already recorded in its section, nothing to write"
+                        continue
+                fi
+                # Replace-or-insert probe: an existing release line in the
+                # section is corrected in place; without one, the true line
+                # inserts above the section's first bullet.
+                read -r mode reln <<<"$(awk -v ver="${ver}" '
+                        /^## \[/ { insec = ($0 == "## [" ver "]") }
+                        insec && /^- \*\*release v/ && !reln { reln = NR }
+                        insec && /^- / && !firstn { firstn = NR }
+                        END {
+                                if (reln) print "replace", reln
+                                else if (firstn) print "insert", firstn
+                                else print "none", 0
+                        }
+                ' CHANGELOG.md)"
+                if [ "${mode}" = "none" ]; then
+                        warn "release line - section ## [${ver}] holds no bullet to sit above, nothing to write"
+                        continue
+                fi
+                awk -v ver="${ver}" -v bullet="${bullet}" -v mode="${mode}" -v reln="${reln}" '
+                        /^## \[/ { insec = ($0 == "## [" ver "]") }
+                        {
+                                if (mode == "replace" && NR == reln) { print bullet; done = 1; next }
+                                if (mode == "insert" && insec && !inserted && $0 ~ /^- /) { print bullet; done = 1; inserted = 1 }
+                                print
+                        }
+                        END { exit done ? 0 : 3 }
+                ' CHANGELOG.md >"${TMP_WORK}.heal" || {
+                        rm -f "${TMP_WORK}.heal"
+                        warn "release line - section ## [${ver}] holds no bullet to sit above, nothing to write"
+                        continue
                 }
-                END { exit inserted ? 0 : 3 }
-        ' CHANGELOG.md >"${TMP_WORK}.heal" || {
-                rm -f "${TMP_WORK}.heal"
-                warn "release line - section ## [${top}] holds no bullet to sit above, nothing to write"
-                return 1
-        }
-        if [ "${DRY_RUN}" = true ]; then
-                same "release line - would insert '- **${relsubj}** _(${relsha})_' above the first bullet of ## [${top}] (dry run)"
-                return 0
-        fi
-        mv "${TMP_WORK}.heal" CHANGELOG.md
-        ok "release line - '${relsubj}' (${relsha}) recorded at the top of ## [${top}]"
+                if [ "${DRY_RUN}" = true ]; then
+                        if [ "${mode}" = "replace" ]; then
+                                same "release line - would correct ## [${ver}] to record its own commit: '${subj}' (${sha}) (dry run)"
+                        else
+                                same "release line - would insert '- **${subj}** _(${sha})_' above the first bullet of ## [${ver}] (dry run)"
+                        fi
+                        continue
+                fi
+                mv "${TMP_WORK}.heal" CHANGELOG.md
+                if [ "${mode}" = "replace" ]; then
+                        ok "release line - ## [${ver}] corrected to its own commit: '${subj}' (${sha})"
+                else
+                        ok "release line - '${subj}' (${sha}) recorded at the top of ## [${ver}]"
+                fi
+        done <<<"${candidates}"
         return 0
 }
 
@@ -605,10 +649,12 @@ if [ ! -f CHANGELOG.md ]; then
 elif ! grep -q '^## \[Unreleased\]$' CHANGELOG.md; then
         warn "CHANGELOG.md - no ## [Unreleased] anchor found, nothing to write"
 else
-        # --- 0. the release-line backfill (the one-release-late gap) ---
-        # A bump is also the moment the previous release's line becomes
-        # knowable: heal it here when the post-release step missed it.
-        # A shallow history warns inside and lets the bump continue.
+        # --- 0. the release-line sweep (the one-release-late gap) ---
+        # A bump is also the moment the previous releases' lines become
+        # knowable: heal every reachable release section here when the
+        # post-release step missed it - the sweep covers every release
+        # commit, not just the ledger's newest version. A shallow
+        # history warns inside and lets the bump continue.
         backfill_release_line || true
 
         # --- 1. the Released ledger ---
