@@ -13,7 +13,7 @@
 https://archive.ubuntu.com/ubuntu
 https://azure.archive.ubuntu.com/ubuntu
 https://mirrors.edge.kernel.org/ubuntu
-https://uk.archive.ubuntu.com/ubuntu
+# down 2026-11-30 (unreachable (_ssl.c:1063: The handshake operation timed out) after 2 attempt(s)) - https://uk.archive.ubuntu.com/ubuntu
 https://mirrors.digitalocean.com/ubuntu
 https://ubuntu.osuosl.org/ubuntu
 https://mirror.us.leaseweb.net/ubuntu
