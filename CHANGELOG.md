@@ -43,6 +43,7 @@ v80.0.0-night.1
 
 ### Changed
 
+- **release v80.7.2 an honor to curiosity** _(33ffb1b)_
 - **Internal research: the engine toolchain rides the zelynic 1.98.1 pin (night-pin-1)** _(bbbe40e)_
 - **Internal research: the modal fleet holds its designed lease (night-ux-1)** _(7ec8a39)_
 - **Internal research: the release ritual tags the heal commit, not the bare release commit (night-ux-1)** _(fae1e75)_
