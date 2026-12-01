@@ -44,12 +44,12 @@ A full scan of `src/`, `static/`, `vite.config.ts`, `vercel.json`, and
 `EventSource`, `new Image(`, and hardcoded `https://` endpoints. Every hit was
 read in context. The complete list of network channels in the shipped app:
 
-| # | Channel | Destination | Trigger | Payload |
-| - | ------- | ----------- | ------- | ------- |
-| 1 | Service-worker shell caching | same-origin only (`src/service-worker/index.ts:55,158,337`) | app install/refresh | none — app shell bytes |
-| 2 | Update check | `raw.githubusercontent.com/oxyzenQ/bmi/main/package.json` and `api.github.com/repos/oxyzenQ/bmi/commits/main` (`src/lib/stores/pwa-update.ts:9-10`) | at most once per 12 h automatic, or the manual About check | none — unauthenticated GETs, no body, no cookies |
-| 3 | Vercel Analytics + Speed Insights | Vercel (`src/routes/+layout.svelte:155-163`) | production builds where `process.env.VERCEL === '1'` only (define at `vite.config.ts:158`) | aggregate page views / vitals — never health values (ban documented at `SECURITY.md:81`) |
-| 4 | Vercel preview toolbar | `vercel.live`, `pusher.com` websocket (`src/hooks.server.ts:13-23`) | non-production Vercel preview hosts only (`allowVercelToolbar` gate) | none — preview tooling |
+| #   | Channel                           | Destination                                                                                                                                         | Trigger                                                                                    | Payload                                                                                  |
+| --- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| 1   | Service-worker shell caching      | same-origin only (`src/service-worker/index.ts:55,158,337`)                                                                                         | app install/refresh                                                                        | none — app shell bytes                                                                   |
+| 2   | Update check                      | `raw.githubusercontent.com/oxyzenQ/bmi/main/package.json` and `api.github.com/repos/oxyzenQ/bmi/commits/main` (`src/lib/stores/pwa-update.ts:9-10`) | at most once per 12 h automatic, or the manual About check                                 | none — unauthenticated GETs, no body, no cookies                                         |
+| 3   | Vercel Analytics + Speed Insights | Vercel (`src/routes/+layout.svelte:155-163`)                                                                                                        | production builds where `process.env.VERCEL === '1'` only (define at `vite.config.ts:158`) | aggregate page views / vitals — never health values (ban documented at `SECURITY.md:81`) |
+| 4   | Vercel preview toolbar            | `vercel.live`, `pusher.com` websocket (`src/hooks.server.ts:13-23`)                                                                                 | non-production Vercel preview hosts only (`allowVercelToolbar` gate)                       | none — preview tooling                                                                   |
 
 Not one of these carries BMI values, history records, passphrases, keys, or backup
 payloads. Channels 2-4 are already disclosed in `README.md` (limitations and the
@@ -115,7 +115,7 @@ capability collect health data or identify the device":
 
 - **Permissions-Policy** closes every sensitive surface:
   `accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(),
-  microphone=(), payment=(), usb=()` (`src/hooks.server.ts:127`). No
+microphone=(), payment=(), usb=()` (`src/hooks.server.ts:127`). No
   `getUserMedia`, `clipboard.readText`, `getBattery`, or geolocation call exists
   in `src/`.
 - **`hardwareConcurrency` / `deviceMemory` / `connection.effectiveType`** are read
