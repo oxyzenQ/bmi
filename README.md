@@ -380,6 +380,7 @@ the honest edges live in [docs/AXP1-ZnQ.md](docs/AXP1-ZnQ.md).
 - [docs/AUDIT-2026-08.md](docs/AUDIT-2026-08.md) — frozen source code audit record (August 2026)
 - [docs/AUDIT-SEC-2026-11.md](docs/AUDIT-SEC-2026-11.md) — the consolidated security & provenance audit: privacy claims, crypto stack, burn bounds, D3 publisher binding, signed release channel (November 2026)
 - [docs/AUDIT-ENG-2026-11.md](docs/AUDIT-ENG-2026-11.md) — the consolidated engineering & LTS audit: honesty pass, real-usage readiness, dormancy toolchain, zelynic sync, depth hardening, architecture verdict (November 2026)
+- [docs/AUDIT-INTERNAL-SECURITY-2026-12.md](docs/AUDIT-INTERNAL-SECURITY-2026-12.md) — the internal malware/spyware/ransomware audit: the complete egress inventory, the consent-gated encryption verdict, and the re-verification commands (December 2026)
 - [docs/ecosystem-depth-hadal.md](docs/ecosystem-depth-hadal.md) — the hadal depth benchmark: the corrected, cross-checked landing of the external ecosystem-depth report
 - [docs/responsive-audit-375.md](docs/responsive-audit-375.md) — the 375×667 responsive floor audit (November 2026)
 - [DORMANT.md](DORMANT.md) — the wake-up checklist for long quiet periods

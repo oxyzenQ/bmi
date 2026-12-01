@@ -1203,3 +1203,7 @@ When waking the project after a dormant period, expect `bun audit` to flag advis
 _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` tags; sections from the `v*` tag era onward match `package.json` directly. Commits referenced by short SHA can be inspected via `git show <sha>`._
 
 ## [Unreleased]
+
+### Documentation
+
+- **Internal security audit (night-internal-audit-1)** — added `docs/AUDIT-INTERNAL-SECURITY-2026-12.md`: the internal malware/spyware/ransomware audit of the full working tree. Verdict: no malware, spyware, ransomware, or hidden exfiltration; the four-channel egress inventory, the consent-gated encryption analysis (why the crypto stack is not locker behavior), the supply-chain/CI/Rust/secrets sweeps, and the re-verification commands are documented with file-level anchors. Referenced from `README.md` and the docs index.
