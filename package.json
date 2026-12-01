@@ -133,7 +133,8 @@
 		"devalue": "^5.9.3",
 		"source-map-js": "^1.2.2",
 		"postcss-selector-parser": "^7.1.6",
-		"@humanfs/node": "^0.16.8"
+		"@humanfs/node": "^0.16.8",
+		"cross-spawn": "^7.1.2"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",

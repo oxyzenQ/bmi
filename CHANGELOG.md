@@ -1217,6 +1217,17 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
   (Payment), and `.github/FUNDING.yml`. A full sweep confirmed the working tree
   carries no crypto address of any format.
 
+### Fixed
+
+- **cross-spawn advisory (GHSA-ghv9-86vm-4v8m, critical)** — the audit gate
+  flagged the freshly published cross-spawn advisory (command injection when
+  spawning batch files on Windows) against the resolved `7.0.6` pulled in by
+  eslint's `^7.0.6` range. Added `cross-spawn: ^7.1.2` to the `overrides` map
+  (the established remediation pattern: cookie, tar, brace-expansion) and
+  regenerated `bun.lock`; the lock now resolves `7.1.2` with an integrity
+  checksum. `bun audit` reports zero advisory records and the supply-chain
+  manifest gate passes.
+
 ### Documentation
 
 - **Internal security audit (night-internal-audit-1)** — added `docs/AUDIT-INTERNAL-SECURITY-2026-12.md`: the internal malware/spyware/ransomware audit of the full working tree. Verdict: no malware, spyware, ransomware, or hidden exfiltration; the four-channel egress inventory, the consent-gated encryption analysis (why the crypto stack is not locker behavior), the supply-chain/CI/Rust/secrets sweeps, and the re-verification commands are documented with file-level anchors. Referenced from `README.md` and the docs index.
