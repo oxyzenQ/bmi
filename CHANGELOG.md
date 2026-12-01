@@ -1204,6 +1204,8 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
 
 ## [Unreleased]
 
+- **Depth-hardening gems audit (night-depth-hardening-gems-1, night-zen-lts-Z-3/Z-4)** — added `docs/AUDIT-DEPTH-GEMS-2026-12.md`: the five-category LTS cross-check with per-area peak verdicts and their laws. One actionable gem found and fixed: the IndexedDB connection lifecycle now yields on `versionchange` (a stale held connection would have deadlocked every background tab on the first future `DB_VERSION` bump; zero behavior change at version 1, pinned by a three-case battery). Dragon hunt verdict: no zombie code on the audited surface; dormant tested surfaces are recorded so future audits do not re-flag them.
+
 ### Changed
 
 - **Public funding policy finalized (night-business-1)** — the owner's payment
