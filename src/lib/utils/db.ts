@@ -79,6 +79,20 @@ function openDb(): Promise<IDBDatabase> {
 
 		request.onsuccess = () => {
 			_db = request.result;
+			// Multi-tab upgrade law (night-zen-lts-Z-3): a held connection
+			// blocks another tab's version upgrade (request.onblocked) until
+			// this side closes. When the user agent announces a version
+			// change, this stale connection yields immediately — the cached
+			// handle and ready promise reset so the next openDb() call opens
+			// fresh. Without this handler, any future DB_VERSION bump would
+			// deadlock every background tab still running the previous
+			// bundle. No-op today (DB_VERSION never bumped) — the handler
+			// exists so the first real migration cannot inherit the trap.
+			_db.onversionchange = () => {
+				_db?.close();
+				_db = null;
+				_dbReady = null;
+			};
 			resolve(_db);
 		};
 
