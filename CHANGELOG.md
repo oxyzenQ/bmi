@@ -1204,6 +1204,8 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
 
 ## [Unreleased]
 
+- **Master depth cleanup (night-depth-cleanup-Z-1)** — closed the one staleness cluster the kit-3 migration left behind: the five live-doc references to the pre-split `src/service-worker.ts` path (README project layout, DORMANT.md maintenance law, INNOVATIONS.md PWA-shell entry and dependency chain, furthermore.md service-worker section) now point at the real `src/service-worker/index.ts` project, and the November 2026 security audit record carries a snapshot note (added 2026-12-01) explaining the move, matching the AUDIT-2026-08 precedent of annotating rather than rewriting dated records. Verified zero residual: no TODO/FIXME markers, no commented-out code blocks, all `src/` and `scripts/` path references in live docs resolve, README count claims (18 styles, 4 locales) verified against the tree.
+
 - **Depth-hardening gems audit (night-depth-hardening-gems-1, night-zen-lts-Z-3/Z-4)** — added `docs/AUDIT-DEPTH-GEMS-2026-12.md`: the five-category LTS cross-check with per-area peak verdicts and their laws. One actionable gem found and fixed: the IndexedDB connection lifecycle now yields on `versionchange` (a stale held connection would have deadlocked every background tab on the first future `DB_VERSION` bump; zero behavior change at version 1, pinned by a three-case battery). Dragon hunt verdict: no zombie code on the audited surface; dormant tested surfaces are recorded so future audits do not re-flag them.
 
 ### Changed

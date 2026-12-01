@@ -191,7 +191,7 @@ src/
 │   └── ui/                  # Shared UI primitives (Hero)
 ├── styles/                  # 18-file modular CSS cascade
 ├── routes/                  # SvelteKit pages (+layout, +page, +error)
-├── service-worker.ts        # PWA service worker
+├── service-worker/          # PWA service worker (kit-3 project split)
 scripts/                     # build.sh gatekeeper + gates/ audits + dev/ version tools + proof/ runtime proofs (zelynic-aligned tree)
 assets/                      # Brand master plate + BLAKE3 signature digests
 docs/                        # Long-form docs (deep dive + frozen audit records)

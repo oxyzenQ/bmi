@@ -83,7 +83,7 @@ Use a production build or deployed preview.
 7. Expected result: the real BMI Stellar app shell opens. The black `BMI Stellar is offline` fallback should not appear if the app shell was previously cached.
 8. Re-enable network and refresh once to confirm updates still work.
 
-Always run `bun run audit:pwa-offline` after changing [src/service-worker.ts](src/service-worker.ts).
+Always run `bun run audit:pwa-offline` after changing [src/service-worker/index.ts](src/service-worker/index.ts).
 
 ## Release/Deploy Notes
 

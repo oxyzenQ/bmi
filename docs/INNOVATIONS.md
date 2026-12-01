@@ -207,7 +207,7 @@ IP/user-agent/timing surface the privacy posture promises to minimize;
 the fix landed with three unit tests and an updated README disclosure.
 
 **12. The PWA Offline Shell Contract — a gate, not a hope.**
-`src/service-worker.ts` precaches the app shell, serves an offline
+`src/service-worker/index.ts` precaches the app shell, serves an offline
 fallback page that tells the user to reconnect and refresh, and
 validates the shell before adoption: `isUsableAppShell()` gates the
 new cache, the previous shell is kept as fallback, and old caches are
@@ -1432,7 +1432,7 @@ and the bookkeeping subject never reports itself as a bullet.
 `src/lib/utils/storage.ts` -> `src/lib/utils/bmi-calculator.ts` ->
 `src/lib/utils/history-io.ts` -> `src/lib/utils/bmi-history.ts` ->
 `src/lib/utils/crypto.ts` -> `src/lib/utils/kdf.worker.ts` ->
-`src/service-worker.ts` -> `src/routes/+layout.svelte` ->
+`src/service-worker/index.ts` -> `src/routes/+layout.svelte` ->
 `scripts/build.sh` -> `scripts/gate-keepers.sh` -> `RULES.md` ->
 `DORMANT.md`.
 

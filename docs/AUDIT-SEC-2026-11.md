@@ -16,6 +16,8 @@ original date and wording-level meaning — nothing was re-audited here, only
 gathered, deduplicated, and cross-linked. The originals remain retrievable
 verbatim from git history at or before the consolidation commit.
 
+**Snapshot note (added 2026-12-01):** the consolidated audits cite the service worker as `src/service-worker.ts` with the line numbers of their audit dates. The SvelteKit 3 migration (night-stellar-dragon-2, landed 2026-11-29) split the module into the `src/service-worker/index.ts` project, so those path and line references no longer resolve; they are preserved here exactly as originally written. Cross-check every path and line against the current tree before relying on it.
+
 ---
 
 ## 1. Privacy claims versus source (2026-11-03)
