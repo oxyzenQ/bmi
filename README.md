@@ -485,6 +485,25 @@ supporting future maintenance:
 
 _Support is completely optional, and the project will forever remain open-source._
 
+### Public funding policy (final)
+
+- **Ko-fi** ([ko-fi.com/rezky](https://ko-fi.com/rezky)) is the **only** public
+  financial-support channel for this project.
+- **No public cryptocurrency address exists for this project.** Any crypto
+  address you may have seen published for bmi in the past — for donations or
+  license payments — is **retired and abandoned**: the wallets were removed
+  and no longer have an owner. **Never send money of any amount, however
+  small, to any previously published address** — funds sent there cannot be
+  recovered by the owner and are lost. This warning is permanent, for every
+  visitor who has ever seen this project.
+- If you specifically want to donate in cryptocurrency, or need a
+  cryptocurrency payment lane for a license: contact the owner at
+  **[oxyzenQ@proton.me](mailto:oxyzenQ@proton.me)** — such arrangements are
+  made privately, case by case, never through a published address.
+- Business, licensing, collaboration, and inquiries:
+  **[oxyzenQ@proton.me](mailto:oxyzenQ@proton.me)**. The owner's personal
+  wallets stay separate from this project's infrastructure.
+
 ## Commercial Licensing
 
 BMI Stellar is dual-licensed: AGPL-3.0-only for everything the Affero

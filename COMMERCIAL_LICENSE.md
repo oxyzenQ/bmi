@@ -125,6 +125,13 @@ the gatekeeper — with these differences in legal scope:
   agreement (bank transfer). Contact channels live in
   [TRADEMARK.md §6](TRADEMARK.md) and on the
   [GitHub repository](https://github.com/oxyzenQ/bmi).
+- **No cryptocurrency payments, and no published crypto address.** Any
+  crypto address shown in older revisions of this project is retired and
+  abandoned — the wallets were removed and no longer have an owner. Never
+  send funds of any amount to any previously published address; funds sent
+  there are lost and cannot be recovered by the owner. A cryptocurrency
+  payment lane for a license exists only as a private arrangement made
+  through the contact channels above (oxyzenQ@proton.me).
 - A 14-day money-back window applies once per licensee on the first
   annual Professional or Business purchase, provided no redistribution
   has occurred.

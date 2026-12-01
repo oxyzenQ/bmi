@@ -1204,6 +1204,19 @@ _Link mapping: `[21.x.0]` sections correspond to the historic `Stellar-v21.x` ta
 
 ## [Unreleased]
 
+### Changed
+
+- **Public funding policy finalized (night-business-1)** — the owner's payment
+  policy is now stated in the repository itself: Ko-fi is the only public
+  financial-support channel; no public cryptocurrency address exists. A permanent
+  warning was added for every visitor who has seen this project before: never send
+  money of any amount to any previously published crypto address — those wallets
+  were removed, have no owner, and funds sent there are unrecoverable.
+  Cryptocurrency donation or license-payment requests route privately through
+  oxyzenQ@proton.me. Documented in `README.md` (Support), `COMMERCIAL_LICENSE.md`
+  (Payment), and `.github/FUNDING.yml`. A full sweep confirmed the working tree
+  carries no crypto address of any format.
+
 ### Documentation
 
 - **Internal security audit (night-internal-audit-1)** — added `docs/AUDIT-INTERNAL-SECURITY-2026-12.md`: the internal malware/spyware/ransomware audit of the full working tree. Verdict: no malware, spyware, ransomware, or hidden exfiltration; the four-channel egress inventory, the consent-gated encryption analysis (why the crypto stack is not locker behavior), the supply-chain/CI/Rust/secrets sweeps, and the re-verification commands are documented with file-level anchors. Referenced from `README.md` and the docs index.
